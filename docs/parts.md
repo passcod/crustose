@@ -22,8 +22,9 @@ economic PCBA; verify at checkout).
 | U3 | 3.3 V LDO, 1 µA Iq, 200 mA | Torex XC6206P332MR-G | C5446 | Basic | 734 728 | 0.13 | SOT-23 |
 | Q1, Q3–Q5 | Reverse-polarity, load sharing, optical TX and RX power switches | AO3401A (P-ch) | C15127 | Basic | 802 514 | 0.08 | SOT-23 |
 | D2–D4 | VBUS OR (both USB-C) and load-sharing Schottky | B5819W SL | C8598 | Basic | 1 715 884 | 0.02 | SOD-123 |
+| D5 | Blocks reverse voltage on LED2 in normal use | 1N4148W | C81598 | Basic | 3 220 576 | 0.01 | SOD-123 |
 | U6 | 2:1 S/PDIF source mux (optical in vs. generated; pinout checked, Nexperia Rev. 12) | 74LVC1G157GW | C135822 | Ext | — | 0.21 | SC-88 / TSSOP-6 |
-| LED1 | Red status LED | KT-0603R | C2286 | Basic | 9.7 M | 0.01 | 0603 |
+| LED1, LED2 | Red status LED; backwards-cell warning LED (next to the holder) | KT-0603R | C2286 | Basic | 9.7 M | 0.01 | 0603 |
 | SW1, SW2 | BOOTSEL, user button | TS-1187A-B-A-B | C318884 | Basic | 384 073 | 0.02 | 5.1×5.1 SMD |
 | — | Resistors, capacitors | JLC Basic 0402/0603 | — | Basic | — | — | — |
 

@@ -20,7 +20,8 @@ must be checked against datasheets or the JLCPCB parts library before layout.
 - Inject a keepalive tone after a period of silence on every input.
 - Keep working with the PC asleep, powered off at the wall, or unplugged:
   run from an internal 18650 cell, recharged from any USB 5 V source.
-- No visible LEDs in normal operation.
+- No visible LEDs in normal operation (a second red LED lights only if the
+  cell is inserted backwards).
 - Assembled by JLCPCB PCBA; only easy through-hole parts left to hand-solder.
 
 ## Non-goals (v1)
@@ -135,8 +136,17 @@ happens only around silence, so it is not audible. The PIO decodes the input
 - Single 18650 in a holder; cells are typically unprotected, so the board
   provides protection: DW01A-type protector + dual N-MOSFET (8205A-type) for
   over-charge, over-discharge, over-current and short circuit.
-- Reverse-insertion protection (holders aren't keyed). Topology to be chosen
-  in the schematic so it doesn't fight the low-side protector.
+- Reverse-insertion protection (holders aren't keyed): P-MOSFET Q1 in the
+  cell's positive lead, gate to GND, so a reversed cell can't drive the board;
+  the protector's own path through its 330 Ω supply resistor limits the
+  remaining current to about 10 mA.
+- Reverse-insertion warning: red LED2 + 1N4148W (D5) + 470 Ω straight across
+  the holder contacts, placed next to the holder. It lights (≈ 2 mA, powered
+  by the reversed cell itself) only when the cell is in backwards, whatever
+  the USB or MCU state, so a wrong cell is obvious before the PC is switched
+  off. In normal use D5 blocks the cell voltage, because the LED is rated for
+  only 5 V reverse; leakage is under 1 µA (D5's rating). A reversed cell is still
+  being drained (≈ 12 mA in total), so fix it within days, not weeks.
 - Charge current ≈ 400 mA (fits a USB 2.0 port's 500 mA with headroom); about
   7–8 h from empty for a 3000 mAh cell.
 - Charge termination voltage: 4.2 V (TP4056).
@@ -145,6 +155,26 @@ happens only around silence, so it is not audible. The PIO decodes the input
 - Battery voltage measured through a high-value divider (≈ 2 µA) into an ADC
   pin; disable the pad's digital input on that pin (RP2350-E9).
 - VBUS presence and charger status read on GPIOs; no charge LED.
+
+### Which cells
+
+Any 18650 Li-ion cell, protected or unprotected, as long as it fits the
+holder:
+
+- **Unprotected cells** are the main case: the board does what a cell's own
+  protection would do (DW01A: overcharge 4.30 V, over-discharge 2.50 V,
+  overcurrent ≈ 3 A, short circuit). There is no temperature sensing.
+- **Protected cells** work electrically. The cell's protection circuit is in
+  series with the board's; both trip at similar points, but in practice
+  neither does: the charger stops at 4.2 V and firmware shuts down at
+  3.2–3.4 V, and the load is under 0.1 A. The extra ≈ 50 mΩ costs nothing at
+  that current. Capacity and battery life are the same.
+- **Fit is the catch:** protected cells are about 67–70 mm long against 65 mm
+  for unprotected, and some are button-top. Whether one fits depends on the
+  holder; check its datasheet for maximum cell length before layout.
+
+So the user-facing rule can be "any 18650 that fits; protection is built in,
+so unprotected cells are fine", not "unprotected only".
 
 ### Power budget (estimates, to refine after part selection)
 

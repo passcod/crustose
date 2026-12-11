@@ -20,7 +20,9 @@ To check before layout:
 - Optical receiver (U7, not fitted): part and pinout not chosen yet.
 - RCA jack (J4, not fitted): footprint `customs:RCA_TBD` is a placeholder.
 - Battery holder footprint is the stock Keystone 1042; confirm it matches
-  the holder actually used.
+  the holder actually used, and that the holder takes ~70 mm protected cells
+  if those should fit too (see the spec's "Which cells").
+- Place LED2 (backwards-cell warning) right next to the holder.
 - The 12 MHz crystal circuit is tuned for 3.3 V IOVDD, and LDO dropout lowers
   the rail near battery cutoff. Consider a firmware cutoff around 3.4 V.
 - Press the optical transmitter onto a 1:1 print of its footprint once it
