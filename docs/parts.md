@@ -46,11 +46,11 @@ Loading-fee parts in the core: U1, Y1, L1, J1, U3, Q1 → 6 × ≈$3.
 
 | Ref | Function | Part | Source | Notes |
 |---|---|---|---|---|
-| U5 | Optical transmitter | Multicomp Pro MP-FCR6842031T | element14 NZ 3712055 / 395890801, NZ$3.36 | See below |
-| BT1 | 18650 holder | BH-18650-1 | LCSC C49118395, $0.27, 689 in stock (Ext) | Through-hole; or clips MY-18650-02 (C2979182) |
-| J2 | Coax RCA jack (optional) | Generic PCB RCA | Local / AliExpress | Not at JLC by search |
-| U6 | Optical receiver (optional) | Toshiba TORX1350 (reference) | Same problem as U5 | |
-| U7 | 2:1 mux (optional, for optical in) | 74LVC1G157GW | LCSC C135822, $0.21 (Ext) | TSSOP-6, 0.65 mm — hand-solderable. Bypassed by a 0 Ω jumper when not fitted, saving a loading fee. |
+| U5 | Optical transmitter | Multicomp Pro MP-FCR6842031T | element14 NZ 3712055 / 395890801, NZ$3.36 | **Locked in, ordered.** See below |
+| BT1 | 18650 holder | Keystone 1042 footprint (stock KiCad) | Keystone 1042, or BH-18650-1 (LCSC C49118395) if it fits that footprint | Through-hole. Check the chosen holder against the footprint before layout |
+| J4 | Coax RCA jack (optional) | Generic PCB RCA | Local / AliExpress | Not at JLC by search. Footprint is a placeholder (`customs:RCA_TBD`) until a part is chosen |
+| U7 | Optical receiver (optional) | Toshiba TORX1350 (reference) | Same problem as U5 | Symbol pinout is a placeholder |
+| U6 | 2:1 mux (optional, for optical in) | 74LVC1G157GW | LCSC C135822, $0.21 (Ext) | TSSOP-6, 0.65 mm — hand-solderable. Bypassed by a 0 Ω jumper when not fitted, saving a loading fee. |
 
 ### Optical transmitter
 
@@ -76,8 +76,8 @@ Footprint (datasheet "PCB layout", top view, 1.6 mm board):
 - 2 plastic locating pegs, Ø2.6 mm (+0.1/−0) unplated holes, 7.62 mm apart,
   centred on the middle pin, 3.75 mm from the pin row towards the jack opening.
 - Viewed from the front (looking into the jack), pins read 3-2-1 left to
-  right. So with the opening facing the board edge, pin 1 is on the right
-  when viewed from above.
+  right. In `customs:Toslink_TX_Multicomp_MP-FCR6842031T` the opening faces
+  −Y (up on screen) and pin 1 (square pad) is at −X (left); origin is pin 2.
 - Body 9.5 mm wide, 13.5 mm deep; the dust plug sticks out ~7.3 mm in front.
 
 MP-FCR6842032T (element14 3958910) has the same pinout and footprint, so it
@@ -85,8 +85,9 @@ is a drop-in alternative. The Cliff FCR684205T/208T are electrically the same
 family but use a different peg layout (three Ø2.0 mm pegs) — not compatible
 with this footprint.
 
-**Check before ordering the PCB:** print the footprint at 1:1 and press the
-real part onto it, since the pin-1 orientation is read from the drawings.
+**Check before ordering the PCB:** the part is on order. When it arrives,
+print the footprint at 1:1 and press the real part onto it, since the pin-1
+orientation is read from the drawings.
 
 ## Firmware stack check
 

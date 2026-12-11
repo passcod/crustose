@@ -1,0 +1,11 @@
+/.history
+/TODO.txt
+/gerber_to_order
+/production
+~*
+*.lck
+*.bak
+*.zip
+/_restore_backup_*
+*_missing3Dmodels.txt
+*.FC{Bak,Std}

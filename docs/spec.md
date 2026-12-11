@@ -180,7 +180,7 @@ charging devices; revisit if a host complains.
 ### S/PDIF outputs
 
 - Optical transmitter: Multicomp Pro MP-FCR6842031T (2.7–5.5 V, 16 Mb/s,
-  through-hole, hand-soldered). See [parts.md](parts.md#optical-transmitter).
+  through-hole, hand-soldered). Locked in; parts ordered. See [parts.md](parts.md#optical-transmitter).
 - Supply switched by a P-MOSFET from a GPIO so it can be off between bursts.
 - Optional coax: resistor divider to ≈ 0.5 Vpp into 75 Ω, DC-blocking
   capacitor, PCB RCA jack. Not fitted by default; the board works without it.
