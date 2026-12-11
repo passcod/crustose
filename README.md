@@ -17,9 +17,6 @@ full KiCad install, the stock libraries.
 
 To check before layout:
 
-- **FS8205A (Q2) and 74LVC1G157 (U6) pin numbers are provisional.** U6 is
-  now always fitted, so this matters for v1. They
-  need checking against the LCSC datasheets (C2830320, C135822).
 - Optical receiver (U7, not fitted): part and pinout not chosen yet.
 - RCA jack (J4, not fitted): footprint `customs:RCA_TBD` is a placeholder.
 - Battery holder footprint is the stock Keystone 1042; confirm it matches

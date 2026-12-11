@@ -17,12 +17,12 @@ economic PCBA; verify at checkout).
 | J1 | USB-C receptacle, 16-pin USB 2.0 | HRO TYPE-C-31-M-12 | C165948 | Ext | 199 352 | 0.19 | SMD |
 | D1 | USB ESD (D+, D−, VBUS) | SRV05-4-P-T7 | C85364 | Preferred | 71 926 | 0.21 | SOT-23-6 |
 | U1 | Li-ion charger, 4.2 V, set to ≈400 mA | TP4056-42-ESOP8 | C16581 | Preferred | 147 805 | 0.18 | ESOP-8 |
-| U2 | Cell protector | DW01A | C351410 | Ext | 62 093 | 0.04 | SOT-23-6 |
-| Q2 | Protector dual N-MOSFET | FS8205A | C2830320 | Ext | 129 333 | 0.05 | SOT-23-6 |
+| U2 | Cell protector (PUOLOP; pinout checked: 1 OD, 2 VM, 3 OC, 4 TD n/c, 5 VCC, 6 GND) | DW01A | C351410 | Ext | 62 093 | 0.04 | SOT-23-6 |
+| Q2 | Protector dual N-MOSFET (TECH PUBLIC; pinout checked: 1 S1, 2/5 D, 3 S2, 4 G2, 6 G1) | FS8205A | C2830320 | Ext | 129 333 | 0.05 | SOT-23-6 |
 | U3 | 3.3 V LDO, 1 µA Iq, 200 mA | Torex XC6206P332MR-G | C5446 | Basic | 734 728 | 0.13 | SOT-23 |
 | Q1, Q3–Q5 | Reverse-polarity, load sharing, optical TX and RX power switches | AO3401A (P-ch) | C15127 | Basic | 802 514 | 0.08 | SOT-23 |
 | D2–D4 | VBUS OR (both USB-C) and load-sharing Schottky | B5819W SL | C8598 | Basic | 1 715 884 | 0.02 | SOD-123 |
-| U6 | 2:1 S/PDIF source mux (optical in vs. generated) | 74LVC1G157GW | C135822 | Ext | — | 0.21 | SC-88 / TSSOP-6 |
+| U6 | 2:1 S/PDIF source mux (optical in vs. generated; pinout checked, Nexperia Rev. 12) | 74LVC1G157GW | C135822 | Ext | — | 0.21 | SC-88 / TSSOP-6 |
 | LED1 | Red status LED | KT-0603R | C2286 | Basic | 9.7 M | 0.01 | 0603 |
 | SW1, SW2 | BOOTSEL, user button | TS-1187A-B-A-B | C318884 | Basic | 384 073 | 0.02 | 5.1×5.1 SMD |
 | — | Resistors, capacitors | JLC Basic 0402/0603 | — | Basic | — | — | — |

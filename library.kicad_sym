@@ -479,7 +479,7 @@
 				)
 			)
 		)
-		(property "Description" "Dual N-channel MOSFET, 20 V, common drain, Li-ion protection switch. PIN NUMBERS PROVISIONAL: check against the FS8205A SOT-23-6 datasheet."
+		(property "Description" "Dual N-channel MOSFET, 20 V, common drain (pins 2 and 5), Li-ion protection switch. Pinout per TECH PUBLIC FS8205A datasheet (LCSC C2830320)."
 			(at 0 0 0)
 			(hide yes)
 			(show_name no)
@@ -512,7 +512,7 @@
 						)
 					)
 				)
-				(number "2"
+				(number "1"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -521,10 +521,9 @@
 				)
 			)
 			(pin passive line
-				(at -7.62 0 0)
+				(at 7.62 0 180)
 				(length 2.54)
-				(hide yes)
-				(name "S1"
+				(name "S2"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -532,43 +531,6 @@
 					)
 				)
 				(number "3"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
-			(pin passive line
-				(at 7.62 0 180)
-				(length 2.54)
-				(name "S2"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number "5"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
-			(pin passive line
-				(at 7.62 0 180)
-				(length 2.54)
-				(hide yes)
-				(name "S2"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number "6"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -586,7 +548,7 @@
 						)
 					)
 				)
-				(number "1"
+				(number "6"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -605,6 +567,43 @@
 					)
 				)
 				(number "4"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 0 -7.62 90)
+				(length 2.54)
+				(name "D"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 0 -7.62 90)
+				(length 2.54)
+				(hide yes)
+				(name "D"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "5"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -679,7 +678,7 @@
 				)
 			)
 		)
-		(property "Description" "Single 2-input multiplexer, Y = S ? I1 : I0. PIN NUMBERS PROVISIONAL: check against the 74LVC1G157 SOT363 datasheet."
+		(property "Description" "Single 2-input multiplexer, Y = S ? I1 : I0 (Nexperia 74LVC1G157GW, SOT363-2 / TSSOP6)"
 			(at 0 0 0)
 			(hide yes)
 			(show_name no)
@@ -866,7 +865,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.farnell.com/datasheets/3712055.pdf"
+		(property "Datasheet" ""
 			(at 0 0 0)
 			(hide yes)
 			(show_name no)
