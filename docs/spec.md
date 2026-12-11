@@ -38,18 +38,18 @@ flowchart LR
   USBC[USB-C receptacle<br/>USB 2.0 FS + 5 V] --> ESD[ESD protection]
   ESD -- D+/D- --> MCU
   USBC -- VBUS --> CHG[Li-ion charger]
-  USBC2[Optional 2nd USB-C<br/>power only, not fitted] -. VBUS .-> CHG
+  USBC2[Optional 2nd USB-C<br/>power only, jack not fitted] -. VBUS .-> CHG
   CHG --> PROT[Cell protection<br/>DW01A + dual FET]
   PROT --- CELL[(18650 cell<br/>unprotected OK)]
   CHG --> PP[Load sharing<br/>VBUS or battery]
   PROT --> PP
   PP --> LDO[3.3 V LDO<br/>low Iq]
   LDO --> MCU[RP2350<br/>+ flash + 12 MHz xtal]
-  MCU -- S/PDIF --> MUX[2:1 mux<br/>optional]
-  RX[Optical receiver<br/>optional, not fitted] -.-> MUX
+  MCU -- S/PDIF --> MUX[2:1 mux]
+  RX[Optical receiver<br/>module not fitted] -.-> MUX
   RX -.-> MCU
   MUX --> TX[Optical transmitter]
-  MUX -.-> COAX[Coax out<br/>optional, not fitted]
+  MCU -- S/PDIF copy --> COAX[Coax out<br/>jack not fitted]
   MCU --> LED[Red LED]
   BTN[User button] --> MCU
   PP -- battery sense --> MCU
@@ -57,9 +57,10 @@ flowchart LR
   MCU -- power switch --> TX
 ```
 
-If the optional optical input is not fitted, the mux is still populated and
-held on the MCU's own S/PDIF signal (or bypassed by a 0 Ω jumper — decide in
-schematic).
+Everything for the optional features is assembled by JLC except the
+connectors and the optical receiver module, so enabling one is just a matter
+of soldering on the through-hole part. The mux is always fitted; with
+MUX_SEL low (its reset default) it passes the MCU's own S/PDIF.
 
 ## Behaviour
 
@@ -168,7 +169,8 @@ charging devices; revisit if a host complains.
   JLCPCB, so no external flash.
 - 12 MHz crystal, the core regulator inductor and decoupling exactly per
   Raspberry Pi's *Hardware design with RP2350* minimal design.
-- SWD pads (or 3-pin 1.27 mm header), UART TX/RX test pads.
+- Unpopulated 1×6 0.1″ (2.54 mm) header J3: SWCLK, SWDIO, RUN, UART_TX,
+  UART_RX, GND.
 
 ### USB
 
@@ -183,14 +185,20 @@ charging devices; revisit if a host complains.
   through-hole, hand-soldered). Locked in; parts ordered. See [parts.md](parts.md#optical-transmitter).
 - Supply switched by a P-MOSFET from a GPIO so it can be off between bursts.
 - Optional coax: resistor divider to ≈ 0.5 Vpp into 75 Ω, DC-blocking
-  capacitor, PCB RCA jack. Not fitted by default; the board works without it.
+  capacitor, PCB RCA jack. The divider and capacitor are fitted; only the
+  jack is left off. It is driven from its own GPIO (COAX_GEN, GPIO1), not the
+  optical line, so the 340 Ω load costs nothing unless firmware enables it:
+  the pin is held low otherwise. Coax carries the MCU's own stream only, not
+  optical-in passthrough.
 
 ### Optional optical input
 
 - Optical receiver module (through-hole, 3.3 V capable), not fitted by
-  default. Output goes to the mux and to an MCU GPIO for decoding.
-- 2:1 single-gate mux (74LVC1G157-type, SOT-23-6 / SC-70) selecting
-  MCU-generated vs. received S/PDIF.
+  default; its supply switch, filter and decoupling are fitted. Output goes
+  to the mux and to GPIO5 (SPDIF_RX), whose pad pull-down holds the line low
+  when the module is absent.
+- 2:1 single-gate mux (74LVC1G157, fitted) selecting MCU-generated vs.
+  received S/PDIF.
 
 ### Power parts
 
@@ -200,9 +208,9 @@ AO3401A P-MOSFETs and B5819W Schottkys. See [parts.md](parts.md).
 ### De-risking (no prototype before fabrication)
 
 - Test points on VBUS, VSYS, VBAT, 3V3, and the S/PDIF signal.
-- 0 Ω jumpers at the boundaries of the charger, load-sharing and LDO, so a
-  wrong block can be bypassed or patched.
-- Optional footprints listed above, left unfitted.
+- 0 Ω link (R9) between the LDO and the +3V3 rail, so the MCU side can be
+  powered from the bench if the power path is wrong.
+- Optional features fully assembled except their connectors and modules.
 - BOOTSEL button and SWD access.
 
 ### Assembly split
@@ -228,5 +236,23 @@ AO3401A P-MOSFETs and B5819W Schottkys. See [parts.md](parts.md).
 1. Enclosure: off-the-shelf box or 3D-printed? Determines board outline and
    connector placement.
 2. Long-press button action.
-3. Whether to fit the 2:1 mux when the optical input is not fitted, or bypass
-   it with a 0 Ω jumper.
+3. ~~Mux fitted or bypassed?~~ Fitted (all optional-feature parts except
+   connectors and modules are assembled).
+
+## GPIO map
+
+| GPIO | Net | Use |
+|---|---|---|
+| 0 | SPDIF_GEN | Generated S/PDIF to the mux (PIO) |
+| 1 | COAX_GEN | Same stream for coax, held low unless enabled (PIO) |
+| 2 | MUX_SEL | Mux select: low = generated, high = optical in |
+| 3 | TX_EN_N | Optical TX supply, active low |
+| 4 | RX_EN_N | Optical RX supply, active low |
+| 5 | SPDIF_RX | Received S/PDIF (pad pull-down on) |
+| 6 | LED | Red LED |
+| 7 | BTN | User button |
+| 8 | CHRG_N | Charger: charging |
+| 9 | STDBY_N | Charger: done |
+| 10 | VBUS_DET | VBUS present (divider) |
+| 12, 13 | UART_TX, UART_RX | Debug UART (header J3) |
+| 26 (ADC0) | VBAT_SENSE | Battery voltage, 1 M/1 M divider |

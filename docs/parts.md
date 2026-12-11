@@ -11,20 +11,20 @@ economic PCBA; verify at checkout).
 
 | Ref | Function | Part | LCSC | Class | Stock | Unit $ | Package |
 |---|---|---|---|---|---|---|---|
-| U1 | MCU with 2 MB in-package flash | Raspberry Pi RP2354A | C41378174 | Ext | 898 | 1.25 | QFN-60 7×7 |
+| U4 | MCU with 2 MB in-package flash | Raspberry Pi RP2354A | C41378174 | Ext | 898 | 1.25 | QFN-60 7×7 |
 | Y1 | 12 MHz crystal (Pico 2 part) | Abracon ABM8-272-T3 | C20625731 | Ext | 12 051 | 0.40 | 3225-4 |
 | L1 | RP2354 core regulator inductor, 3.3 µH (Pico 2 part, polarity-marked) | Abracon AOTA-B201610S3R3-101-T | C42411119 | Ext | 136 | 0.30 | 0806 |
 | J1 | USB-C receptacle, 16-pin USB 2.0 | HRO TYPE-C-31-M-12 | C165948 | Ext | 199 352 | 0.19 | SMD |
 | D1 | USB ESD (D+, D−, VBUS) | SRV05-4-P-T7 | C85364 | Preferred | 71 926 | 0.21 | SOT-23-6 |
-| U2 | Li-ion charger, 4.2 V, set to ≈400 mA | TP4056-42-ESOP8 | C16581 | Preferred | 147 805 | 0.18 | ESOP-8 |
-| U3 | Cell protector | DW01A | C351410 | Ext | 62 093 | 0.04 | SOT-23-6 |
-| Q1 | Protector dual N-MOSFET | FS8205A | C2830320 | Ext | 129 333 | 0.05 | SOT-23-6 |
-| U4 | 3.3 V LDO, 1 µA Iq, 200 mA | Torex XC6206P332MR-G | C5446 | Basic | 734 728 | 0.13 | SOT-23 |
-| Q2–Q4 | Load sharing, reverse-polarity, optical TX power switch | AO3401A (P-ch) | C15127 | Basic | 802 514 | 0.08 | SOT-23 |
-| Q5 | Spare N-ch (battery-sense switch if needed) | AO3400A | C20917 | Basic | 1 393 622 | 0.08 | SOT-23 |
-| D2, D3 | Load-sharing / VBUS OR Schottky | B5819W SL | C8598 | Basic | 1 715 884 | 0.02 | SOD-123 |
+| U1 | Li-ion charger, 4.2 V, set to ≈400 mA | TP4056-42-ESOP8 | C16581 | Preferred | 147 805 | 0.18 | ESOP-8 |
+| U2 | Cell protector | DW01A | C351410 | Ext | 62 093 | 0.04 | SOT-23-6 |
+| Q2 | Protector dual N-MOSFET | FS8205A | C2830320 | Ext | 129 333 | 0.05 | SOT-23-6 |
+| U3 | 3.3 V LDO, 1 µA Iq, 200 mA | Torex XC6206P332MR-G | C5446 | Basic | 734 728 | 0.13 | SOT-23 |
+| Q1, Q3–Q5 | Reverse-polarity, load sharing, optical TX and RX power switches | AO3401A (P-ch) | C15127 | Basic | 802 514 | 0.08 | SOT-23 |
+| D2–D4 | VBUS OR (both USB-C) and load-sharing Schottky | B5819W SL | C8598 | Basic | 1 715 884 | 0.02 | SOD-123 |
+| U6 | 2:1 S/PDIF source mux (optical in vs. generated) | 74LVC1G157GW | C135822 | Ext | — | 0.21 | SC-88 / TSSOP-6 |
 | LED1 | Red status LED | KT-0603R | C2286 | Basic | 9.7 M | 0.01 | 0603 |
-| SW1, SW2 | User button, BOOTSEL | TS-1187A-B-A-B | C318884 | Basic | 384 073 | 0.02 | 5.1×5.1 SMD |
+| SW1, SW2 | BOOTSEL, user button | TS-1187A-B-A-B | C318884 | Basic | 384 073 | 0.02 | 5.1×5.1 SMD |
 | — | Resistors, capacitors | JLC Basic 0402/0603 | — | Basic | — | — | — |
 
 Loading-fee parts in the core: U1, Y1, L1, J1, U3, Q1 → 6 × ≈$3.
@@ -48,9 +48,10 @@ Loading-fee parts in the core: U1, Y1, L1, J1, U3, Q1 → 6 × ≈$3.
 |---|---|---|---|---|
 | U5 | Optical transmitter | Multicomp Pro MP-FCR6842031T | element14 NZ 3712055 / 395890801, NZ$3.36 | **Locked in, ordered.** See below |
 | BT1 | 18650 holder | Keystone 1042 footprint (stock KiCad) | Keystone 1042, or BH-18650-1 (LCSC C49118395) if it fits that footprint | Through-hole. Check the chosen holder against the footprint before layout |
+| J3 | Debug / UART header (optional) | 1×6 pin header, 2.54 mm | Any | Footprint only: SWCLK, SWDIO, RUN, UART_TX, UART_RX, GND |
+| J2 | Power-only USB-C (optional) | GCT USB4125 footprint | — | Connector only; its diode and CC resistors are assembled |
 | J4 | Coax RCA jack (optional) | Generic PCB RCA | Local / AliExpress | Not at JLC by search. Footprint is a placeholder (`customs:RCA_TBD`) until a part is chosen |
 | U7 | Optical receiver (optional) | Toshiba TORX1350 (reference) | Same problem as U5 | Symbol pinout is a placeholder |
-| U6 | 2:1 mux (optional, for optical in) | 74LVC1G157GW | LCSC C135822, $0.21 (Ext) | TSSOP-6, 0.65 mm — hand-solderable. Bypassed by a 0 Ω jumper when not fitted, saving a loading fee. |
 
 ### Optical transmitter
 
