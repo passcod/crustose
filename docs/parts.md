@@ -13,7 +13,7 @@ economic PCBA; verify at checkout).
 |---|---|---|---|---|---|---|---|
 | U4 | MCU with 2 MB in-package flash | Raspberry Pi RP2354A | C41378174 | Ext | 898 | 1.25 | QFN-60 7×7 |
 | Y1 | 12 MHz crystal (Pico 2 part) | Abracon ABM8-272-T3 | C20625731 | Ext | 12 051 | 0.40 | 3225-4 |
-| L1 | RP2354 core regulator inductor, 3.3 µH (Pico 2 part, polarity-marked) | Abracon AOTA-B201610S3R3-101-T | C42411119 | Ext | 136 | 0.30 | 0806 |
+| L1 | RP2354 core regulator inductor, 3.3 µH (Pico 2 part, polarity-marked) | Abracon AOTA-B201610S3R3-101-T | C42411119 | Ext | 58 | 0.30 | 0806 |
 | J1 | USB-C receptacle, 16-pin USB 2.0 | HRO TYPE-C-31-M-12 | C165948 | Ext | 199 352 | 0.19 | SMD |
 | D1 | USB ESD (D+, D−, VBUS) | SRV05-4-P-T7 | C85364 | Preferred | 71 926 | 0.21 | SOT-23-6 |
 | U1 | Li-ion charger, 4.2 V, set to ≈400 mA | TP4056-42-ESOP8 | C16581 | Preferred | 147 805 | 0.18 | ESOP-8 |
@@ -26,9 +26,14 @@ economic PCBA; verify at checkout).
 | U6 | 2:1 S/PDIF source mux (optical in vs. generated; pinout checked, Nexperia Rev. 12) | 74LVC1G157GW | C135822 | Ext | — | 0.21 | SC-88 / TSSOP-6 |
 | LED1, LED2 | Red status LED; backwards-cell warning LED (next to the holder) | KT-0603R | C2286 | Basic | 9.7 M | 0.01 | 0603 |
 | SW1, SW2 | BOOTSEL, user button | TS-1187A-B-A-B | C318884 | Basic | 384 073 | 0.02 | 5.1×5.1 SMD |
+| J2 | Second USB-C, power only (charger left plugged in) | HRO TYPE-C-31-M-17 | C283540 | Ext | 7 774 | 0.20 | SMD 6P |
+| BT1 | 18650 holder, 180° clip type (takes longer cells than spring holders) | MYOUNG BH-18650-B1BA002 | C2988620 | Ext | 2 091 | 1.47 | SMD, 77×21 mm |
 | — | Resistors, capacitors | JLC Basic 0402/0603 | — | Basic | — | — | — |
 
-Loading-fee parts in the core: U1, Y1, L1, J1, U3, Q1 → 6 × ≈$3.
+Loading-fee (Ext) parts in the core: U4, Y1, L1, J1, U2, Q2, U6, J2, BT1 →
+9 × ≈$3. J2 adds about US$0.20 a board plus one loading fee (≈$3 an order).
+The cheaper TYPE-C-31-M-17A (C22464426, $0.11, 2 297 in stock) is an
+alternative, but check its footprint against the -17's before swapping.
 
 ### Changes from the spec draft
 
@@ -48,11 +53,9 @@ Loading-fee parts in the core: U1, Y1, L1, J1, U3, Q1 → 6 × ≈$3.
 | Ref | Function | Part | Source | Notes |
 |---|---|---|---|---|
 | U5 | Optical transmitter | Multicomp Pro MP-FCR6842031T | element14 NZ 3712055 / 395890801, NZ$3.36 | **Locked in, ordered.** See below |
-| BT1 | 18650 holder | Keystone 1042 (footprint: stock KiCad) | Keystone 1042 (DigiKey, Arrow, element14), not at JLC | **Surface-mount** with large tabs: hand-solderable with a big iron, but not through-hole. The through-hole BH-18650-1 (LCSC C49118395, 689 in stock) would need a different footprint. Check maximum cell length if protected cells should fit |
 | J3 | Debug / UART header (optional) | 1×6 pin header, 2.54 mm | Any | Footprint only: SWCLK, SWDIO, RUN, UART_TX, UART_RX, GND |
-| J2 | Power-only USB-C (optional) | GCT USB4125 footprint | — | Connector only; its diode and CC resistors are assembled |
 | J4 | Coax RCA jack (optional) | Generic PCB RCA | Local / AliExpress | Not at JLC by search. Footprint is a placeholder (`customs:RCA_TBD`) until a part is chosen |
-| U7 | Optical receiver (optional) | Toshiba TORX1350 (reference) | Same problem as U5 | Symbol pinout is a placeholder |
+| U7 | Optical receiver (optional) | Multicomp Pro MP-FCR6842032R (suggested) | element14 3958909, price to check | Same family as U5. Pins 1 Vout, 2 GND, 3 Vcc (Cliff FCR6842032R datasheet), which matches the symbol. 2.7–5.5 V, 16 Mb/s. Footprint to be drawn from its datasheet. JLC has no usable receiver (TORX1350 $27 with 1 in stock, PLR135 and FCR684205R out of stock); the Cliff FCR684205R is NZ$11.68 at element14 |
 
 ### Optical transmitter
 
@@ -104,17 +107,17 @@ at risk.
 | Ref | Part | JLC stock | Status | Notes |
 |---|---|---|---|---|
 | U4 | RP2354A | 856 | Active | Raspberry Pi commits to production until at least January 2045 |
-| **L1** | **AOTA-B201610S3R3-101-T** | **58** (136 a week ago) | Active (distributors: Production) | **Supply risk.** The only polarity-marked inductor the RP2350 regulator is specified with; there is no drop-in alternative at JLC. Reserve stock now (JLC parts pre-order into a private library), or use JLC global sourcing from DigiKey/Mouser. An Abracon EOL notice for the older ASPI-2010 series names AOTA-B201610S as its replacement, which points to AOTA being current |
+| **L1** | **AOTA-B201610S3R3-101-T** | **58** (136 a week ago) | Active (distributors: Production) | **Low stock, kept as-is (decision 2026-12-11).** It is the inductor the RP2350 regulator is specified and characterised with. If JLC can't supply it at order time, respin with a substitute: many 3.3 µH 2016 molded inductors are in stock (e.g. TDK VLS201612HBX-3R3M-1, C2042572, 3 847 in stock), but none is a verified drop-in, and polarity marking and orientation must be checked from the substitute's datasheet. JLC global sourcing from DigiKey/Mouser is another route. An Abracon EOL notice for the older ASPI-2010 series names AOTA-B201610S as its replacement, which points to AOTA being current |
 | Y1 | ABM8-272-T3 | 11 877 | Active (DigiKey) | Regional stock varies elsewhere; fine at JLC |
 | U6 | 74LVC1G157GW,125 | 8 332 | Active (Nexperia) | |
 | U3 | XC6206P332MR-G | 734 914 (Basic) | Active (Arrow) | Torex's NRND notice is for the different XC6207 series |
 | Q1, Q3–Q5 | AO3401A | 804 599 (Basic) | Mixed: AOS lists AO3401 in full production; a few distributors say NRND | Low risk: Basic, huge stock, many pin-compatible second sources at JLC |
 | D1 | SRV05-4-P-T7 (ProTek) | 71 858 (Preferred) | No lifecycle data found | Healthy stock |
-| J2 | GCT USB4125 (not fitted) | — | Active (distributors) | |
-| BT1 | Keystone 1042 | — | Active (DigiKey) | ~11-week factory lead time at DigiKey; Arrow had 3 600 in stock |
+| J2 | HRO TYPE-C-31-M-17 | 7 774 | No lifecycle data (generic) | Healthy stock |
+| BT1 | MYOUNG BH-18650-B1BA002 | 2 091 | No lifecycle data | Healthy stock; $1.28 at 10+ |
 
-Nothing in the design is obsolete or end-of-life. The one action is to secure
-L1 before ordering.
+Nothing in the design is obsolete or end-of-life. L1 is the one thin-stock
+part; the plan is to order as-is and respin if JLC can't supply it.
 
 ## Firmware stack check
 

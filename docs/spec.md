@@ -39,7 +39,7 @@ flowchart LR
   USBC[USB-C receptacle<br/>USB 2.0 FS + 5 V] --> ESD[ESD protection]
   ESD -- D+/D- --> MCU
   USBC -- VBUS --> CHG[Li-ion charger]
-  USBC2[Optional 2nd USB-C<br/>power only, jack not fitted] -. VBUS .-> CHG
+  USBC2[2nd USB-C<br/>power only] -. VBUS .-> CHG
   CHG --> PROT[Cell protection<br/>DW01A + dual FET]
   PROT --- CELL[(18650 cell<br/>unprotected OK)]
   CHG --> PP[Load sharing<br/>VBUS or battery]
@@ -127,13 +127,14 @@ happens only around silence, so it is not audible. The PIO decodes the input
 
 - USB-C VBUS (PC or any charger). While present, the board runs from VBUS and
   charges the cell.
-- Optional second USB-C (power only, not fitted) for a permanently connected
-  charger; ORed with the main VBUS.
+- Second USB-C (power only, fitted) for a permanently connected charger;
+  ORed with the main VBUS.
 - 18650 cell when no VBUS.
 
 ### Cell and protection
 
-- Single 18650 in a holder; cells are typically unprotected, so the board
+- Single 18650 in a MYOUNG BH-18650-B1BA002 holder (SMT, clip type rather
+  than spring type, which takes longer cells better); cells are typically unprotected, so the board
   provides protection: DW01A-type protector + dual N-MOSFET (8205A-type) for
   over-charge, over-discharge, over-current and short circuit.
 - Reverse-insertion protection (holders aren't keyed): P-MOSFET Q1 in the
@@ -170,8 +171,9 @@ holder:
   3.2–3.4 V, and the load is under 0.1 A. The extra ≈ 50 mΩ costs nothing at
   that current. Capacity and battery life are the same.
 - **Fit is the catch:** protected cells are about 67–70 mm long against 65 mm
-  for unprotected, and some are button-top. Whether one fits depends on the
-  holder; check its datasheet for maximum cell length before layout.
+  for unprotected, and some are button-top. The BH-18650-B1 clip holder was
+  picked because it copes better with longer cells than spring holders do,
+  but its datasheet gives no maximum cell length; try the actual cells.
 
 So the user-facing rule can be "any 18650 that fits; protection is built in,
 so unprotected cells are fine", not "unprotected only".
@@ -223,7 +225,8 @@ charging devices; revisit if a host complains.
 
 ### Optional optical input
 
-- Optical receiver module (through-hole, 3.3 V capable), not fitted by
+- Optical receiver module (through-hole, 3.3 V capable; suggested Multicomp
+  Pro MP-FCR6842032R, same family as the transmitter), not fitted by
   default; its supply switch, filter and decoupling are fitted. Output goes
   to the mux and to GPIO5 (SPDIF_RX), whose pad pull-down holds the line low
   when the module is absent.
@@ -247,8 +250,9 @@ AO3401A P-MOSFETs and B5819W Schottkys. See [parts.md](parts.md).
 
 - JLCPCB PCBA: everything SMD, including the USB-C receptacle and RP2350.
   Prefer Basic parts; Extended where unavoidable.
-- Hand-soldered: 18650 holder, optical transmitter (and optional
-  receiver/RCA jack), buttons if through-hole.
+- Hand-soldered: optical transmitter (and optional receiver, RCA jack and
+  debug header). The 18650 holder and both USB-C receptacles are SMT and
+  assembled by JLC.
 
 ## Firmware (outline)
 
