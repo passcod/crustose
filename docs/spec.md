@@ -7,6 +7,8 @@ many of them can only be woken again by remote or button. Crustose injects a
 short, quiet tone whenever its inputs have been silent for a while — with or
 without a PC attached.
 
+Parts chosen so far: [parts.md](parts.md).
+
 Status: draft, not yet reviewed against a schematic. Items marked **verify**
 must be checked against datasheets or the JLCPCB parts library before layout.
 
@@ -136,9 +138,7 @@ happens only around silence, so it is not audible. The PIO decodes the input
   in the schematic so it doesn't fight the low-side protector.
 - Charge current ≈ 400 mA (fits a USB 2.0 port's 500 mA with headroom); about
   7–8 h from empty for a 3000 mAh cell.
-- Charge termination voltage: 4.2 V standard; consider a 4.1 V option for a
-  cell that sits on charge most of the time (needs a charger with selectable
-  voltage — **verify** part choice).
+- Charge termination voltage: 4.2 V (TP4056).
 - Firmware stops the keepalive and deep-sleeps at ≈ 3.2 V; the protector's
   over-discharge cutoff is only a backstop.
 - Battery voltage measured through a high-value divider (≈ 2 µA) into an ADC
@@ -164,9 +164,8 @@ charging devices; revisit if a host complains.
 
 ### Microcontroller
 
-- RP2350A (QFN-60). Prefer **RP2354A** (same chip with 2 MB flash in the
-  package) if JLCPCB stocks it — removes the external flash. **verify**
-- Otherwise external QSPI flash (≥ 2 MB, SOIC-8 or USON-8).
+- RP2354A (QFN-60): RP2350A with 2 MB flash in the package, stocked at
+  JLCPCB, so no external flash.
 - 12 MHz crystal, the core regulator inductor and decoupling exactly per
   Raspberry Pi's *Hardware design with RP2350* minimal design.
 - SWD pads (or 3-pin 1.27 mm header), UART TX/RX test pads.
@@ -175,7 +174,7 @@ charging devices; revisit if a host complains.
 
 - USB-C 16-pin receptacle, USB 2.0 only. 5.1 kΩ pull-down on CC1 and CC2
   (separate resistors).
-- ESD: USBLC6-2SC6 (SOT-23-6) on D+/D−.
+- ESD: SRV05-4 (SOT-23-6) on D+/D− and VBUS.
 - 27 Ω series resistors on D+/D− (per RP2350 reference).
 
 ### S/PDIF outputs
@@ -194,15 +193,10 @@ charging devices; revisit if a host complains.
 - 2:1 single-gate mux (74LVC1G157-type, SOT-23-6 / SC-70) selecting
   MCU-generated vs. received S/PDIF.
 
-### Power parts (candidates, all **verify**)
+### Power parts
 
-| Function | Candidate | Package |
-|---|---|---|
-| Charger | MCP73831 (or TP4056 family) | SOT-23-5 / SOP-8 |
-| Load sharing | P-MOSFET + Schottky (Microchip AN1149) | SOT-23 |
-| Protector | DW01A + FS8205A | SOT-23-6 + TSSOP-8 / SOT-23-6 |
-| 3.3 V LDO | ME6211C33 / AP2112K-3.3 or lower-Iq equivalent | SOT-23-5 |
-| VBUS OR (2nd port) | Schottky diodes | SOD-123 |
+TP4056 charger, DW01A + FS8205A protector, XC6206 3.3 V LDO (1 µA Iq),
+AO3401A P-MOSFETs and B5819W Schottkys. See [parts.md](parts.md).
 
 ### De-risking (no prototype before fabrication)
 
@@ -227,16 +221,14 @@ charging devices; revisit if a host complains.
 - Power manager: VBUS detection, battery measurement, low-battery cutoff,
   dormant sleep between bursts.
 - Settings in flash.
-- Language/stack: **to decide** — Rust (embassy-rp, embassy-usb) vs. C
-  (pico-sdk + TinyUSB). TinyUSB has mature UAC2 examples; check embassy-usb's
-  audio class support before choosing Rust.
+- Rust: embassy-rp (rp235xa) + embassy-usb (UAC1 speaker class with
+  explicit feedback). See [parts.md](parts.md#firmware-stack-check).
 
 ## Open questions
 
-1. Firmware language: Rust or C?
+1. Optical transmitter source (see [parts.md](parts.md#optical-transmitter-sourcing)).
 2. Enclosure: off-the-shelf box or 3D-printed? Determines board outline and
    connector placement.
-3. Charge voltage: plain 4.2 V, or a charger with a 4.1 V option?
-4. Long-press button action.
-5. Whether to fit the 2:1 mux when the optical input is not fitted, or bypass
+3. Long-press button action.
+4. Whether to fit the 2:1 mux when the optical input is not fitted, or bypass
    it with a 0 Ω jumper.
