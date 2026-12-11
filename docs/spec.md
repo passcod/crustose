@@ -217,8 +217,8 @@ charging devices; revisit if a host complains.
   through-hole, hand-soldered). Locked in; parts ordered. See [parts.md](parts.md#optical-transmitter).
 - Supply switched by a P-MOSFET from a GPIO so it can be off between bursts.
 - Optional coax: resistor divider to ≈ 0.5 Vpp into 75 Ω, DC-blocking
-  capacitor, PCB RCA jack. The divider and capacitor are fitted; only the
-  jack is left off. It is driven from its own GPIO (COAX_GEN, GPIO1), not the
+  capacitor, PCB RCA jack (Same Sky RCJ-017). The divider and capacitor are
+  fitted; only the jack is left off. It is driven from its own GPIO (COAX_GEN, GPIO1), not the
   optical line, so the 340 Ω load costs nothing unless firmware enables it:
   the pin is held low otherwise. Coax carries the MCU's own stream only, not
   optical-in passthrough.

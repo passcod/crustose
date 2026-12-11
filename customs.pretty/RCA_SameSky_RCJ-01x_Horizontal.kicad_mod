@@ -1,0 +1,271 @@
+(footprint "RCA_SameSky_RCJ-01x_Horizontal"
+	(version 20260206)
+	(generator "pcbnew")
+	(generator_version "10.0")
+	(layer "F.Cu")
+	(descr "Same Sky (formerly CUI Devices) RCJ-01x RCA jack, through-hole, right angle (RCJ-017 = orange, LCSC C22359757). From the RCJ-01 datasheet dated 11/21/2022, page 2, recommended PCB layout: three 2.6 mm shield holes, one at the front and two 10.0 mm apart in a row 4.5 mm behind it, with a 1.7 mm centre-contact hole between them; body face 0.7 mm in front of the front hole; body 10.6 mm wide, 14.5 mm deep including the 8.3 mm barrel. Pad 1 is the centre contact and pad 2 the shield, to match the Conn_Coaxial symbol; the datasheet numbers them the other way round. Opening towards -Y.")
+	(tags "rca phono jack coax spdif RCJ-017")
+	(property "Reference" "J**"
+		(at 0 7.8 0)
+		(layer "F.SilkS")
+		(uuid "d7b07506-021b-577d-92e4-14967f384ed3")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "RCA_SameSky_RCJ-01x_Horizontal"
+		(at 0 9.3 0)
+		(layer "F.Fab")
+		(uuid "f7ac3180-0e9f-5eb0-8571-296bd63b303a")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "80beaeef-1da4-5490-84f8-9293982b50ad")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.1905)
+			)
+		)
+	)
+	(property "Description" "RCA jack, right angle"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "9537add0-13ff-5397-a571-d14c7b08ac35")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.1905)
+			)
+		)
+	)
+	(attr through_hole)
+	(duplicate_pad_numbers_are_jumpers no)
+	(fp_line
+		(start -5.3 -0.7)
+		(end 5.3 -0.7)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "5baca739-1497-5e99-b1ad-bfd7551ecfc6")
+	)
+	(fp_line
+		(start 5.3 -0.7)
+		(end 5.3 5.8)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "d6c21b4a-32d3-5187-a593-b2f3aada6f6c")
+	)
+	(fp_line
+		(start 5.3 5.8)
+		(end -5.3 5.8)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "16d90d5a-2d52-5172-8d76-82ed0b83dbf7")
+	)
+	(fp_line
+		(start -5.3 5.8)
+		(end -5.3 -0.7)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "238f1a64-32e6-5cbf-a8f8-b65fcdb1dfa0")
+	)
+	(fp_line
+		(start -4.15 -8.7)
+		(end 4.15 -8.7)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "7296fc85-dd87-5521-b589-3a2c2a402e45")
+	)
+	(fp_line
+		(start 4.15 -8.7)
+		(end 4.15 -0.7)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "fe8bde2d-1c1b-5d48-baa1-5b050593d137")
+	)
+	(fp_line
+		(start 4.15 -0.7)
+		(end -4.15 -0.7)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "6366962d-b6d1-5da3-bc24-d374957ee30b")
+	)
+	(fp_line
+		(start -4.15 -0.7)
+		(end -4.15 -8.7)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "adcadbd2-4e21-5f44-a4ec-a4df919f2cb4")
+	)
+	(fp_line
+		(start -5.41 -0.81)
+		(end -5.41 2.4)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "e28a449c-ca5f-5a95-9d9d-bd82f60a1a8c")
+	)
+	(fp_line
+		(start 5.41 -0.81)
+		(end 5.41 2.4)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "ea12039b-d3b2-5faf-9766-7cc9073b8d64")
+	)
+	(fp_line
+		(start -5.41 -0.81)
+		(end -2.2 -0.81)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "61626a1d-fa08-5a0b-9096-798fc8b62fd9")
+	)
+	(fp_line
+		(start 2.2 -0.81)
+		(end 5.41 -0.81)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "23532269-dc98-5c3c-ba71-f831fe38beac")
+	)
+	(fp_line
+		(start -7.05 -8.95)
+		(end 7.05 -8.95)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "2a685899-d9f2-583f-8ea9-cfa6a0b8135b")
+	)
+	(fp_line
+		(start 7.05 -8.95)
+		(end 7.05 6.55)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "638df336-274e-5b87-996e-9d8bf342220c")
+	)
+	(fp_line
+		(start 7.05 6.55)
+		(end -7.05 6.55)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "09bd1d8e-0003-59e4-baea-5614d152c908")
+	)
+	(fp_line
+		(start -7.05 6.55)
+		(end -7.05 -8.95)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "a1a6a817-ffa8-5dd5-89c0-5e87201e1cce")
+	)
+	(fp_text user "${REFERENCE}"
+		(at 0 2.25 0)
+		(layer "F.Fab")
+		(uuid "00a26965-4ac2-5285-bbf0-bd415c117c9b")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.12)
+			)
+		)
+	)
+	(fp_text user "opening"
+		(at 0 -7.5 0)
+		(layer "F.Fab")
+		(uuid "ccc5812e-3087-5f0d-8cdf-c1b6c2a6dec3")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.12)
+			)
+		)
+	)
+	(pad "1" thru_hole rect
+		(at 0 4.5)
+		(size 2.6 2.6)
+		(drill 1.7)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "451a8404-808f-5f34-ab51-b986148dac63")
+	)
+	(pad "2" thru_hole circle
+		(at 0 0)
+		(size 3.6 3.6)
+		(drill 2.6)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "5eb4122a-9403-50d4-9b74-de149df6c18c")
+	)
+	(pad "2" thru_hole circle
+		(at -5 4.5)
+		(size 3.6 3.6)
+		(drill 2.6)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "9aef8587-2459-521d-8312-16093f39c155")
+	)
+	(pad "2" thru_hole circle
+		(at 5 4.5)
+		(size 3.6 3.6)
+		(drill 2.6)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "c2c67860-0801-59c8-8624-cec64934e672")
+	)
+	(embedded_fonts no)
+)

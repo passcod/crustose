@@ -12,19 +12,19 @@ Hardware: KiCad 10, fabricated and assembled by JLCPCB.
 ## Schematic status
 
 `crustose.kicad_sch` is the v1 draft (one sheet). It passes ERC with no
-errors; the warnings left are the placeholder RCA footprint and, outside a
-full KiCad install, the stock libraries.
+errors; the warnings left are library-table ones, because the check runs
+outside a full KiCad install.
 
 To check before layout:
 
-- Optical receiver (U7, not fitted): suggested Multicomp Pro MP-FCR6842032R
-  (element14 3958909; pins 1 Vout, 2 GND, 3 Vcc, matching the symbol). Its
-  footprint is still to be drawn from its datasheet.
-- RCA jack (J4, not fitted): footprint `customs:RCA_TBD` is a placeholder.
+- Optical receiver U7 (not fitted): Multicomp Pro MP-FCR6842032R, footprint
+  drawn from the Cliff FCR6842032R datasheet; same pin and peg layout as the
+  transmitter. RCA jack J4 (not fitted): Same Sky RCJ-017, footprint from its
+  recommended layout. Test-fit both on a 1:1 print, like the transmitter.
 - Battery holder BT1 is the MYOUNG BH-18650-B1BA002 (SMT, assembled by JLC),
   footprint `customs:BatteryHolder_MYOUNG_BH-18650-B1BA002` drawn from its
-  datasheet. Its locating peg's side is ambiguous in the drawing, so a hole is
-  drilled on both sides of the axis.
+  datasheet. The peg is at the + end; which side of the long axis it sits
+  on is ambiguous in the drawing, so a hole is drilled on both sides.
 - Place LED2 (backwards-cell warning) right next to the holder.
 - The 12 MHz crystal circuit is tuned for 3.3 V IOVDD, and LDO dropout lowers
   the rail near battery cutoff. Consider a firmware cutoff around 3.4 V.

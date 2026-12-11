@@ -2832,7 +2832,7 @@
 					)
 				)
 			)
-			(property "Footprint" ""
+			(property "Footprint" "customs:Toslink_RX_Multicomp_MP-FCR6842032R"
 				(at 0 0 0)
 				(hide yes)
 				(show_name no)
@@ -2854,7 +2854,7 @@
 					)
 				)
 			)
-			(property "Description" "Optical (TOSLINK) receiver jack, 3.3 V. Part and pinout not chosen yet."
+			(property "Description" "Optical (TOSLINK) receiver jack, 2.7-5.5 V, 16 Mb/s (Multicomp Pro MP-FCR6842032R)"
 				(at 0 0 0)
 				(hide yes)
 				(show_name no)
@@ -11581,7 +11581,7 @@
 		)
 		(uuid "f06520c4-d932-557c-821e-686ba29c0f1e")
 	)
-	(text "Coax out (jack not fitted): own GPIO,\nheld low unless enabled.\n240/100 Ω → ≈0.5 Vpp into 75 Ω."
+	(text "Coax out (RCA jack not fitted): own GPIO,\nheld low unless enabled.\n240/100 Ω → ≈0.5 Vpp into 75 Ω."
 		(exclude_from_sim no)
 		(at 358.14 107.95 0)
 		(effects
@@ -11590,7 +11590,7 @@
 			)
 			(justify left)
 		)
-		(uuid "30c6492e-daeb-59f2-9ced-bfc9d78545b9")
+		(uuid "6612e2cb-6728-594f-a9ea-f35a13767b04")
 	)
 	(text "U5: hand-soldered (element14 3712055).\nSPDIF held low while Q4 is off."
 		(exclude_from_sim no)
@@ -11603,7 +11603,7 @@
 		)
 		(uuid "613489b4-cdd3-530f-aa97-1c3c87ac93bc")
 	)
-	(text "Optical in: U7 not fitted (hand-solder,\nsuggested MP-FCR6842032R). Without it,\nSPDIF_RX relies on the GPIO5 pull-down."
+	(text "Optical in: U7 not fitted (hand-solder).\nWithout it, SPDIF_RX relies on the\nGPIO5 pad pull-down."
 		(exclude_from_sim no)
 		(at 330.2 190.5 0)
 		(effects
@@ -11612,7 +11612,7 @@
 			)
 			(justify left)
 		)
-		(uuid "f12e1000-027a-5dd6-afdc-82e70632dca3")
+		(uuid "2f23b21a-e5f0-5a62-8a11-96a1203ed7b8")
 	)
 	(label "RX_EN_N"
 		(at 355.6 139.7 0)
@@ -23400,7 +23400,7 @@
 				)
 			)
 		)
-		(property "Value" "RCA"
+		(property "Value" "RCJ-017"
 			(at 393.7 87.376 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -23410,7 +23410,7 @@
 				)
 			)
 		)
-		(property "Footprint" "customs:RCA_TBD"
+		(property "Footprint" "customs:RCA_SameSky_RCJ-01x_Horizontal"
 			(at 393.7 91.44 0)
 			(hide yes)
 			(show_name no)
@@ -23433,6 +23433,17 @@
 			)
 		)
 		(property "Description" "coaxial connector (BNC, SMA, SMB, SMC, Cinch/RCA, LEMO, ...)"
+			(at 393.7 91.44 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C22359757"
 			(at 393.7 91.44 0)
 			(hide yes)
 			(show_name no)
@@ -23908,7 +23919,7 @@
 				)
 			)
 		)
-		(property "Value" "Toslink_RX"
+		(property "Value" "MP-FCR6842032R"
 			(at 373.38 185.42 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -23918,7 +23929,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "customs:Toslink_RX_Multicomp_MP-FCR6842032R"
 			(at 373.38 167.64 0)
 			(hide yes)
 			(show_name no)
@@ -23940,7 +23951,7 @@
 				)
 			)
 		)
-		(property "Description" "Optical (TOSLINK) receiver jack, 3.3 V. Part and pinout not chosen yet."
+		(property "Description" "Optical (TOSLINK) receiver jack, 2.7-5.5 V, 16 Mb/s (Multicomp Pro MP-FCR6842032R)"
 			(at 373.38 167.64 0)
 			(hide yes)
 			(show_name no)

@@ -54,8 +54,8 @@ alternative, but check its footprint against the -17's before swapping.
 |---|---|---|---|---|
 | U5 | Optical transmitter | Multicomp Pro MP-FCR6842031T | element14 NZ 3712055 / 395890801, NZ$3.36 | **Locked in, ordered.** See below |
 | J3 | Debug / UART header (optional) | 1×6 pin header, 2.54 mm | Any | Footprint only: SWCLK, SWDIO, RUN, UART_TX, UART_RX, GND |
-| J4 | Coax RCA jack (optional) | Generic PCB RCA | Local / AliExpress | Not at JLC by search. Footprint is a placeholder (`customs:RCA_TBD`) until a part is chosen |
-| U7 | Optical receiver (optional) | Multicomp Pro MP-FCR6842032R (suggested) | element14 3958909, price to check | Same family as U5. Pins 1 Vout, 2 GND, 3 Vcc (Cliff FCR6842032R datasheet), which matches the symbol. 2.7–5.5 V, 16 Mb/s. Footprint to be drawn from its datasheet. JLC has no usable receiver (TORX1350 $27 with 1 in stock, PLR135 and FCR684205R out of stock); the Cliff FCR684205R is NZ$11.68 at element14 |
+| J4 | Coax RCA jack (optional) | Same Sky (CUI) RCJ-017, orange, right angle | LCSC C22359757, US$2.21, 45 in stock (any RCJ-01x colour fits) | Footprint `customs:RCA_SameSky_RCJ-01x_Horizontal` from the datasheet's recommended layout. Pads numbered to the KiCad symbol (1 centre, 2 shield); the datasheet numbers them the other way round. Any RCA jack with the same hole layout works |
+| U7 | Optical receiver (optional) | Multicomp Pro MP-FCR6842032R | element14 3958909, about NZ$7.35 | Same family as U5. Pins 1 Vout, 2 GND, 3 Vcc (Cliff FCR6842032R datasheet v1.1), which matches the symbol. 2.7–5.5 V, 16 Mb/s. Footprint `customs:Toslink_RX_Multicomp_MP-FCR6842032R`: same pin and peg holes as U5, shorter body. The Cliff FCR684206R (optical receiver + RCA in one, NZ$16.54) was considered and rejected: it costs more than this part plus an RCA jack, stands 29 mm tall, and has a different footprint. JLC has no usable receiver (TORX1350 $27 with 1 in stock, PLR135 and FCR684205R out of stock); the Cliff FCR684205R is NZ$11.68 at element14 |
 
 ### Optical transmitter
 

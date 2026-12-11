@@ -998,7 +998,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "customs:Toslink_RX_Multicomp_MP-FCR6842032R"
 			(at 0 0 0)
 			(hide yes)
 			(show_name no)
@@ -1020,7 +1020,7 @@
 				)
 			)
 		)
-		(property "Description" "Optical (TOSLINK) receiver jack, 3.3 V. Part and pinout not chosen yet."
+		(property "Description" "Optical (TOSLINK) receiver jack, 2.7-5.5 V, 16 Mb/s (Multicomp Pro MP-FCR6842032R)"
 			(at 0 0 0)
 			(hide yes)
 			(show_name no)
