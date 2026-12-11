@@ -46,29 +46,47 @@ Loading-fee parts in the core: U1, Y1, L1, J1, U3, Q1 → 6 × ≈$3.
 
 | Ref | Function | Part | Source | Notes |
 |---|---|---|---|---|
-| U5 | Optical transmitter | Toshiba TOTX1350(F) (reference) | **Problem — see below** | 3-pin, 2.54 mm, through-hole |
+| U5 | Optical transmitter | Multicomp Pro MP-FCR6842031T | element14 NZ 3712055 / 395890801, NZ$3.36 | See below |
 | BT1 | 18650 holder | BH-18650-1 | LCSC C49118395, $0.27, 689 in stock (Ext) | Through-hole; or clips MY-18650-02 (C2979182) |
 | J2 | Coax RCA jack (optional) | Generic PCB RCA | Local / AliExpress | Not at JLC by search |
 | U6 | Optical receiver (optional) | Toshiba TORX1350 (reference) | Same problem as U5 | |
 | U7 | 2:1 mux (optional, for optical in) | 74LVC1G157GW | LCSC C135822, $0.21 (Ext) | TSSOP-6, 0.65 mm — hand-solderable. Bypassed by a 0 Ω jumper when not fitted, saving a loading fee. |
 
-### Optical transmitter sourcing
+### Optical transmitter
 
-JLC barely stocks consumer TOSLINK modules:
+**Chosen: Multicomp Pro MP-FCR6842031T** (element14 NZ, order code
+3712055 / 395890801, NZ$3.36 ex GST). JLC has no usable stock of any TOSLINK
+transmitter (TOTX1350: 2 units at $10.59; Everlight/generic: none), so this is
+bought separately and hand-soldered.
 
-- TOTX1350(F) C17385653: **2 in stock at $10.59**.
-- Everlight PLT133/T10W, DLT1150-type generics: listed, **0 stock**.
+From the datasheet (Multicomp Pro, 21/04/22 V1.0):
 
-Options:
+| | |
+|---|---|
+| Supply | 2.7–5.5 V; 3.3 V rail is fine (and stays above 2.7 V down to the 3.2 V battery cutoff) |
+| Input | TTL: VIH ≥ 2.0 V, VIL ≤ 0.8 V — driven directly from an RP2354 GPIO |
+| Speed | DC–16 Mb/s NRZ: 48 kHz and 96 kHz S/PDIF both fit |
+| Current | 5 mA typ, 10 mA max (lower than the spec's power-budget estimate) |
+| Pins | 1 GND, 2 Vcc, 3 Vin |
+| Decoupling | 100 nF within 7 mm of the leads |
 
-1. JLC Global Sourcing (DigiKey/Mouser stock) for TOTX1350 — not checkable
-   from the API used here.
-2. Buy locally or online (generic DLT1150/JX-T1-type modules are cheap on
-   AliExpress, but slow) and hand-solder.
-3. Buy the 2 JLC has, for the first 2 boards.
+Footprint (datasheet "PCB layout", top view, 1.6 mm board):
 
-Pinouts differ between brands, so the footprint must follow the exact part
-chosen. Decide the source before drawing the footprint.
+- 3 pins, Ø0.8 mm holes, 2.54 mm pitch in a row.
+- 2 plastic locating pegs, Ø2.6 mm (+0.1/−0) unplated holes, 7.62 mm apart,
+  centred on the middle pin, 3.75 mm from the pin row towards the jack opening.
+- Viewed from the front (looking into the jack), pins read 3-2-1 left to
+  right. So with the opening facing the board edge, pin 1 is on the right
+  when viewed from above.
+- Body 9.5 mm wide, 13.5 mm deep; the dust plug sticks out ~7.3 mm in front.
+
+MP-FCR6842032T (element14 3958910) has the same pinout and footprint, so it
+is a drop-in alternative. The Cliff FCR684205T/208T are electrically the same
+family but use a different peg layout (three Ø2.0 mm pegs) — not compatible
+with this footprint.
+
+**Check before ordering the PCB:** print the footprint at 1:1 and press the
+real part onto it, since the pin-1 orientation is read from the drawings.
 
 ## Firmware stack check
 

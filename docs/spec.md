@@ -179,9 +179,8 @@ charging devices; revisit if a host complains.
 
 ### S/PDIF outputs
 
-- Optical transmitter, 3.3 V capable, through-hole. Candidates: Toshiba
-  TOTX1350(F), Everlight PLT133/T10W, generic DLT1150-type. **verify** supply
-  range and JLC stock.
+- Optical transmitter: Multicomp Pro MP-FCR6842031T (2.7–5.5 V, 16 Mb/s,
+  through-hole, hand-soldered). See [parts.md](parts.md#optical-transmitter).
 - Supply switched by a P-MOSFET from a GPIO so it can be off between bursts.
 - Optional coax: resistor divider to ≈ 0.5 Vpp into 75 Ω, DC-blocking
   capacitor, PCB RCA jack. Not fitted by default; the board works without it.
@@ -226,9 +225,8 @@ AO3401A P-MOSFETs and B5819W Schottkys. See [parts.md](parts.md).
 
 ## Open questions
 
-1. Optical transmitter source (see [parts.md](parts.md#optical-transmitter-sourcing)).
-2. Enclosure: off-the-shelf box or 3D-printed? Determines board outline and
+1. Enclosure: off-the-shelf box or 3D-printed? Determines board outline and
    connector placement.
-3. Long-press button action.
-4. Whether to fit the 2:1 mux when the optical input is not fitted, or bypass
+2. Long-press button action.
+3. Whether to fit the 2:1 mux when the optical input is not fitted, or bypass
    it with a 0 Ω jumper.
