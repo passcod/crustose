@@ -3,7 +3,7 @@
 	(generator "pcbnew")
 	(generator_version "10.0")
 	(layer "F.Cu")
-	(descr "MYOUNG BH-18650-B1BA002 single 18650 holder, surface mount, LCSC C2988620. From the MYOUNG drawing WD-CP-0088 (2018-11-14), PCB layout diagram: two 7.77 x 7.35 mm pads, 79.26 mm apart centre to centre; one 2.40 mm locating hole 35.84 mm from the centre towards the + end and 8 mm off the pad axis. The drawing does not make clear which side of the axis the peg sits on as seen from the top, so a hole is drilled on both sides; either way the holder can only go in with + at pad 1. Housing 77.05 x 20.65 mm, contacts 86.03 mm overall, 14.86 mm tall.")
+	(descr "MYOUNG BH-18650-B1BA002 single 18650 holder, surface mount, LCSC C2988620. From the MYOUNG drawing WD-CP-0088 (2018-11-14), PCB layout diagram: two 7.77 x 7.35 mm pads, 79.26 mm apart centre to centre; one 2.40 mm locating hole 35.84 mm from the centre towards the + end and 8 mm off the pad axis. The layout is captioned Bottom View, but it agrees with the holder top view on the same sheet (- left, + right, peg circle below the axis at the + end), so it is used as drawn, seen from the top: hole at (+35.84, +8), + at pad 1. Housing 77.05 x 20.65 mm, contacts 86.03 mm overall, 14.86 mm tall.")
 	(tags "battery holder 18650 smd BH-18650-B1")
 	(property "Reference" "BT**"
 		(at 0 -11.825 0)
@@ -324,13 +324,6 @@
 		(drill 2.4)
 		(layers "*.Cu" "*.Mask")
 		(uuid "1143727b-7e2a-5c82-8f67-b58c40ea57a0")
-	)
-	(pad "" np_thru_hole circle
-		(at 35.84 -8)
-		(size 2.4 2.4)
-		(drill 2.4)
-		(layers "*.Cu" "*.Mask")
-		(uuid "3a9cc756-9d35-5251-8f1a-accd75936ad1")
 	)
 	(embedded_fonts no)
 )
