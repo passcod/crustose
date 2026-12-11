@@ -48,7 +48,7 @@ Loading-fee parts in the core: U1, Y1, L1, J1, U3, Q1 → 6 × ≈$3.
 | Ref | Function | Part | Source | Notes |
 |---|---|---|---|---|
 | U5 | Optical transmitter | Multicomp Pro MP-FCR6842031T | element14 NZ 3712055 / 395890801, NZ$3.36 | **Locked in, ordered.** See below |
-| BT1 | 18650 holder | Keystone 1042 footprint (stock KiCad) | Keystone 1042, or BH-18650-1 (LCSC C49118395) if it fits that footprint | Through-hole. Check the chosen holder against the footprint before layout |
+| BT1 | 18650 holder | Keystone 1042 (footprint: stock KiCad) | Keystone 1042 (DigiKey, Arrow, element14), not at JLC | **Surface-mount** with large tabs: hand-solderable with a big iron, but not through-hole. The through-hole BH-18650-1 (LCSC C49118395, 689 in stock) would need a different footprint. Check maximum cell length if protected cells should fit |
 | J3 | Debug / UART header (optional) | 1×6 pin header, 2.54 mm | Any | Footprint only: SWCLK, SWDIO, RUN, UART_TX, UART_RX, GND |
 | J2 | Power-only USB-C (optional) | GCT USB4125 footprint | — | Connector only; its diode and CC resistors are assembled |
 | J4 | Coax RCA jack (optional) | Generic PCB RCA | Local / AliExpress | Not at JLC by search. Footprint is a placeholder (`customs:RCA_TBD`) until a part is chosen |
@@ -90,6 +90,31 @@ with this footprint.
 **Check before ordering the PCB:** the part is on order. When it arrives,
 print the footprint at 1:1 and press the real part onto it, since the pin-1
 orientation is read from the drawings.
+
+## Lifecycle and availability check (2026-12-11)
+
+Everything except U5 (already ordered). JLC stock is from the JLC parts API on
+this date; lifecycle status is from manufacturer pages where found, otherwise
+distributor listings. Generic Chinese parts (TP4056, DW01A, FS8205A, B5819W,
+1N4148W, KT-0603R, TS-1187A, TYPE-C-31-M-12, Uniroyal/Samsung/Fenghua/Yageo
+passives) have no published lifecycle data; their JLC stock (tens of
+thousands to millions, mostly Basic) is the meaningful signal, and none is
+at risk.
+
+| Ref | Part | JLC stock | Status | Notes |
+|---|---|---|---|---|
+| U4 | RP2354A | 856 | Active | Raspberry Pi commits to production until at least January 2045 |
+| **L1** | **AOTA-B201610S3R3-101-T** | **58** (136 a week ago) | Active (distributors: Production) | **Supply risk.** The only polarity-marked inductor the RP2350 regulator is specified with; there is no drop-in alternative at JLC. Reserve stock now (JLC parts pre-order into a private library), or use JLC global sourcing from DigiKey/Mouser. An Abracon EOL notice for the older ASPI-2010 series names AOTA-B201610S as its replacement, which points to AOTA being current |
+| Y1 | ABM8-272-T3 | 11 877 | Active (DigiKey) | Regional stock varies elsewhere; fine at JLC |
+| U6 | 74LVC1G157GW,125 | 8 332 | Active (Nexperia) | |
+| U3 | XC6206P332MR-G | 734 914 (Basic) | Active (Arrow) | Torex's NRND notice is for the different XC6207 series |
+| Q1, Q3–Q5 | AO3401A | 804 599 (Basic) | Mixed: AOS lists AO3401 in full production; a few distributors say NRND | Low risk: Basic, huge stock, many pin-compatible second sources at JLC |
+| D1 | SRV05-4-P-T7 (ProTek) | 71 858 (Preferred) | No lifecycle data found | Healthy stock |
+| J2 | GCT USB4125 (not fitted) | — | Active (distributors) | |
+| BT1 | Keystone 1042 | — | Active (DigiKey) | ~11-week factory lead time at DigiKey; Arrow had 3 600 in stock |
+
+Nothing in the design is obsolete or end-of-life. The one action is to secure
+L1 before ordering.
 
 ## Firmware stack check
 
