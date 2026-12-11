@@ -9,3 +9,4 @@
 /_restore_backup_*
 *_missing3Dmodels.txt
 *.FC{Bak,Std}
+*.kicad_prl

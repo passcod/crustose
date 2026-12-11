@@ -567,6 +567,36 @@
         "tuning_profile": "",
         "via_diameter": 0.4,
         "via_drill": 0.3
+      },
+      {
+        "clearance": 0.1,
+        "diff_pair_gap": 0.25,
+        "diff_pair_width": 0.2,
+        "microvia_diameter": 0.4,
+        "microvia_drill": 0.3,
+        "name": "USB",
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "priority": 1,
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "track_width": 0.25,
+        "tuning_profile": "",
+        "via_diameter": 0.4,
+        "via_drill": 0.3
+      },
+      {
+        "clearance": 0.1,
+        "diff_pair_gap": 0.25,
+        "diff_pair_width": 0.2,
+        "microvia_diameter": 0.4,
+        "microvia_drill": 0.3,
+        "name": "LX",
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "priority": 0,
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "track_width": 0.3,
+        "tuning_profile": "",
+        "via_diameter": 0.4,
+        "via_drill": 0.3
       }
     ],
     "meta": {
@@ -577,11 +607,59 @@
     "netclass_patterns": [
       {
         "netclass": "PWR",
-        "pattern": "+5V"
+        "pattern": "VBUS"
       },
       {
         "netclass": "PWR",
-        "pattern": "GND"
+        "pattern": "VIN"
+      },
+      {
+        "netclass": "PWR",
+        "pattern": "VSYS"
+      },
+      {
+        "netclass": "PWR",
+        "pattern": "VBAT"
+      },
+      {
+        "netclass": "PWR",
+        "pattern": "/CELL+"
+      },
+      {
+        "netclass": "PWR",
+        "pattern": "/CELL-"
+      },
+      {
+        "netclass": "PWR",
+        "pattern": "/Q2_DRAIN"
+      },
+      {
+        "netclass": "PWR",
+        "pattern": "Net-(D3-A)"
+      },
+      {
+        "netclass": "PWR",
+        "pattern": "Net-(U3-VO)"
+      },
+      {
+        "netclass": "USB",
+        "pattern": "/USB_D+"
+      },
+      {
+        "netclass": "USB",
+        "pattern": "/USB_D-"
+      },
+      {
+        "netclass": "USB",
+        "pattern": "Net-(U4-USB_DM)"
+      },
+      {
+        "netclass": "USB",
+        "pattern": "Net-(U4-USB_DP)"
+      },
+      {
+        "netclass": "LX",
+        "pattern": "Net-(U4-VREG_LX)"
       }
     ]
   },

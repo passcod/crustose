@@ -246,6 +246,31 @@ AO3401A P-MOSFETs and B5819W Schottkys. See [parts.md](parts.md).
 - Optional features fully assembled except their connectors and modules.
 - BOOTSEL button and SWD access.
 
+### Board layout
+
+`crustose.kicad_pcb`: 96 × 50 mm, 1 mm corner radius, 4 layers, 1.6 mm,
+JLC stackup (copied from tamanu-iti-hat).
+
+- In1.Cu: solid GND plane. In2.Cu: +3V3 plane. Signals on F.Cu and B.Cu,
+  with GND pours on both outer layers.
+- Design rules from tamanu-iti-hat (JLC 4-layer capabilities): 0.1 mm
+  clearance, 0.16 mm minimum track, 0.4/0.3 mm vias, 0.2 mm hole clearance,
+  0.5 mm copper-to-edge. Routed with 0.15 mm clearance for margin.
+- Netclasses: PWR 0.4 mm (VBUS, VIN, VSYS, VBAT, cell and protection nets),
+  USB 0.25 mm (D+/D− pairs), LX 0.3 mm (RP2350 regulator switch node, kept
+  on F.Cu with no vias), Default 0.2 mm.
+- Left short edge (inputs): USB-C data J1, optical receiver U7.
+- Right short edge (outputs): optical transmitter U5, RCA jack J4.
+- Top long edge: USB-C power J2, LED1, USER button SW2.
+- Bottom long edge: the 18650 holder BT1, with + on the left; LED2 sits near
+  its + end.
+- The RP2350 exposed pad has 3 × 3 0.3 mm vias to GND. The TP4056 pad has
+  6 GND vias.
+- No mounting holes yet.
+- Fabrication outputs are in `fab/`: Gerbers and drill files, JLC BOM and
+  CPL. The BOM and CPL leave out parts that are not fitted (J3, J4, U7),
+  test points, and the hand-soldered U5.
+
 ### Assembly split
 
 - JLCPCB PCBA: everything SMD, including the USB-C receptacle and RP2350.

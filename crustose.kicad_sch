@@ -13605,7 +13605,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Package_SO:SOIC-8-1EP_3.9x4.9mm_P1.27mm_EP2.41x3.3mm_ThermalVias"
+		(property "Footprint" "Package_SO:SOIC-8-1EP_3.9x4.9mm_P1.27mm_EP2.41x3.3mm"
 			(at 132.08 50.8 0)
 			(hide yes)
 			(show_name no)
@@ -19048,7 +19048,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
 			(at 273.05 105.41 0)
 			(hide yes)
 			(show_name no)
@@ -19138,7 +19138,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
 			(at 279.4 105.41 0)
 			(hide yes)
 			(show_name no)
@@ -19228,7 +19228,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
 			(at 285.75 105.41 0)
 			(hide yes)
 			(show_name no)
@@ -19318,7 +19318,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
 			(at 292.1 105.41 0)
 			(hide yes)
 			(show_name no)
