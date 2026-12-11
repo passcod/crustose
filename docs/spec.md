@@ -248,8 +248,10 @@ AO3401A P-MOSFETs and B5819W Schottkys. See [parts.md](parts.md).
 
 ### Board layout
 
-`crustose.kicad_pcb`: 96 × 50 mm, 1 mm corner radius, 4 layers, 1.6 mm,
-JLC stackup (copied from tamanu-iti-hat).
+`crustose.kicad_pcb`, rev A: 96 × 50 mm, 1 mm corner radius, 4 layers,
+1.6 mm, JLC stackup (copied from tamanu-iti-hat).
+
+Stackup and rules:
 
 - In1.Cu: solid GND plane. In2.Cu: +3V3 plane. Signals on F.Cu and B.Cu,
   with GND pours on both outer layers.
@@ -259,21 +261,64 @@ JLC stackup (copied from tamanu-iti-hat).
 - Netclasses: PWR 0.4 mm (VBUS, VIN, VSYS, VBAT, cell and protection nets),
   USB 0.25 mm (D+/D− pairs), LX 0.3 mm (RP2350 regulator switch node, kept
   on F.Cu with no vias), Default 0.2 mm.
+- No track runs within 1.5 mm of the board edge. The only exceptions are
+  short notches where tracks reach LED1 and SW2 on the top edge. Tracks also
+  keep 1 mm clear of every plain hole (holder locating hole, optical
+  module pegs, mounting and tooling holes). The USB-C pegs are exempt,
+  because they sit among the connector's own pads.
+
+Placement:
+
 - Left short edge (inputs): USB-C data J1, optical receiver U7.
 - Right short edge (outputs): optical transmitter U5, RCA jack J4.
 - Top long edge: USB-C power J2, LED1, USER button SW2.
 - Bottom long edge: the 18650 holder BT1, with + on the left; LED2 sits near
   its + end.
-- 239 GND stitching vias (0.4/0.3 mm) tie the outer pours to the In1.Cu
-  plane: a ring about 1.3 mm in from the board edge at 2.5 mm pitch, a
-  4 mm grid wherever both outer pours have room, and one via in each pour
-  island that would otherwise be left unconnected and removed.
+- Passives around the RP2350 sit in one row per side: each part faces its
+  pin, inner edges are aligned, and parts are at least 0.6 mm apart so a
+  track fits between them. On the top, left and bottom sides the parts
+  stand across the side. On the right they lie along it, because U1 leaves
+  little room. The regulator inductor L1 is in the bottom row; its output
+  cap C19 and the AVDD filter R10 are in a second row behind it.
+- Other auto-placed parts keep 1.8 mm from the board edge.
+
+Vias:
+
+- Every power-net via has up to two more beside it, tied in on both outer
+  layers. A few in tight spots have one extra or none; the log lists them.
+- Signal vias get a GND via within 1.2 mm where one fits (about half of them
+  do). Tracks on B.Cu reference the In2 +3V3 plane, so their return path
+  also relies on the decoupling caps.
+- GND stitching: a ring about 1.3 mm in from the board edge at 2.5 mm pitch,
+  a 4 mm grid wherever both outer pours have room, and one via in each pour
+  island that would otherwise be removed. The one pocket left with a via
+  sits under D3's body.
 - The RP2350 exposed pad has 3 × 3 0.3 mm vias to GND. The TP4056 pad has
   6 GND vias.
-- No mounting holes yet.
-- Fabrication outputs are in `fab/`: Gerbers and drill files, JLC BOM and
-  CPL. The BOM and CPL leave out parts that are not fitted (J3, J4, U7),
-  test points, and the hand-soldered U5.
+
+Mechanical:
+
+- Four M2.5 mounting holes (2.7 mm, plain), H1–H4: one at each corner of the
+  holder area. They sit at x 2.6 / 93.4 mm and y 28.5 / 47.5 mm from the
+  board's top-left corner, about 91 × 19 mm apart. The courtyards are drawn
+  tight (3.5 mm); a 4.5 mm screw head fits.
+- Three JLC tooling holes, TH1–TH3 (1.152 mm plain, 0.148 mm solder mask
+  expansion), placed asymmetrically in the same strips beside the holder.
+  JLC adds its own if a board has none.
+
+Silkscreen and fab:
+
+- Front: references only for connectors, ICs, buttons, the holder and test
+  points. Port labels: USB AUDIO, USB POWER, COAX OUT, LED, BUTTON, BOOT,
+  DEBUG.
+- Back: OPTICAL IN and OPTICAL OUT (no room for them on the front), board
+  name with rev A, the repository link, and cell instructions.
+- F.Fab is the assembly drawing: no values, one reference per part, centred
+  on the part and sized to fit (`fab/assembly-top.pdf`).
+
+Fabrication outputs are in `fab/`: Gerbers and drill files, the JLC BOM and
+CPL, renders, and the assembly drawing. The BOM and CPL leave out parts that
+are not fitted (J3, J4, U7), test points, holes, and the hand-soldered U5.
 
 ### Assembly split
 
