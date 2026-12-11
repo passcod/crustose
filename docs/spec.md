@@ -264,6 +264,9 @@ JLC stackup (copied from tamanu-iti-hat).
 - Top long edge: USB-C power J2, LED1, USER button SW2.
 - Bottom long edge: the 18650 holder BT1, with + on the left; LED2 sits near
   its + end.
+- 232 GND stitching vias (0.4/0.3 mm) tie the outer pours to the In1.Cu
+  plane: a ring about 1.3 mm in from the board edge at 2.5 mm pitch, and a
+  4 mm grid wherever both outer pours have room.
 - The RP2350 exposed pad has 3 × 3 0.3 mm vias to GND. The TP4056 pad has
   6 GND vias.
 - No mounting holes yet.
