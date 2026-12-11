@@ -23,8 +23,7 @@ To check before layout:
   recommended layout. Test-fit both on a 1:1 print, like the transmitter.
 - Battery holder BT1 is the MYOUNG BH-18650-B1BA002 (SMT, assembled by JLC),
   footprint `customs:BatteryHolder_MYOUNG_BH-18650-B1BA002` drawn from its
-  datasheet. The peg is at the + end; which side of the long axis it sits
-  on is ambiguous in the drawing, so a hole is drilled on both sides.
+  datasheet: one locating hole near the + end, 8 mm off the pad axis.
 - Place LED2 (backwards-cell warning) right next to the holder.
 - The 12 MHz crystal circuit is tuned for 3.3 V IOVDD, and LDO dropout lowers
   the rail near battery cutoff. Consider a firmware cutoff around 3.4 V.
