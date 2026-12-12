@@ -1,5 +1,4 @@
 Designator,Val,Package,Mid X,Mid Y,Layer,Rotation
-BT1,18650,BatteryHolder_MYOUNG_BH-18650-B1BA002,148.0000mm,-138.0000mm,Top,180.0
 C1,10u,C_0805_2012Metric,135.2500mm,-113.5000mm,Top,0.0
 C10,100n,C_0402_1005Metric,123.9070mm,-104.5450mm,Top,90.0
 C11,100n,C_0402_1005Metric,121.0450mm,-109.0780mm,Top,180.0

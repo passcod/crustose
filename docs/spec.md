@@ -22,7 +22,8 @@ must be checked against datasheets or the JLCPCB parts library before layout.
   run from an internal 18650 cell, recharged from any USB 5 V source.
 - No visible LEDs in normal operation (a second red LED lights only if the
   cell is inserted backwards).
-- Assembled by JLCPCB PCBA; only easy through-hole parts left to hand-solder.
+- Assembled by JLCPCB PCBA; only easy parts left to hand-solder (the
+  through-hole optical modules and the 18650 holder).
 
 ## Non-goals (v1)
 
@@ -337,7 +338,7 @@ Silkscreen and fab:
   hide them.
 - Front, debug header: DEBUG above it, and each pin's name (CLK, DIO, RUN,
   TX, RX, GND) above the pin.
-- Front, cell: a large + and − beside the holder's ends.
+- Front, cell: a large + and − just past the holder's pad ends, below them.
 - Back: the board name, a short description of what the board does, the
   repository link, and a small "rev A" in a corner.
 - F.Fab is the assembly drawing: no values, one reference per part, centred
@@ -359,7 +360,7 @@ Silkscreen and fab:
 `fab/` holds the Gerbers, drill files, the JLC BOM and CPL, renders (top,
 bottom, and an angled view) and the assembly drawing. The BOM and CPL leave
 out parts that are not fitted (J3, J4, U7), test points, holes, and the
-hand-soldered U5. The Gerber zip is gitignored, so zip `fab/gerbers/` to
+hand-soldered U5 and BT1. The Gerber zip is gitignored, so zip `fab/gerbers/` to
 upload.
 
 ### Before ordering
@@ -368,9 +369,12 @@ upload.
   drawn from the Cliff FCR6842032R datasheet; same pin and peg layout as the
   transmitter. RCA jack J4 (not fitted): Same Sky RCJ-017, footprint from its
   recommended layout. Test-fit both on a 1:1 print, like the transmitter.
-- Battery holder BT1 is the MYOUNG BH-18650-B1BA002 (SMT, assembled by JLC),
-  footprint `customs:BatteryHolder_MYOUNG_BH-18650-B1BA002` drawn from its
-  datasheet: one locating hole near the + end, 8 mm off the pad axis.
+- Battery holder BT1 is the MYOUNG BH-18650-B1BA002 (SMT, but JLC can't
+  assemble it, so it is hand-soldered), footprint
+  `customs:BatteryHolder_MYOUNG_BH-18650-B1BA002` drawn from its datasheet:
+  one locating hole near the + end, 8 mm off the pad axis. Each pad is 1.3 mm
+  longer than the datasheet's, outward past the contact end, so an iron tip
+  can heat the pad beside the tab.
 - Both side-view LEDs (LED1, LED2) are polarised: check the cathode end in
   JLC's placement preview, and that the lens faces the board edge.
 - The 12 MHz crystal circuit is tuned for 3.3 V IOVDD, and LDO dropout lowers
@@ -383,7 +387,8 @@ upload.
 - JLCPCB PCBA: everything SMD, including the USB-C receptacle and RP2350.
   Prefer Basic parts; Extended where unavoidable.
 - Hand-soldered: optical transmitter (and optional receiver, RCA jack and
-  debug header). The 18650 holder and both USB-C receptacles are SMT and
+  debug header), and the 18650 holder, which JLC can't assemble (large SMT
+  pads, lengthened for an iron). Both USB-C receptacles are SMT and
   assembled by JLC.
 
 ## Firmware (outline)

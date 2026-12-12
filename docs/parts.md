@@ -27,11 +27,10 @@ economic PCBA; verify at checkout).
 | LED1, LED2 | Red low-battery LED; backwards-cell warning LED. Side view, at the board edge so they shine through a case wall | Lite-On LTST-S270KRKT | C125114 | Ext | 25 915 | 0.04 | 1.65×0.68 mm side view |
 | SW1, SW2 | BOOTSEL, user button | TS-1187A-B-A-B | C318884 | Basic | 384 073 | 0.02 | 5.1×5.1 SMD |
 | J2 | Second USB-C, power only (charger left plugged in) | HRO TYPE-C-31-M-17 | C283540 | Ext | 7 774 | 0.20 | SMD 6P |
-| BT1 | 18650 holder, 180° clip type (takes longer cells than spring holders) | MYOUNG BH-18650-B1BA002 | C2988620 | Ext | 2 091 | 1.47 | SMD, 77×21 mm |
 | — | Resistors, capacitors | JLC Basic 0402/0603 | — | Basic | — | — | — |
 
-Loading-fee (Ext) parts in the core: U4, Y1, L1, J1, U2, Q2, U6, J2, BT1 →
-9 × ≈$3. J2 adds about US$0.20 a board plus one loading fee (≈$3 an order).
+Loading-fee (Ext) parts in the core: U4, Y1, L1, J1, U2, Q2, U6, J2 →
+8 × ≈$3. J2 adds about US$0.20 a board plus one loading fee (≈$3 an order).
 The cheaper TYPE-C-31-M-17A (C22464426, $0.11, 2 297 in stock) is an
 alternative, but check its footprint against the -17's before swapping.
 
@@ -53,6 +52,7 @@ alternative, but check its footprint against the -17's before swapping.
 | Ref | Function | Part | Source | Notes |
 |---|---|---|---|---|
 | U5 | Optical transmitter | Multicomp Pro MP-FCR6842031T | element14 NZ 3712055 / 395890801, NZ$3.36 | **Locked in, ordered.** See below |
+| BT1 | 18650 holder, 180° clip type (takes longer cells than spring holders) | MYOUNG BH-18650-B1BA002 | LCSC C2988620, US$1.47, 2 091 in stock | SMD, 77×21 mm. JLC PCBA can't assemble it (2026-12-12), so it is hand-soldered; the footprint's pads are 1.3 mm longer outward for the iron. Left out of the JLC BOM and CPL |
 | J3 | Debug / UART header (optional) | 1×6 pin header, 2.54 mm | Any | Footprint only: SWCLK, SWDIO, RUN, UART_TX, UART_RX, GND |
 | J4 | Coax RCA jack (optional) | Same Sky (CUI) RCJ-017, orange, right angle | LCSC C22359757, US$2.21, 45 in stock (any RCJ-01x colour fits) | Footprint `customs:RCA_SameSky_RCJ-01x_Horizontal` from the datasheet's recommended layout. Pads numbered to the KiCad symbol (1 centre, 2 shield); the datasheet numbers them the other way round. Any RCA jack with the same hole layout works |
 | U7 | Optical receiver (optional) | Multicomp Pro MP-FCR6842032R | element14 3958909, about NZ$7.35 | Same family as U5. Pins 1 Vout, 2 GND, 3 Vcc (Cliff FCR6842032R datasheet v1.1), which matches the symbol. 2.7–5.5 V, 16 Mb/s. Footprint `customs:Toslink_RX_Multicomp_MP-FCR6842032R`: same pin and peg holes as U5, shorter body. The Cliff FCR684206R (optical receiver + RCA in one, NZ$16.54) was considered and rejected: it costs more than this part plus an RCA jack, stands 29 mm tall, and has a different footprint. JLC has no usable receiver (TORX1350 $27 with 1 in stock, PLR135 and FCR684205R out of stock); the Cliff FCR684205R is NZ$11.68 at element14 |
@@ -107,7 +107,7 @@ at risk.
 | Ref | Part | JLC stock | Status | Notes |
 |---|---|---|---|---|
 | U4 | RP2354A | 856 | Active | Raspberry Pi commits to production until at least January 2045 |
-| **L1** | **AOTA-B201610S3R3-101-T** | **58** (136 a week ago) | Active (distributors: Production) | **Low stock, kept as-is (decision 2026-12-11).** It is the inductor the RP2350 regulator is specified and characterised with. If JLC can't supply it at order time, respin with a substitute: many 3.3 µH 2016 molded inductors are in stock (e.g. TDK VLS201612HBX-3R3M-1, C2042572, 3 847 in stock), but none is a verified drop-in, and polarity marking and orientation must be checked from the substitute's datasheet. JLC global sourcing from DigiKey/Mouser is another route. An Abracon EOL notice for the older ASPI-2010 series names AOTA-B201610S as its replacement, which points to AOTA being current |
+| **L1** | **AOTA-B201610S3R3-101-T** | **0** (2026-12-12; 58 the day before) | Active (distributors: Production) | **Out of stock at JLC (2026-12-12), and JLC PCBA flagged it.** In-stock 3.3 µH 2016 parts checked that day, none with a documented polarity mark: TDK VLS201612HBX-3R3M-1 (C2042572, 3 847; dot pattern on top, not documented as polarity), cjiang FPB201610P-3R3MT1 (C29780723, 1 417; no marking), YJYCOIN YSMC201612H-3R3MB (C41405891, 1 687; no datasheet at JLC), cjiang FTC201610S3R3MBCA (C5832345, 78). Earlier note (2026-12-11): kept as-is despite low stock. It is the inductor the RP2350 regulator is specified and characterised with. If JLC can't supply it at order time, respin with a substitute: many 3.3 µH 2016 molded inductors are in stock (e.g. TDK VLS201612HBX-3R3M-1, C2042572, 3 847 in stock), but none is a verified drop-in, and polarity marking and orientation must be checked from the substitute's datasheet. JLC global sourcing from DigiKey/Mouser is another route. An Abracon EOL notice for the older ASPI-2010 series names AOTA-B201610S as its replacement, which points to AOTA being current |
 | Y1 | ABM8-272-T3 | 11 877 | Active (DigiKey) | Regional stock varies elsewhere; fine at JLC |
 | U6 | 74LVC1G157GW,125 | 8 332 | Active (Nexperia) | |
 | U3 | XC6206P332MR-G | 734 914 (Basic) | Active (Arrow) | Torex's NRND notice is for the different XC6207 series |
