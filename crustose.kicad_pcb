@@ -8125,7 +8125,7 @@
 			(uuid "05fc211f-5f10-4e08-a6f3-b2b47956b80e")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Button_Switch_SMD.3dshapes/SW_Push_1P1T_XKB_TS-1187A.step"
+		(model "${KIPRJMOD}/3d/SW_Push_1P1T_XKB_TS-1187A.wrl"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -10274,7 +10274,7 @@
 			(uuid "64ce0fdd-4b98-4a8d-b695-d149c52651f7")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Connector_USB.3dshapes/USB_C_Receptacle_HRO_TYPE-C-31-M-17.step"
+		(model "${KIPRJMOD}/3d/USB_C_Receptacle_HRO_TYPE-C-31-M-17.wrl"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -14912,7 +14912,7 @@
 			(uuid "bf2b66f2-fd73-4bbb-8cb4-0ae90bfc8684")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Button_Switch_SMD.3dshapes/SW_Push_1P1T_XKB_TS-1187A.step"
+		(model "${KIPRJMOD}/3d/SW_Push_1P1T_XKB_TS-1187A.wrl"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -17965,7 +17965,7 @@
 			(uuid "fb61dd93-1e9b-4098-8e1e-5c1f6b499680")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Connector_USB.3dshapes/USB_C_Receptacle_HRO_TYPE-C-31-M-12.step"
+		(model "${KIPRJMOD}/3d/USB_C_Receptacle_HRO_TYPE-C-31-M-12.wrl"
 			(offset
 				(xyz 0 0 0)
 			)

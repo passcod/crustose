@@ -325,9 +325,12 @@ Silkscreen and fab:
 
 - Stock KiCad models for most parts. `3d/` holds simple VRML models
   (boxes and cylinders, to the datasheet outlines) for the custom
-  footprints: the holder with a cell, both optical modules and the RCA
-  jack. They are good enough for renders and for planning a case; they are
-  not vendor models.
+  footprints (the holder with a cell, both optical modules, the RCA jack)
+  and for the stock footprints KiCad ships no model for (both USB-C
+  receptacles and the tactile buttons). They are good enough for renders
+  and for planning a case; they are not vendor models.
+- The renders in `fab/` include the parts that are not fitted (U7, J4,
+  J3), so the case can be planned for every option.
 
 ### Fabrication files
 
