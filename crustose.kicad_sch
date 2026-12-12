@@ -2511,7 +2511,7 @@
 					)
 				)
 			)
-			(property "Description" "Dual N-channel MOSFET, 20 V, common drain (pins 2 and 5), Li-ion protection switch. Pinout per TECH PUBLIC FS8205A datasheet (LCSC C2830320)."
+			(property "Description" "Dual N-channel MOSFET, 20 V, common drain (pins 2 and 5), Li-ion protection switch. Pinout 1 S1, 2/5 D, 3 S2, 4 G2, 6 G1, the same in the Hongjiacheng HJ8205 (LCSC C20069150, fitted) and TECH PUBLIC FS8205A (C2830320) datasheets."
 				(at 0 0 0)
 				(hide yes)
 				(show_name no)
@@ -15379,7 +15379,7 @@
 				)
 			)
 		)
-		(property "Value" "FS8205A"
+		(property "Value" "HJ8205"
 			(at 121.92 193.548 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15411,7 +15411,7 @@
 				)
 			)
 		)
-		(property "Description" "Dual N-channel MOSFET, 20 V, common drain (pins 2 and 5), Li-ion protection switch. Pinout per TECH PUBLIC FS8205A datasheet (LCSC C2830320)."
+		(property "Description" "Dual N-channel MOSFET, 20 V, common drain (pins 2 and 5), Li-ion protection switch. Pinout 1 S1, 2/5 D, 3 S2, 4 G2, 6 G1, the same in the Hongjiacheng HJ8205 (LCSC C20069150, fitted) and TECH PUBLIC FS8205A (C2830320) datasheets."
 			(at 121.92 175.26 0)
 			(hide yes)
 			(show_name no)
@@ -15422,7 +15422,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C2830320"
+		(property "LCSC" "C20069150"
 			(at 121.92 175.26 0)
 			(hide yes)
 			(show_name no)

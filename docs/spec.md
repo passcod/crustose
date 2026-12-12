@@ -237,7 +237,7 @@ charging devices; revisit if a host complains.
 
 ### Power parts
 
-TP4056 charger, DW01A + FS8205A protector, XC6206 3.3 V LDO (1 µA Iq),
+TP4056 charger, DW01A + HJ8205 protector, XC6206 3.3 V LDO (1 µA Iq),
 AO3401A P-MOSFETs and B5819W Schottkys. See [parts.md](parts.md).
 
 ### De-risking (no prototype before fabrication)
@@ -358,7 +358,8 @@ Silkscreen and fab:
 ### Fabrication files
 
 `fab/` holds the Gerbers, drill files, the JLC BOM and CPL, renders (top,
-bottom, and an angled view) and the assembly drawing. The BOM and CPL leave
+bottom, an angled view, both short edges straight on for case cut-outs, and
+an angled view of each) and the assembly drawing. The BOM and CPL leave
 out parts that are not fitted (J3, J4, U7), test points, holes, and the
 hand-soldered U5 and BT1. The Gerber zip is gitignored, so zip `fab/gerbers/` to
 upload.

@@ -18,7 +18,7 @@ economic PCBA; verify at checkout).
 | D1 | USB ESD (D+, D−, VBUS) | SRV05-4-P-T7 | C85364 | Preferred | 71 926 | 0.21 | SOT-23-6 |
 | U1 | Li-ion charger, 4.2 V, set to ≈400 mA | TP4056-42-ESOP8 | C16581 | Preferred | 147 805 | 0.18 | ESOP-8 |
 | U2 | Cell protector (PUOLOP; pinout checked: 1 OD, 2 VM, 3 OC, 4 TD n/c, 5 VCC, 6 GND) | DW01A | C351410 | Ext | 62 093 | 0.04 | SOT-23-6 |
-| Q2 | Protector dual N-MOSFET (TECH PUBLIC; pinout checked: 1 S1, 2/5 D, 3 S2, 4 G2, 6 G1) | FS8205A | C2830320 | Ext | 129 333 | 0.05 | SOT-23-6 |
+| Q2 | Protector dual N-MOSFET (Hongjiacheng; pinout checked: 1 S1, 2/5 D, 3 S2, 4 G2, 6 G1, same as the FS8205A it replaced; 20 V, < 30 mΩ at 4 V) | HJ8205 | C20069150 | Preferred | 25 324 | 0.04 | SOT-23-6 |
 | U3 | 3.3 V LDO, 1 µA Iq, 200 mA | Torex XC6206P332MR-G | C5446 | Basic | 734 728 | 0.13 | SOT-23 |
 | Q1, Q3–Q5 | Reverse-polarity, load sharing, optical TX and RX power switches | AO3401A (P-ch) | C15127 | Basic | 802 514 | 0.08 | SOT-23 |
 | D2–D4 | VBUS OR (both USB-C) and load-sharing Schottky | B5819W SL | C8598 | Basic | 1 715 884 | 0.02 | SOD-123 |
@@ -29,8 +29,21 @@ economic PCBA; verify at checkout).
 | J2 | Second USB-C, power only (charger left plugged in) | HRO TYPE-C-31-M-17 | C283540 | Ext | 7 774 | 0.20 | SMD 6P |
 | — | Resistors, capacitors | JLC Basic 0402/0603 | — | Basic | — | — | — |
 
-Loading-fee (Ext) parts in the core: U4, Y1, L1, J1, U2, Q2, U6, J2 →
-8 × ≈$3. J2 adds about US$0.20 a board plus one loading fee (≈$3 an order).
+Loading-fee (Ext) parts: U4, Y1, L1, J1, J2, U2, U6, LED1/LED2 → 8 × ≈$3
+an order. Everything else is Basic or Preferred (no loading fee).
+
+Basic/Preferred swaps checked on 2026-12-12, using JLC's library-type filter:
+
+- Q2 FS8205A → HJ8205 (Preferred, same pinout): done.
+- No Basic or Preferred USB-C receptacle, battery protector (DW01A family or
+  single-chip XB5353/DW03 types), single-gate mux or side-view LED exists.
+  Basic LEDs are top-view only (KT-0603R).
+- Y1: the only Basic 12 MHz crystal is the Yangxing X322512MSB4SI (C9002):
+  20 pF load and 80 Ω ESR, against the ABM8-272-T3's 10 pF and 50 Ω that
+  the RP2350 design is specified with. That costs a lot of oscillator start-up
+  margin, so it is not used.
+- J2 could share J1's part (TYPE-C-31-M-12, 16-pin) to save one loading fee,
+  at the cost of a new footprint and a reroute of that corner. J2 adds about US$0.20 a board plus one loading fee (≈$3 an order).
 The cheaper TYPE-C-31-M-17A (C22464426, $0.11, 2 297 in stock) is an
 alternative, but check its footprint against the -17's before swapping.
 
