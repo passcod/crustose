@@ -11187,7 +11187,7 @@
 		)
 		(uuid "fa8c9252-2f1a-523c-96e3-6b94b6a98022")
 	)
-	(text "L1 must be the polarity-marked Abracon part,\nplaced exactly as the RP2350 minimal layout"
+	(text "L1 must be the polarity-marked Abracon part,\ndot (pin 1) on +1V1, laid out as the RP2350 minimal design"
 		(exclude_from_sim no)
 		(at 276.86 87.63 0)
 		(effects
@@ -11196,7 +11196,7 @@
 			)
 			(justify left)
 		)
-		(uuid "f86e1ee5-5dfe-5cc8-9a31-c3911fc5cd3d")
+		(uuid "3fcf2e77-9113-5437-8c68-0976a3b86a1b")
 	)
 	(label "USB_D-"
 		(at 210.82 139.7 180)
@@ -18297,7 +18297,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
+		(property "Footprint" "customs:C_0402_1005Metric_RPi"
 			(at 171.45 102.87 0)
 			(hide yes)
 			(show_name no)
@@ -18774,7 +18774,7 @@
 	)
 	(symbol
 		(lib_id "Device:L")
-		(at 262.89 96.52 90)
+		(at 262.89 96.52 270)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -18803,7 +18803,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Inductor_SMD:L_Abracon_AOTA-B201610S"
+		(property "Footprint" "customs:L_Abracon_AOTA-B201610S_RPi"
 			(at 262.89 96.52 0)
 			(hide yes)
 			(show_name no)
@@ -19318,7 +19318,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
+		(property "Footprint" "customs:C_0402_1005Metric_RPi"
 			(at 292.1 105.41 0)
 			(hide yes)
 			(show_name no)

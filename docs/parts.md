@@ -13,7 +13,7 @@ economic PCBA; verify at checkout).
 |---|---|---|---|---|---|---|---|
 | U4 | MCU with 2 MB in-package flash | Raspberry Pi RP2354A | C41378174 | Ext | 898 | 1.25 | QFN-60 7×7 |
 | Y1 | 12 MHz crystal (Pico 2 part) | Abracon ABM8-272-T3 | C20625731 | Ext | 12 051 | 0.40 | 3225-4 |
-| L1 | RP2354 core regulator inductor, 3.3 µH (Pico 2 part, polarity-marked) | Abracon AOTA-B201610S3R3-101-T | C42411119 | Ext | 58 | 0.30 | 0806 |
+| L1 | RP2354 core regulator inductor, 3.3 µH (Pico 2 part, polarity-marked; dot on +1V1) | Abracon AOTA-B201610S3R3-101-T | C42411119 | Ext | 58 | 0.30 | 0806 |
 | J1 | USB-C receptacle, 16-pin USB 2.0 | HRO TYPE-C-31-M-12 | C165948 | Ext | 199 352 | 0.19 | SMD |
 | D1 | USB ESD (D+, D−, VBUS) | SRV05-4-P-T7 | C85364 | Preferred | 71 926 | 0.21 | SOT-23-6 |
 | U1 | Li-ion charger, 4.2 V, set to ≈400 mA | TP4056-42-ESOP8 | C16581 | Preferred | 147 805 | 0.18 | ESOP-8 |

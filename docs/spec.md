@@ -203,6 +203,14 @@ charging devices; revisit if a host complains.
   JLCPCB, so no external flash.
 - 12 MHz crystal, the core regulator inductor and decoupling exactly per
   Raspberry Pi's *Hardware design with RP2350* minimal design.
+- Core regulator layout copied from Raspberry Pi's RP2350A minimal design
+  board (R4 KiCad files), rotated 180° with the chip: L1, its output cap C19,
+  the VREG_VIN cap C14, the VREG_AVDD filter R10/C15, their F.Cu copper
+  areas, tracks and vias. The guide says this layout matters: L1's field
+  couples into the output cap if the inductor is turned round. L1's dot
+  (pin 1) is on +1V1 and VREG_LX is pin 2, as in Raspberry Pi's design. The
+  footprint is a copy of the stock Abracon one with a silk polarity dot
+  added, and C14/C19 use their wider 0402 pads.
 - Unpopulated 1×6 0.1″ (2.54 mm) header J3: SWCLK, SWDIO, RUN, UART_TX,
   UART_RX, GND.
 
@@ -266,8 +274,11 @@ Stackup and rules:
 - USB D+ and D− run side by side (0.25 mm gap) from the ESD chip to the
   series resistors at the RP2350; that one stretch is placed by hand after
   autorouting (`patch.py`).
+- The regulator copper is laid before autorouting and kept fixed. The router
+  is kept out of the VREG_LX area and the gap under L1.
 - A few GND pads the pour would reach with fewer than two thermal spokes
-  connect solid instead: J2's shield pins, U1 pin 3 and TP8.
+  connect solid instead: J2's shield pins, U1 pin 3, TP8, and the GND pads
+  of C14 and C19.
 - No track runs within 1.5 mm of the board edge. The only exceptions are
   short notches where tracks reach LED1 and SW2 on the top edge and LED2 on
   the left edge. Tracks also
@@ -294,8 +305,10 @@ Placement:
   pin, inner edges are aligned, and parts are at least 0.6 mm apart so a
   track fits between them. On the top, left and bottom sides the parts
   stand across the side. On the right they lie along it, because U1 leaves
-  little room. The regulator inductor L1 is in the bottom row; its output
-  cap C19 and the AVDD filter R10 are in a second row behind it.
+  little room. The core regulator below the chip (L1, C19, C14, C15, R10)
+  is placed as in Raspberry Pi's minimal design, not by row. Beside it, the
+  USB series resistors R11/R12 and IOVDD cap C13 sit in a row, also
+  following that design.
 - Other auto-placed parts keep 1.8 mm from the board edge.
 
 Vias:
@@ -381,6 +394,9 @@ upload.
 - J2 (USB-C power): JLC's part origin is not KiCad's, so the CPL moves J2's
   point 1.165 mm into the board (`CPL_OFFSET` in the fab script). Check that
   its legs land on the pads and its shell pegs in the slots in JLC's preview.
+- L1 is polarised: in JLC's placement preview, check its dot lands on the
+  silk dot, by the pad toward R11 (+1V1), not the one toward C15/R10
+  (VREG_LX).
 - The 12 MHz crystal circuit is tuned for 3.3 V IOVDD, and LDO dropout lowers
   the rail near battery cutoff. Consider a firmware cutoff around 3.4 V.
 - Press the optical transmitter onto a 1:1 print of its footprint once it
