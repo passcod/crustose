@@ -6,5 +6,6 @@ after a period of silence, even when the PC is off or unplugged.
 
 - [Specification](docs/spec.md)
 - [Parts list](docs/parts.md)
+- [Generator scripts](tools/README.md): the schematic, board and fab files are generated
 
 Hardware: KiCad 10, fabricated and assembled by JLCPCB.

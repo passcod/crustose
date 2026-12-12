@@ -273,7 +273,7 @@ Stackup and rules:
   on F.Cu with no vias), Default 0.2 mm.
 - USB D+ and D− run side by side (0.25 mm gap) from the ESD chip to the
   series resistors at the RP2350; that one stretch is placed by hand after
-  autorouting (`patch.py`).
+  autorouting (`tools/pcb/patch.py`).
 - The regulator copper is laid before autorouting and kept fixed. The router
   is kept out of the VREG_LX area and the gap under L1.
 - A few GND pads the pour would reach with fewer than two thermal spokes
@@ -392,7 +392,7 @@ upload.
 - Both side-view LEDs (LED1, LED2) are polarised: check the cathode end in
   JLC's placement preview, and that the lens faces the board edge.
 - J2 (USB-C power): JLC's part origin is not KiCad's, so the CPL moves J2's
-  point 1.165 mm into the board (`CPL_OFFSET` in the fab script). Check that
+  point 1.165 mm into the board (`CPL_OFFSET` in `tools/pcb/fab.py`). Check that
   its legs land on the pads and its shell pegs in the slots in JLC's preview.
 - L1 is polarised: in JLC's placement preview, check its dot lands on the
   silk dot, by the pad toward R11 (+1V1), not the one toward C15/R10
