@@ -314,4 +314,9 @@
 		(uuid "7ac351da-a13b-540a-a99f-96803acdc2db")
 	)
 	(embedded_fonts no)
+	(model "${KIPRJMOD}/3d/Toslink_RX_Multicomp_MP-FCR6842032R.wrl"
+		(offset (xyz 0 0 0))
+		(scale (xyz 1 1 1))
+		(rotate (xyz 0 0 0))
+	)
 )

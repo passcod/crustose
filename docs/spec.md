@@ -284,8 +284,10 @@ Placement:
 
 Vias:
 
-- Every power-net via has up to two more beside it, tied in on both outer
-  layers. A few in tight spots have one extra or none; the log lists them.
+- Every power-net via has one or two more beside it, tied in on both outer
+  layers. To make room for the second via at the TP4056 VIN pin, STDBY_N on
+  B.Cu was stepped 0.6 mm to the right. At 400 mA charge current even one
+  0.3 mm via would be enough.
 - Signal vias get a GND via within 1.2 mm where one fits (about half of them
   do). Tracks on B.Cu reference the In2 +3V3 plane, so their return path
   also relies on the decoupling caps.
@@ -308,17 +310,47 @@ Mechanical:
 
 Silkscreen and fab:
 
-- Front: references only for connectors, ICs, buttons, the holder and test
-  points. Port labels: USB AUDIO, USB POWER, COAX OUT, LED, BUTTON, BOOT,
-  DEBUG.
-- Back: OPTICAL IN and OPTICAL OUT (no room for them on the front), board
-  name with rev A, the repository link, and cell instructions.
+- Front: references only for ICs, the holder and test points. Ports and
+  buttons get a plain-language knockout label instead of a reference: USB
+  AUDIO, USB POWER, OPTICAL OUT, LED, BUTTON, BOOT, DEBUG. Labels stay clear
+  of the courtyards of tall parts (connectors, holder, buttons, inductor), so
+  a fitted part does not hide them.
+- Back: OPTICAL IN and COAX OUT, right behind their parts (both not
+  fitted, with no room on the front), the board name with rev A, the
+  repository link, and cell instructions.
 - F.Fab is the assembly drawing: no values, one reference per part, centred
   on the part and sized to fit (`fab/assembly-top.pdf`).
 
-Fabrication outputs are in `fab/`: Gerbers and drill files, the JLC BOM and
-CPL, renders, and the assembly drawing. The BOM and CPL leave out parts that
-are not fitted (J3, J4, U7), test points, holes, and the hand-soldered U5.
+3D models:
+
+- Stock KiCad models for most parts. `3d/` holds simple VRML models
+  (boxes and cylinders, to the datasheet outlines) for the custom
+  footprints: the holder with a cell, both optical modules and the RCA
+  jack. They are good enough for renders and for planning a case; they are
+  not vendor models.
+
+### Fabrication files
+
+`fab/` holds the Gerbers, drill files, the JLC BOM and CPL, renders (top,
+bottom, and an angled view) and the assembly drawing. The BOM and CPL leave
+out parts that are not fitted (J3, J4, U7), test points, holes, and the
+hand-soldered U5. The Gerber zip is gitignored, so zip `fab/gerbers/` to
+upload.
+
+### Before ordering
+
+- Optical receiver U7 (not fitted): Multicomp Pro MP-FCR6842032R, footprint
+  drawn from the Cliff FCR6842032R datasheet; same pin and peg layout as the
+  transmitter. RCA jack J4 (not fitted): Same Sky RCJ-017, footprint from its
+  recommended layout. Test-fit both on a 1:1 print, like the transmitter.
+- Battery holder BT1 is the MYOUNG BH-18650-B1BA002 (SMT, assembled by JLC),
+  footprint `customs:BatteryHolder_MYOUNG_BH-18650-B1BA002` drawn from its
+  datasheet: one locating hole near the + end, 8 mm off the pad axis.
+- Place LED2 (backwards-cell warning) right next to the holder.
+- The 12 MHz crystal circuit is tuned for 3.3 V IOVDD, and LDO dropout lowers
+  the rail near battery cutoff. Consider a firmware cutoff around 3.4 V.
+- Press the optical transmitter onto a 1:1 print of its footprint once it
+  arrives.
 
 ### Assembly split
 

@@ -326,4 +326,9 @@
 		(uuid "1143727b-7e2a-5c82-8f67-b58c40ea57a0")
 	)
 	(embedded_fonts no)
+	(model "${KIPRJMOD}/3d/BatteryHolder_MYOUNG_BH-18650-B1BA002.wrl"
+		(offset (xyz 0 0 0))
+		(scale (xyz 1 1 1))
+		(rotate (xyz 0 0 0))
+	)
 )
