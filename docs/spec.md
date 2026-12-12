@@ -262,6 +262,11 @@ Stackup and rules:
 - Netclasses: PWR 0.4 mm (VBUS, VIN, VSYS, VBAT, cell and protection nets),
   USB 0.25 mm (D+/D− pairs), LX 0.3 mm (RP2350 regulator switch node, kept
   on F.Cu with no vias), Default 0.2 mm.
+- USB D+ and D− run side by side (0.25 mm gap) from the ESD chip to the
+  series resistors at the RP2350; that one stretch is placed by hand after
+  autorouting (`patch.py`).
+- A few GND pads the pour would reach with fewer than two thermal spokes
+  connect solid instead: J2's shield pins, U1 pin 3 and TP8.
 - No track runs within 1.5 mm of the board edge. The only exceptions are
   short notches where tracks reach LED1 and SW2 on the top edge and LED2 on
   the left edge. Tracks also
@@ -326,8 +331,10 @@ Silkscreen and fab:
 - Front, labels: ports, buttons and the LED get a plain-language knockout
   label instead of a reference: USB AUDIO, OPTICAL IN, USB POWER (beside
   the port, at the top edge), AUDIO OUT (one label for the optical and coax
-  outputs, between them), USER, BOOT, LOW BATT. Labels stay clear of the
-  bodies of tall parts, so a fitted part does not hide them.
+  outputs, between them), USER, BOOT, LOW BATT, and "! POLARITY !" (two
+  lines, beside the cell-reversed LED2, between H1 and the holder body).
+  Labels stay clear of the bodies of tall parts, so a fitted part does not
+  hide them.
 - Front, debug header: DEBUG above it, and each pin's name (CLK, DIO, RUN,
   TX, RX, GND) above the pin.
 - Front, cell: a large + and − beside the holder's ends.
