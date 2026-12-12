@@ -378,6 +378,9 @@ upload.
   can heat the pad beside the tab.
 - Both side-view LEDs (LED1, LED2) are polarised: check the cathode end in
   JLC's placement preview, and that the lens faces the board edge.
+- J2 (USB-C power): JLC's part origin is not KiCad's, so the CPL moves J2's
+  point 1.165 mm into the board (`CPL_OFFSET` in the fab script). Check that
+  its legs land on the pads and its shell pegs in the slots in JLC's preview.
 - The 12 MHz crystal circuit is tuned for 3.3 V IOVDD, and LDO dropout lowers
   the rail near battery cutoff. Consider a firmware cutoff around 3.4 V.
 - Press the optical transmitter onto a 1:1 print of its footprint once it
