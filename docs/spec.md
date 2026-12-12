@@ -142,7 +142,8 @@ happens only around silence, so it is not audible. The PIO decodes the input
   the protector's own path through its 330 Ω supply resistor limits the
   remaining current to about 10 mA.
 - Reverse-insertion warning: red LED2 + 1N4148W (D5) + 470 Ω straight across
-  the holder contacts, placed next to the holder. It lights (≈ 2 mA, powered
+  the holder contacts. LED2 is a side-view LED on the left board edge beside
+  the holder's + end, so it shines out through the case wall. It lights (≈ 2 mA, powered
   by the reversed cell itself) only when the cell is in backwards, whatever
   the USB or MCU state, so a wrong cell is obvious before the PC is switched
   off. In normal use D5 blocks the cell voltage, because the LED is rated for
@@ -262,18 +263,27 @@ Stackup and rules:
   USB 0.25 mm (D+/D− pairs), LX 0.3 mm (RP2350 regulator switch node, kept
   on F.Cu with no vias), Default 0.2 mm.
 - No track runs within 1.5 mm of the board edge. The only exceptions are
-  short notches where tracks reach LED1 and SW2 on the top edge. Tracks also
+  short notches where tracks reach LED1 and SW2 on the top edge and LED2 on
+  the left edge. Tracks also
   keep 1 mm clear of every plain hole (holder locating hole, optical
   module pegs, mounting and tooling holes). The USB-C pegs are exempt,
   because they sit among the connector's own pads.
 
 Placement:
 
-- Left short edge (inputs): USB-C data J1, optical receiver U7.
-- Right short edge (outputs): optical transmitter U5, RCA jack J4.
-- Top long edge: USB-C power J2, LED1, USER button SW2.
-- Bottom long edge: the 18650 holder BT1, with + on the left; LED2 sits near
-  its + end.
+- Left short edge (inputs): USB-C data J1, optical receiver U7. Both fronts
+  sit on the board edge, so one flat case wall fits them; U7's port collar
+  is flush with the edge.
+- Right short edge (outputs): optical transmitter U5, RCA jack J4. U5's face
+  and J4's barrel tip are flush with the edge. J4 sits 6.4 mm in from where
+  its barrel would overhang, so a plug goes in through a hole in the case
+  wall instead of the jack sticking out.
+- Top long edge: USB-C power J2, low-battery LED1, USER button SW2.
+- Bottom long edge: the 18650 holder BT1, with + on the left.
+- Both LEDs are side-view (Lite-On LTST-S270KRKT), at the board edge with
+  the lens facing out, so they shine through the case wall: LED1 on the top
+  edge, LED2 (cell in backwards) on the left edge beside the holder's + end.
+  A case label can say what LED2 means.
 - Passives around the RP2350 sit in one row per side: each part faces its
   pin, inner edges are aligned, and parts are at least 0.6 mm apart so a
   track fits between them. On the top, left and bottom sides the parts
@@ -285,9 +295,9 @@ Placement:
 Vias:
 
 - Every power-net via has one or two more beside it, tied in on both outer
-  layers. To make room for the second via at the TP4056 VIN pin, STDBY_N on
-  B.Cu was stepped 0.6 mm to the right. At 400 mA charge current even one
-  0.3 mm via would be enough.
+  layers. At 400 mA charge current even one 0.3 mm via would be enough.
+- After routing, any via whose drill sits inside the 0.2 mm hole clearance
+  to a neighbouring track or pad is nudged clear (a few hundredths of a mm).
 - Signal vias get a GND via within 1.2 mm where one fits (about half of them
   do). Tracks on B.Cu reference the In2 +3V3 plane, so their return path
   also relies on the decoupling caps.
@@ -310,14 +320,19 @@ Mechanical:
 
 Silkscreen and fab:
 
-- Front: references only for ICs, the holder and test points. Ports and
-  buttons get a plain-language knockout label instead of a reference: USB
-  AUDIO, USB POWER, OPTICAL OUT, LED, BUTTON, BOOT, DEBUG. Labels stay clear
-  of the courtyards of tall parts (connectors, holder, buttons, inductor), so
-  a fitted part does not hide them.
-- Back: OPTICAL IN and COAX OUT, right behind their parts (both not
-  fitted, with no room on the front), the board name with rev A, the
-  repository link, and cell instructions.
+- Front, references: only chips (U, Q) and test points. Each sits right
+  beside its own part, at the pin-1 corner where it fits, and never nearer
+  to another referenced part than to its own.
+- Front, labels: ports, buttons and the LED get a plain-language knockout
+  label instead of a reference: USB AUDIO, OPTICAL IN, USB POWER (beside
+  the port, at the top edge), AUDIO OUT (one label for the optical and coax
+  outputs, between them), USER, BOOT, LOW BATT. Labels stay clear of the
+  bodies of tall parts, so a fitted part does not hide them.
+- Front, debug header: DEBUG above it, and each pin's name (CLK, DIO, RUN,
+  TX, RX, GND) above the pin.
+- Front, cell: a large + and − beside the holder's ends.
+- Back: the board name, a short description of what the board does, the
+  repository link, and a small "rev A" in a corner.
 - F.Fab is the assembly drawing: no values, one reference per part, centred
   on the part and sized to fit (`fab/assembly-top.pdf`).
 
@@ -349,7 +364,8 @@ upload.
 - Battery holder BT1 is the MYOUNG BH-18650-B1BA002 (SMT, assembled by JLC),
   footprint `customs:BatteryHolder_MYOUNG_BH-18650-B1BA002` drawn from its
   datasheet: one locating hole near the + end, 8 mm off the pad axis.
-- Place LED2 (backwards-cell warning) right next to the holder.
+- Both side-view LEDs (LED1, LED2) are polarised: check the cathode end in
+  JLC's placement preview, and that the lens faces the board edge.
 - The 12 MHz crystal circuit is tuned for 3.3 V IOVDD, and LDO dropout lowers
   the rail near battery cutoff. Consider a firmware cutoff around 3.4 V.
 - Press the optical transmitter onto a 1:1 print of its footprint once it

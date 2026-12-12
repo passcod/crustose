@@ -1,0 +1,233 @@
+(footprint "LED_LiteOn_LTST-S270KRKT_SideView"
+	(version 20260206)
+	(generator "pcbnew")
+	(generator_version "10.0")
+	(layer "F.Cu")
+	(descr "Lite-On LTST-S270KRKT side-view red LED (LCSC C125114). From its datasheet, spec DS22-2000-210 rev G: body 1.65 x 0.68 x 0.6 mm, lens 0.47 mm proud of the front face (1.15 mm overall depth); suggested pads 1.1 x 1.1 mm, 0.9 mm apart. Light comes out towards -Y, parallel to the board: put that side on the board edge. Pad 1 is the cathode (the datasheet cathode-mark end).")
+	(tags "LED side view right angle LTST-S270")
+	(property "Reference" "LED**"
+		(at 0 1.6 0)
+		(layer "F.SilkS")
+		(uuid "d849d866-13da-56e1-af6b-304987458f99")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "LED_LiteOn_LTST-S270KRKT_SideView"
+		(at 0 2.6 0)
+		(layer "F.Fab")
+		(uuid "30b76d04-4f6c-5dc4-aa33-03ce05b28a29")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "eba11761-d6f5-54e7-a29f-ce6a0314d2fe")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.1905)
+			)
+		)
+	)
+	(property "Description" "Side-view LED"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "bf37ba48-88e4-5466-b323-623a7a606783")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.1905)
+			)
+		)
+	)
+	(attr smd)
+	(duplicate_pad_numbers_are_jumpers no)
+	(fp_line
+		(start -0.825 -0.34)
+		(end 0.825 -0.34)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "681f3eb0-0489-52a5-8d74-99e86a5ef512")
+	)
+	(fp_line
+		(start 0.825 -0.34)
+		(end 0.825 0.34)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "adbfb40d-cf93-5771-b53a-2f499cd3f5f5")
+	)
+	(fp_line
+		(start 0.825 0.34)
+		(end -0.825 0.34)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "c1bf6c0f-034d-58dd-a0de-b7087120d503")
+	)
+	(fp_line
+		(start -0.825 0.34)
+		(end -0.825 -0.34)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "fe1d830a-f758-5f84-86d6-e4b3f9d9c767")
+	)
+	(fp_line
+		(start -0.35 -0.81)
+		(end 0.35 -0.81)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "16218feb-cda6-58d1-a28e-e9a887b1363f")
+	)
+	(fp_line
+		(start 0.35 -0.81)
+		(end 0.35 -0.34)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "1463b75d-a28e-53c4-8caa-9005cffff34a")
+	)
+	(fp_line
+		(start 0.35 -0.34)
+		(end -0.35 -0.34)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "225e5f54-22e2-57e3-baa7-2c07bda33404")
+	)
+	(fp_line
+		(start -0.35 -0.34)
+		(end -0.35 -0.81)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "bed3fbd1-5cfc-56c8-9673-86ae114b635c")
+	)
+	(fp_line
+		(start -0.525 -0.34)
+		(end -0.525 0.34)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "ef192825-0e5b-55cd-979e-00705e03e70b")
+	)
+	(fp_line
+		(start -1.55 0.85)
+		(end -0.45 0.85)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "556b4c9d-3f4d-5a92-b9b2-25f67e8dfd6d")
+	)
+	(fp_line
+		(start -1.85 -1.06)
+		(end 1.85 -1.06)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "7e8e6252-cfbc-51a7-921f-9d1cc493e461")
+	)
+	(fp_line
+		(start 1.85 -1.06)
+		(end 1.85 0.8)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "061ef59a-aab4-5d41-9beb-c7da2e8129a8")
+	)
+	(fp_line
+		(start 1.85 0.8)
+		(end -1.85 0.8)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "38ac2f14-540e-5482-902f-07f7391b5184")
+	)
+	(fp_line
+		(start -1.85 0.8)
+		(end -1.85 -1.06)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "011fabdd-771a-54cd-af3e-7c6615fbed00")
+	)
+	(fp_text user "${REFERENCE}"
+		(at 0 1.6 0)
+		(layer "F.Fab")
+		(uuid "8fafb5a4-d3d7-5641-a781-ed85ab597fa3")
+		(effects
+			(font
+				(size 0.5 0.5)
+				(thickness 0.075)
+			)
+		)
+	)
+	(pad "1" smd roundrect
+		(at -1 0)
+		(size 1.1 1.1)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.15)
+		(uuid "c6864e5d-3b12-5f26-9b30-eb10b5f6ab6c")
+	)
+	(pad "2" smd roundrect
+		(at 1 0)
+		(size 1.1 1.1)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.15)
+		(uuid "c481bf73-4ead-567b-b75b-88acc8f1da45")
+	)
+	(model "${KIPRJMOD}/3d/LED_LiteOn_LTST-S270KRKT_SideView.wrl"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
+	(embedded_fonts no)
+)

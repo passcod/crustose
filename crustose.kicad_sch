@@ -21724,7 +21724,7 @@
 				)
 			)
 		)
-		(property "Footprint" "LED_SMD:LED_0603_1608Metric"
+		(property "Footprint" "customs:LED_LiteOn_LTST-S270KRKT_SideView"
 			(at 100.33 246.38 0)
 			(hide yes)
 			(show_name no)
@@ -21757,7 +21757,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C2286"
+		(property "LCSC" "C125114"
 			(at 100.33 246.38 0)
 			(hide yes)
 			(show_name no)
@@ -24514,7 +24514,7 @@
 				)
 			)
 		)
-		(property "Footprint" "LED_SMD:LED_0603_1608Metric"
+		(property "Footprint" "customs:LED_LiteOn_LTST-S270KRKT_SideView"
 			(at 125.73 203.2 0)
 			(hide yes)
 			(show_name no)
@@ -24547,7 +24547,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C2286"
+		(property "LCSC" "C125114"
 			(at 125.73 203.2 0)
 			(hide yes)
 			(show_name no)

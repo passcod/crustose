@@ -1,0 +1,10 @@
+#VRML V2.0 utf8
+# crustose simplified model (render and case planning only)
+Shape { appearance Appearance { material Material { diffuseColor 0.9 0.9 0.88 specularColor 0.3 0.3 0.3 shininess 0.3 } }
+  geometry IndexedFaceSet { solid FALSE coord Coordinate { point [ -0.2362 0.1339 0.0000, 0.2362 0.1339 0.0000, -0.2362 -0.1339 0.0000, 0.2362 -0.1339 0.0000, -0.2362 0.1339 0.2362, 0.2362 0.1339 0.2362, -0.2362 -0.1339 0.2362, 0.2362 -0.1339 0.2362 ] } coordIndex [ 0 1 3 2 -1, 4 6 7 5 -1, 0 4 5 1 -1, 2 3 7 6 -1, 0 2 6 4 -1, 1 5 7 3 -1 ] } }
+Shape { appearance Appearance { material Material { diffuseColor 0.75 0.75 0.78 specularColor 0.3 0.3 0.3 shininess 0.6 } }
+  geometry IndexedFaceSet { solid FALSE coord Coordinate { point [ -0.2362 0.1339 0.0000, -0.3248 0.1339 0.0000, -0.2362 -0.1339 0.0000, -0.3248 -0.1339 0.0000, -0.2362 0.1339 0.2362, -0.3248 0.1339 0.2362, -0.2362 -0.1339 0.2362, -0.3248 -0.1339 0.2362 ] } coordIndex [ 0 1 3 2 -1, 4 6 7 5 -1, 0 4 5 1 -1, 2 3 7 6 -1, 0 2 6 4 -1, 1 5 7 3 -1 ] } }
+Shape { appearance Appearance { material Material { diffuseColor 0.75 0.75 0.78 specularColor 0.3 0.3 0.3 shininess 0.6 } }
+  geometry IndexedFaceSet { solid FALSE coord Coordinate { point [ 0.2362 0.1339 0.0000, 0.3248 0.1339 0.0000, 0.2362 -0.1339 0.0000, 0.3248 -0.1339 0.0000, 0.2362 0.1339 0.2362, 0.3248 0.1339 0.2362, 0.2362 -0.1339 0.2362, 0.3248 -0.1339 0.2362 ] } coordIndex [ 0 1 3 2 -1, 4 6 7 5 -1, 0 4 5 1 -1, 2 3 7 6 -1, 0 2 6 4 -1, 1 5 7 3 -1 ] } }
+Shape { appearance Appearance { material Material { diffuseColor 0.7 0.1 0.1 specularColor 0.3 0.3 0.3 shininess 0.8 } }
+  geometry IndexedFaceSet { solid FALSE coord Coordinate { point [ -0.1378 0.3189 0.0315, 0.1378 0.3189 0.0315, -0.1378 0.1339 0.0315, 0.1378 0.1339 0.0315, -0.1378 0.3189 0.2047, 0.1378 0.3189 0.2047, -0.1378 0.1339 0.2047, 0.1378 0.1339 0.2047 ] } coordIndex [ 0 1 3 2 -1, 4 6 7 5 -1, 0 4 5 1 -1, 2 3 7 6 -1, 0 2 6 4 -1, 1 5 7 3 -1 ] } }

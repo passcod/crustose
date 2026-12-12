@@ -24,7 +24,7 @@ economic PCBA; verify at checkout).
 | D2–D4 | VBUS OR (both USB-C) and load-sharing Schottky | B5819W SL | C8598 | Basic | 1 715 884 | 0.02 | SOD-123 |
 | D5 | Blocks reverse voltage on LED2 in normal use | 1N4148W | C81598 | Basic | 3 220 576 | 0.01 | SOD-123 |
 | U6 | 2:1 S/PDIF source mux (optical in vs. generated; pinout checked, Nexperia Rev. 12) | 74LVC1G157GW | C135822 | Ext | — | 0.21 | SC-88 / TSSOP-6 |
-| LED1, LED2 | Red status LED; backwards-cell warning LED (next to the holder) | KT-0603R | C2286 | Basic | 9.7 M | 0.01 | 0603 |
+| LED1, LED2 | Red low-battery LED; backwards-cell warning LED. Side view, at the board edge so they shine through a case wall | Lite-On LTST-S270KRKT | C125114 | Ext | 25 915 | 0.04 | 1.65×0.68 mm side view |
 | SW1, SW2 | BOOTSEL, user button | TS-1187A-B-A-B | C318884 | Basic | 384 073 | 0.02 | 5.1×5.1 SMD |
 | J2 | Second USB-C, power only (charger left plugged in) | HRO TYPE-C-31-M-17 | C283540 | Ext | 7 774 | 0.20 | SMD 6P |
 | BT1 | 18650 holder, 180° clip type (takes longer cells than spring holders) | MYOUNG BH-18650-B1BA002 | C2988620 | Ext | 2 091 | 1.47 | SMD, 77×21 mm |
@@ -99,7 +99,7 @@ orientation is read from the drawings.
 Everything except U5 (already ordered). JLC stock is from the JLC parts API on
 this date; lifecycle status is from manufacturer pages where found, otherwise
 distributor listings. Generic Chinese parts (TP4056, DW01A, FS8205A, B5819W,
-1N4148W, KT-0603R, TS-1187A, TYPE-C-31-M-12, Uniroyal/Samsung/Fenghua/Yageo
+1N4148W, TS-1187A, TYPE-C-31-M-12, Uniroyal/Samsung/Fenghua/Yageo
 passives) have no published lifecycle data; their JLC stock (tens of
 thousands to millions, mostly Basic) is the meaningful signal, and none is
 at risk.
@@ -115,6 +115,7 @@ at risk.
 | D1 | SRV05-4-P-T7 (ProTek) | 71 858 (Preferred) | No lifecycle data found | Healthy stock |
 | J2 | HRO TYPE-C-31-M-17 | 7 774 | No lifecycle data (generic) | Healthy stock |
 | BT1 | MYOUNG BH-18650-B1BA002 | 2 091 | No lifecycle data | Healthy stock; $1.28 at 10+ |
+| LED1, LED2 | Lite-On LTST-S270KRKT | 25 915 (2026-12-12) | Not checked | Added 2026-12-12 as side-view LEDs; healthy stock |
 
 Nothing in the design is obsolete or end-of-life. L1 is the one thin-stock
 part; the plan is to order as-is and respin if JLC can't supply it.
