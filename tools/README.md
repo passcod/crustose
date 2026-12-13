@@ -63,3 +63,15 @@ install). Renders also need ImageMagick's `convert`.
 ```sh
 KICAD3D=/usr/share/kicad/3dmodels sh tools/render.sh
 ```
+
+## Power-path simulation
+
+`tools/sim/powerpath.cir` is an ngspice model of the USB / battery power
+path (D1, D3, D4, Q3, TP4056, XC6206 and a constant-power load).
+`run.py` runs the cases behind [docs/review.md](../docs/review.md) and
+prints them as markdown; needs `ngspice` on the PATH (Arch: `pacman -S
+ngspice`). Takes about a minute.
+
+```sh
+python3 tools/sim/run.py > tools/sim/results.md
+```

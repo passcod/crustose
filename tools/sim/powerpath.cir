@@ -1,0 +1,65 @@
+* crustose power path: USB VBUS -> D2 -> VIN -> D4 -> VSYS, cell -> Q3 -> VSYS, XC6206 LDO -> +3V3.
+* Parameters are set by run.py (.param lines below are defaults). Units: V, A, ohm, F, s.
+.param vbat=3.7 rpd=100k rdo=2.5 pload=0.1155 isd=4u tplug=1m tunplug=1m plugin=0 nobat=0 vbus=5.0 tstop=400m fix=0
+.param ic3={(1-nobat)*min(vbat,3.3)} icsys={(1-nobat)*vbat}
+
+* ---- parts ----
+* B5819W, fitted to its datasheet curves: 0.1 A at 0.30 V, 1 A at 0.45 V; reverse leakage = IS
+* (about 4 uA at 25 C and 60 uA at 75 C for VR = 4 V).
+.model B5819W D(IS={isd} N=1.11 RS=0.093 CJO=150p M=0.4 VJ=0.4 BV=40)
+* AO3401A: VGS(th) -0.9 V typ, RDS(on) 85 mohm at -2.5 V, 645 pF Ciss; body diode 0.7 V at 1 A.
+.model AO3401A PMOS(LEVEL=1 VTO=-0.9 KP=7.35 W=1 L=1)
+.model BODY D(IS=1n N=1.3 RS=0.05)
+.model SW SW(VT=0.5 VH=0.01 RON=0.05 ROFF=1G)
+
+* ---- USB input ----
+* plugin=0: connected until tunplug, then the cable is pulled (switch opens).
+* plugin=1: disconnected until tplug, then plugged in (switch closes).
+VBUSSRC host 0 {vbus}
+VCTL ctl 0 PWL(0 {1-plugin} {plugin*tplug+(1-plugin)*tunplug} {1-plugin} {plugin*tplug+(1-plugin)*tunplug+1u} {plugin})
+SCABLE host vbus_r ctl 0 SW
+RCABLE vbus_r vbus_l 0.15
+* about 1 m of USB cable
+LCABLE vbus_l vbus 1u
+* VBUS_DET divider (2 x 100k) and ESD diode capacitance; no bulk cap on VBUS
+RDET vbus 0 200k
+CVBUS vbus 0 100p
+D2 vbus vin B5819W
+* VIN: C1 10 uF at the TP4056, Q3 gate pull-down, TP4056 supply current (55 uA shutdown, about 73k)
+C1 vin 0 10u IC=0
+RTPQ vin 0 73k
+* TP4056 charge current from VCC to BAT: 367 mA (1100 V / 3k) when VCC > BAT + 0.1 V and above UVLO 3.7 V
+* and tapering to zero at the 4.2 V float voltage
+BCHG vin vbat_t I={0.367*0.5*(1+tanh((V(vin)-V(vbat_t)-0.1)/0.01))*0.5*(1+tanh((V(vin)-3.7)/0.02))*0.5*(1+tanh((4.2-V(vbat_t))/0.01))}
+* ---- cell: EMF, ESR + protection FETs + Q1 = 0.2 ohm; 10 uF at TP4056 BAT ----
+VCELL cell 0 {vbat}
+RCELL cell vbat_t {0.2+nobat*1e9}
+CBAT vbat_t 0 10u
+* ---- load sharing ----
+D4 vin vsys B5819W
+* Q3: drain = VBAT, gate = VIN, source = VSYS; body diode drain -> source
+* fix=0 (as built): Q3 gate on VIN, pulled down by rpd.
+* fix=1 (proposed): Q3 gate on its own node, fed from VBUS (and the 2nd connector's VBUS) through
+* B5819W diodes and pulled down by rpd, so it falls within microseconds when the cable is pulled.
+RPD qg 0 {rpd}
+RGV vin qg {1m+fix*1e12}
+DGS vbus qg_d B5819W
+RGF qg_d qg {1e12-fix*(1e12-1m)}
+* VQ3 measures Q3's current, cell -> VSYS positive
+VQ3 vbat_t q3d 0
+MQ3 q3d qg vsys vsys AO3401A
+DQ3 q3d vsys BODY
+CGS3 qg vsys 600p
+CGD3 qg q3d 80p
+CSYS vsys 0 1u
+* ---- XC6206P332: regulates 3.3 V, dropout modelled as rdo (2.5 ohm typ: 250 mV at 100 mA;
+* 11.7 ohm worst: 350 mV at 30 mA), 100 mA short-circuit / 200 mA limit ----
+BLDO vsys v3v3 I={max(0, min(min(20*(3.3-V(v3v3)), (V(vsys)-V(v3v3))/rdo), 0.25))}
+* +3V3 rail caps: 1u + 10u + RP2350 decoupling (7 x 100n, 2 x 4.7u, 0402 derated) + TX/mux 100n
+C3V3 v3v3 0 16u IC=0
+* load: constant power (RP2350 runs its core from a buck, so it draws more current as the rail sags)
+BLOAD v3v3 0 I={pload/max(V(v3v3),1.0)}
+.options method=gear reltol=1e-4
+.ic V(v3v3)={ic3} V(vsys)={icsys} V(vbat_t)={icsys}
+.tran 2u {tstop} uic
+.end

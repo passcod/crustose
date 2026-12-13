@@ -28,7 +28,7 @@ post)
 esac
 kd sh -c 'python3 ../pcb/ses.py crustose.kicad_pcb ../pcb/crustose.ses routed.kicad_pcb | grep -i silk; python3 ../pcb/patch.py routed.kicad_pcb routed.kicad_pcb && python3 ../pcb/stitch.py routed.kicad_pcb routed.kicad_pcb | tail -3 && cp ../pcb/routing.kicad_pro routed.kicad_pro && kicad-cli pcb drc --severity-all -o drc.rpt routed.kicad_pcb >/dev/null'
 kd sh -c 'python3 ../pcb/finalize.py && python3 ../pcb/models.py ../../crustose.kicad_pcb ../../customs.pretty'
-kd sh -c 'cd .. && cd .. && kicad-cli pcb drc --severity-all --schematic-parity -o tools/build/drc-repo.rpt crustose.kicad_pcb >/dev/null'
+kd sh -c 'mkdir -p /tmp/.config/kicad/10.0 && cp /usr/share/kicad/template/sym-lib-table /usr/share/kicad/template/fp-lib-table /tmp/.config/kicad/10.0/ && cd ../.. && kicad-cli pcb drc --severity-all --schematic-parity -o tools/build/drc-repo.rpt crustose.kicad_pcb >/dev/null'
 echo "--- DRC with schematic parity (tools/build/drc-repo.rpt)"
-grep -E "^\[" "$B/drc-repo.rpt" | sed 's/(.*//' | grep -v lib_footprint | sort | uniq -c | sort -rn
+grep -E "^\[" "$B/drc-repo.rpt" | sed 's/(.*//' | sort | uniq -c | sort -rn
 grep "unconnected pads\|Footprint errors" "$B/drc-repo.rpt"

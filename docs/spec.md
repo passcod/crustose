@@ -150,10 +150,12 @@ happens only around silence, so it is not audible. The PIO decodes the input
   off. In normal use D5 blocks the cell voltage, because the LED is rated for
   only 5 V reverse; leakage is under 1 µA (D5's rating). A reversed cell is still
   being drained (≈ 12 mA in total), so fix it within days, not weeks.
-- Charge current ≈ 400 mA (fits a USB 2.0 port's 500 mA with headroom); about
-  7–8 h from empty for a 3000 mAh cell.
+- Charge current 367 mA (1100 V / 3 kΩ; fits a USB 2.0 port's 500 mA with
+  headroom); about 9 h from empty for a 3000 mAh cell.
 - Charge termination voltage: 4.2 V (TP4056).
-- Firmware stops the keepalive and deep-sleeps at ≈ 3.2 V; the protector's
+- Firmware stops the keepalive and deep-sleeps at ≈ 3.45 V, measured at low
+  load: below that the LDO can't hold +3V3 at the RP2350's 3.135 V VREG_AVDD
+  minimum during a burst (see [review.md](review.md), F1). The protector's
   over-discharge cutoff is only a backstop.
 - Battery voltage measured through a high-value divider (≈ 2 µA) into an ADC
   pin; disable the pad's digital input on that pin (RP2350-E9).
@@ -170,7 +172,7 @@ holder:
 - **Protected cells** work electrically. The cell's protection circuit is in
   series with the board's; both trip at similar points, but in practice
   neither does: the charger stops at 4.2 V and firmware shuts down at
-  3.2–3.4 V, and the load is under 0.1 A. The extra ≈ 50 mΩ costs nothing at
+  ≈ 3.45 V, and the load is under 0.1 A. The extra ≈ 50 mΩ costs nothing at
   that current. Capacity and battery life are the same.
 - **Fit is the catch:** protected cells are about 67–70 mm long against 65 mm
   for unprotected, and some are button-top. The BH-18650-B1 clip holder was
@@ -180,12 +182,12 @@ holder:
 So the user-facing rule can be "any 18650 that fits; protection is built in,
 so unprotected cells are fine", not "unprotected only".
 
-### Power budget (estimates, to refine after part selection)
+### Power budget (estimates; see [review.md](review.md) for the breakdown)
 
 | State | Draw | Notes |
 |---|---|---|
 | Burst (MCU ~61 MHz + optical TX on) | ~35 mA | 10 s every 10 min → ~0.6 mA average |
-| Sleep (MCU dormant, TX off) | ~0.1–0.3 mA | LDO Iq, protector, divider, MCU sleep |
+| Sleep (MCU dormant, TX off) | ~0.07–0.3 mA | ≈ 70 µA itemised in review.md; upper figure is margin |
 | **Average on battery** | **~0.9 mA** | |
 
 A 3000 mAh cell, using ~80 % before the firmware cutoff, gives on the order of
@@ -314,7 +316,7 @@ Placement:
 Vias:
 
 - Every power-net via has one or two more beside it, tied in on both outer
-  layers. At 400 mA charge current even one 0.3 mm via would be enough.
+  layers. At 367 mA charge current even one 0.3 mm via would be enough.
 - After routing, any via whose drill sits inside the 0.2 mm hole clearance
   to a neighbouring track or pad is nudged clear (a few hundredths of a mm).
 - Signal vias get a GND via within 1.2 mm where one fits (about half of them
@@ -398,7 +400,8 @@ upload.
   silk dot, by the pad toward R11 (+1V1), not the one toward C15/R10
   (VREG_LX).
 - The 12 MHz crystal circuit is tuned for 3.3 V IOVDD, and LDO dropout lowers
-  the rail near battery cutoff. Consider a firmware cutoff around 3.4 V.
+  the rail near battery cutoff. The firmware cutoff (≈ 3.45 V) keeps it
+  regulating.
 - Press the optical transmitter onto a 1:1 print of its footprint once it
   arrives.
 
