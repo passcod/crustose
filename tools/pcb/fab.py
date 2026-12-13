@@ -4,6 +4,8 @@ CPL_OFFSET = {
     # HRO TYPE-C-31-M-17 (C283540): JLC's model sat about 1.2 mm towards the board edge in its placement preview
     # (2026-12-12), i.e. JLC's origin is the pad/hole centre, 1.165 mm behind KiCad's body-centre origin
     'USB_C_Receptacle_HRO_TYPE-C-31-M-17': (0, -1.165),
+    # HRO TYPE-C-31-M-12 (C165948, J1): same in JLC's preview (2026-12-13), its pins about 1.13 mm short of the pads
+    'USB_C_Receptacle_HRO_TYPE-C-31-M-12': (0, -1.13),
 }
 b = pcbnew.LoadBoard(sys.argv[1]); out = sys.argv[2]
 groups = collections.OrderedDict(); pos = []
