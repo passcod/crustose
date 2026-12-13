@@ -197,8 +197,10 @@ Use a current-limited bench supply where noted. Test points: TP1
 SPDIF_TX, TP2 VBUS, TP3 VIN, TP4 VSYS, TP5 VBAT, TP6 +3V3, TP7 +1V1,
 TP8 GND.
 
-0. **Before power:** check that L1's dot is on its +1V1 pad (pad 1), LED and
-   diode orientation, and J2 seated. Leave U5 off for now.
+0. **Before power:** fit L1 (not assembled by JLC) with its dot on pad 1,
+   the +1V1 pad toward R11 (silk dot): without it the RP2354 has no core
+   supply. Check LED and diode orientation, and J2 seated. Leave U5 off for
+   now.
 1. **J2, 5 V at 100 mA limit, no cell.**
    - TP2 ≈ 0 V (J2 doesn't feed VBUS).
    - TP3 ≈ 4.6 V, TP4 ≈ 4.3 V, TP6 3.30 V, TP7 1.10 V.

@@ -29,7 +29,7 @@ economic PCBA; verify at checkout).
 | J2 | Second USB-C, power only (charger left plugged in) | HRO TYPE-C-31-M-17 | C283540 | Ext | 7 774 | 0.20 | SMD 6P |
 | — | Resistors, capacitors | JLC Basic 0402/0603 | — | Basic | — | — | — |
 
-Loading-fee (Ext) parts: U4, Y1, L1, J1, J2, U2, U6, LED1/LED2 → 8 × ≈$3
+Loading-fee (Ext) parts: U4, Y1, J1, J2, U2, U6, LED1/LED2 → 7 × ≈$3 (L1 is hand-fitted)
 an order. Everything else is Basic or Preferred (no loading fee).
 
 Basic/Preferred swaps checked on 2026-12-12, using JLC's library-type filter:
@@ -64,6 +64,7 @@ alternative, but check its footprint against the -17's before swapping.
 
 | Ref | Function | Part | Source | Notes |
 |---|---|---|---|---|
+| L1 | RP2354 core regulator inductor, 3.3 µH, polarity-marked | Abracon AOTA-B201610S3R3-101-T | DigiKey / Mouser / element14 (buy spares) | JLC out of stock and its Global Sourcing route has proven unreliable, so hand-fitted (2026-12-13). 2.0×1.6 mm with bottom terminations: hot air or hotplate with paste. **Dot on pad 1 (+1V1, toward R11, silk dot).** Fit before first power-up. Left out of the JLC BOM and CPL |
 | U5 | Optical transmitter | Multicomp Pro MP-FCR6842031T | element14 NZ 3712055 / 395890801, NZ$3.36 | **Locked in, ordered.** See below |
 | BT1 | 18650 holder, 180° clip type (takes longer cells than spring holders) | MYOUNG BH-18650-B1BA002 | LCSC C2988620, US$1.47, 2 091 in stock | SMD, 77×21 mm. JLC PCBA can't assemble it (2026-12-12), so it is hand-soldered; the footprint's pads are 1.3 mm longer outward for the iron. Left out of the JLC BOM and CPL |
 | J3 | Debug / UART header (optional) | 1×6 pin header, 2.54 mm | Any | Footprint only: SWCLK, SWDIO, RUN, UART_TX, UART_RX, GND |

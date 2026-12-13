@@ -418,7 +418,8 @@ upload.
 - JLCPCB PCBA: everything SMD, including the USB-C receptacle and RP2350.
   Prefer Basic parts; Extended where unavoidable.
 - Hand-soldered: optical transmitter (and optional receiver, RCA jack and
-  debug header), and the 18650 holder, which JLC can't assemble (large SMT
+  debug header), L1 (the RP2354 core regulator inductor: out of stock at
+  JLC; hot air or hotplate, dot on pad 1), and the 18650 holder, which JLC can't assemble (large SMT
   pads, lengthened for an iron). Both USB-C receptacles are SMT and
   assembled by JLC.
 

@@ -10,7 +10,7 @@ groups = collections.OrderedDict(); pos = []
 skip = []
 for f in sorted(b.GetFootprints(), key=lambda f: f.GetReference()):
     ref = f.GetReference()
-    if f.IsDNP() or f.IsExcludedFromBOM() or f.IsExcludedFromPosFiles() or ref.startswith('TP') or ref in ('U5', 'BT1'):   # hand-soldered: optical TX, and the holder (JLC can't assemble it)
+    if f.IsDNP() or f.IsExcludedFromBOM() or f.IsExcludedFromPosFiles() or ref.startswith('TP') or ref in ('U5', 'BT1', 'L1'):   # hand-soldered: optical TX, the holder (JLC can't assemble it), L1 (JLC out of stock)
         skip.append(ref); continue
     fl = f.GetField('LCSC'); lcsc = fl.GetText() if fl else ''
     fp = f.GetFPID().GetLibItemName().wx_str()
