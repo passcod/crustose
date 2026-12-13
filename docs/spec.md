@@ -131,6 +131,13 @@ happens only around silence, so it is not audible. The PIO decodes the input
 - Second USB-C (power only, fitted) for a permanently connected charger;
   ORed with the main VBUS.
 - 18650 cell when no VBUS.
+- Load sharing: VBUS → B5819W (D1, or D3 from the second connector) → VIN
+  (charger input) → D4 → VSYS (LDO input). The cell reaches VSYS through
+  P-MOSFET Q3 (drain on the cell). Q3's gate is driven from both connectors'
+  VBUS through B5819W D6/D7, with a 10 kΩ pull-down: on unplug it falls
+  within microseconds and Q3 takes over at once. (A gate on VIN, as first
+  drawn, held Q3 off for ~80 ms while VIN's 10 µF bled down, and +3V3 dipped
+  below the RP2350's limits; see [review.md](review.md).)
 
 ### Cell and protection
 
@@ -240,8 +247,9 @@ charging devices; revisit if a host complains.
 - Optical receiver module (through-hole, 3.3 V capable; suggested Multicomp
   Pro MP-FCR6842032R, same family as the transmitter), not fitted by
   default; its supply switch, filter and decoupling are fitted. Output goes
-  to the mux and to GPIO5 (SPDIF_RX), whose pad pull-down holds the line low
-  when the module is absent.
+  to the mux and to GPIO5 (SPDIF_RX). With the module absent, firmware drives
+  GPIO5 low as an output (or disables its input): the pad pull-down alone can
+  leave it at ~2.2 V (RP2350-E9), half-on into the mux's I1 input.
 - 2:1 single-gate mux (74LVC1G157, fitted) selecting MCU-generated vs.
   received S/PDIF.
 
@@ -440,13 +448,14 @@ upload.
 | 0 | SPDIF_GEN | Generated S/PDIF to the mux (PIO) |
 | 1 | COAX_GEN | Same stream for coax, held low unless enabled (PIO) |
 | 2 | MUX_SEL | Mux select: low = generated, high = optical in |
-| 3 | TX_EN_N | Optical TX supply, active low |
-| 4 | RX_EN_N | Optical RX supply, active low |
-| 5 | SPDIF_RX | Received S/PDIF (pad pull-down on) |
+| 3 | TX_EN_N | Optical TX supply, active low (4.7 k pull-up: off from reset) |
+| 4 | RX_EN_N | Optical RX supply, active low (4.7 k pull-up) |
+| 5 | SPDIF_RX | Received S/PDIF; output low while U7 is absent (RP2350-E9) |
 | 6 | LED | Red LED |
 | 7 | BTN | User button |
 | 8 | CHRG_N | Charger: charging |
 | 9 | STDBY_N | Charger: done |
-| 10 | VBUS_DET | VBUS present (divider) |
+| 10 | VBUS_DET | VBUS present (5.1 k/5.1 k divider: strong enough for RP2350-E9) |
 | 12, 13 | UART_TX, UART_RX | Debug UART (header J3) |
 | 26 (ADC0) | VBAT_SENSE | Battery voltage, 1 M/1 M divider |
+| 27 (ADC1) | VREF_1V1 | +1V1 core rail through 10 k: known voltage to check the ADC's +3V3 reference |

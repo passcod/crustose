@@ -6,6 +6,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 BASE = open(os.path.join(HERE, 'powerpath.cir')).read()
 
 def run(**p):
+    if p.get('fix') == 1: p.setdefault('rdet', '10.2k')  # as built: VBUS_DET 5.1k + 5.1k
     net = BASE
     for k, v in p.items():
         if k in ('tend', 'tfrom'): continue
@@ -39,8 +40,8 @@ quit
         r[k] = float(m.group(1)) if m else float('nan')
     return r
 
-CASES = [(0, '100k', 'as built (gate on VIN, 100k)'), (0, '10k', 'gate on VIN, 10k'), (0, '1k', 'gate on VIN, 1k'),
-         (1, '10k', 'gate from VBUS via B5819W, 10k')]
+CASES = [(0, '100k', 'first draft (gate on VIN, 100k)'), (0, '10k', 'gate on VIN, 10k'), (0, '1k', 'gate on VIN, 1k'),
+         (1, '10k', 'as built (gate from VBUS via B5819W, 10k)')]
 def unplug():
     print('## Unplug USB while running from it (cable pulled at 1 ms), load 35 mA at 3.3 V')
     print('| Cell | Q3 gate | LDO dropout | min VSYS | min +3V3 | +3V3 < 3.135 V for | +3V3 < 2.7 V for |')

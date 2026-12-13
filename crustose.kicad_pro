@@ -638,7 +638,7 @@
       },
       {
         "netclass": "PWR",
-        "pattern": "Net-(D3-A)"
+        "pattern": "/VBUS2"
       },
       {
         "netclass": "PWR",

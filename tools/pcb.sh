@@ -5,8 +5,8 @@
 #   pcb.sh route   full: build, autoroute with Freerouting (overwrites crustose.ses), then post
 # Run sch.sh first: the build reads tools/build/sch/net.net.
 # route needs Java and the Freerouting 2.6.0 jar: FREEROUTING=/path/to/freerouting-2.6.0-executable.jar
-# Freerouting is not deterministic: after a route, check patch.py's TWEAKS (hand-placed USB pair)
-# say "ok", not "SKIPPED", and redo them for the new routing if not.
+# Freerouting is not deterministic: after a route, check the USB pair (patch.py TWEAKS) and that any tweaks
+# say "ok", not "SKIPPED"; redo them for the new routing if not.
 set -e
 . "$(dirname "$0")/common.sh"
 B="$R/tools/build"
@@ -16,7 +16,7 @@ place)
   grep -A3 "courtyards_overlap\|edge_clearance\|hole_clearance\|hole_to_hole" "$B/try.rpt" | grep -v "^--\|Local override\|Rule:" || true
   exit 0;;
 route)
-  kd sh -c 'python3 ../pcb/build.py crustose.kicad_pcb | tail -3 && python3 ../pcb/dsn.py crustose.kicad_pcb crustose.dsn >/dev/null'
+  kd sh -c 'python3 ../pcb/build.py crustose.kicad_pcb | tail -3 && cp ../pcb/routing.kicad_pro crustose.kicad_pro && python3 ../pcb/dsn.py crustose.kicad_pcb crustose.dsn >/dev/null'
   (cd "$B" && python3 ../pcb/dsnfix.py crustose.dsn)
   : "${FREEROUTING:?set FREEROUTING to the freerouting-2.6.0 executable jar}"
   (cd "$B" && java -jar "$FREEROUTING" -de crustose.dsn -do ../pcb/crustose.ses -mp "${PASSES:-50}" \

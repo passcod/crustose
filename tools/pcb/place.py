@@ -36,6 +36,7 @@ PLACE = {
     'R12': (128.9, 117.9, 90),    # them (theirs are 0402; ours stay 0603 Basic, so the row is wider)
     'C13': (130.1, 117.9, 90),
     'R13': (131.5, 116.3, 90),
+    'D6': (161.5, 113.75, 0),     # Q3 gate drive from J1's VBUS (added after review: fixed, so nothing else moves)
 }
 # Parts placed next to a pad: ref -> (target ref, pad, rotation, dx, dy).
 # dx == 'o' pushes the target dy mm outward from U4's centre.
@@ -84,6 +85,7 @@ NEAR = {
     'R9': ('U3', '2', 0, 0, 0),
     'C6': ('R9', '2', 0, 0, 0),
     'D3': ('J2', 'A9', 0, 0, 0),
+    'D7': ('D3', '2', 0, 0, 0),         # and from J2's
     'R3': ('J2', 'A5', 0, 0, 0),
     'R4': ('J2', 'B5', 0, 0, 0),
     'C3': ('U2', '5', 0, 0, 0),
@@ -107,7 +109,7 @@ ROW_GAP = 0.6  # between courtyards in a row: room for one track
 ROWS = [
     ('U4', 'R', U4C, 'par', [('C7', '1'), ('C16', '6'), ('C8', '11')]),
     ('U4', 'T', U4C, 'perp', [('C10', '30'), ('C17', '23'), ('R14', '22'), ('C9', '20'), ('R16', '14'), ('R15', '14')]),
-    ('U4', 'L', U4C, 'perp', [('C11', '38'), ('C18', '39'), ('R18', '40'), ('C12', '45')]),
+    ('U4', 'L', U4C, 'perp', [('C11', '38'), ('C18', '39'), ('R18', '40'), ('R26', '41'), ('C12', '45')]),
     ('U4', 'L', U4C + 2.7, 'perp', [('R17', '40'), ('C22', '40')]),
 ]
 

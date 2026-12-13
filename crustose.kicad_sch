@@ -8710,10 +8710,6 @@
 		(uuid "6e63aa34-fef6-5e1d-acbd-a8af0f35aec1")
 	)
 	(no_connect
-		(at 279.4 190.5)
-		(uuid "89ff14ce-d959-5ad4-ab65-9ead58413471")
-	)
-	(no_connect
 		(at 279.4 193.04)
 		(uuid "7c9a5c9b-1082-53b7-b635-b616a04eaae9")
 	)
@@ -11001,6 +10997,86 @@
 		)
 		(uuid "9f5688db-8828-5160-8c09-04f53c0744ce")
 	)
+	(wire
+		(pts
+			(xy 106.68 91.44) (xy 111.76 91.44)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "75e8851f-dcce-53ca-9c0b-bc274c84325b")
+	)
+	(wire
+		(pts
+			(xy 119.38 91.44) (xy 127 91.44)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "81cd3445-3d8b-567d-99bf-4cdcb075b188")
+	)
+	(wire
+		(pts
+			(xy 106.68 101.6) (xy 111.76 101.6)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e8889fe2-bfcb-5dd5-8adb-5d0ae125fccf")
+	)
+	(wire
+		(pts
+			(xy 119.38 101.6) (xy 127 101.6)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ffc2b714-2570-5312-a2bb-6514ae3ca4ca")
+	)
+	(wire
+		(pts
+			(xy 127 101.6) (xy 127 91.44)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "5cfa75cb-7213-5bb2-989a-e2567374cd20")
+	)
+	(wire
+		(pts
+			(xy 279.4 190.5) (xy 284.48 190.5)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "307abe4d-8f70-5c73-95de-37999c7b02a2")
+	)
+	(wire
+		(pts
+			(xy 137.16 96.52) (xy 137.16 99.06)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a867fec9-d715-5862-9fa3-7b52bc384e53")
+	)
+	(wire
+		(pts
+			(xy 137.16 99.06) (xy 144.78 99.06)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "0fba1b74-330a-53a7-80eb-9344d6da3720")
+	)
 	(text "USB-C (data + power)"
 		(exclude_from_sim no)
 		(at 35.56 30.48 0)
@@ -11053,7 +11129,17 @@
 		)
 		(uuid "04a0a1d0-617e-5786-8c70-3a2db3834cbb")
 	)
-	(text "Li-ion charger, ≈400 mA"
+	(label "VBUS2"
+		(at 45.72 170.18 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "f9dd77aa-dddc-5e3a-867e-3f1f3395c597")
+	)
+	(text "Li-ion charger, 367 mA"
 		(exclude_from_sim no)
 		(at 132.08 20.32 0)
 		(effects
@@ -11061,7 +11147,7 @@
 				(size 1.6 1.6)
 			)
 		)
-		(uuid "459ecdcb-e8cd-544f-9845-3d11f5f9def2")
+		(uuid "219dc4ac-3c40-554f-a34c-7b07f2d0ba75")
 	)
 	(label "CHRG_N"
 		(at 116.84 50.8 180)
@@ -11083,7 +11169,7 @@
 		)
 		(uuid "7ae940e6-ee91-5c79-b751-f6dbb919b9b2")
 	)
-	(text "PROG 3k → ≈400 mA\nTEMP tied low: no NTC"
+	(text "PROG 3k → 1100 V / 3k = 367 mA\nTEMP tied low: no NTC"
 		(exclude_from_sim no)
 		(at 144.78 71.12 0)
 		(effects
@@ -11092,7 +11178,7 @@
 			)
 			(justify left)
 		)
-		(uuid "e03e1663-fc43-5f97-a44d-3fad5c4aef10")
+		(uuid "6b447855-823c-5f54-8271-046526ef7a13")
 	)
 	(text "18650 cell: protection + reverse-insertion"
 		(exclude_from_sim no)
@@ -11155,16 +11241,26 @@
 		)
 		(uuid "0ab2ce0a-6be9-55b7-904c-3c6c02d67b94")
 	)
-	(text "Q3 conducts from the cell when VIN is absent;\nwith VIN present, VSYS comes through D4.\nR13: 0 Ω patch link."
+	(label "Q3_GATE"
+		(at 233.68 40.64 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "d60c6d4f-2560-5e59-8939-179a1a141e95")
+	)
+	(text "Q3 conducts from the cell when USB is absent;\nwith USB present, VSYS comes through D4.\nGate driven from VBUS, not VIN: VIN's 10 µF would\nkeep Q3 off for ~80 ms after unplug.\nR13: 0 Ω patch link."
 		(exclude_from_sim no)
-		(at 203.2 55.88 0)
+		(at 203.2 59.69 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify left)
 		)
-		(uuid "36b95f4b-7623-5aed-9584-681e79df6222")
+		(uuid "21653540-5821-5776-8462-685a0b8416c3")
 	)
 	(text "RP2354A (2 MB in-package flash)"
 		(exclude_from_sim no)
@@ -11603,7 +11699,7 @@
 		)
 		(uuid "613489b4-cdd3-530f-aa97-1c3c87ac93bc")
 	)
-	(text "Optical in: U7 not fitted (hand-solder).\nWithout it, SPDIF_RX relies on the\nGPIO5 pad pull-down."
+	(text "Optical in: U7 not fitted (hand-solder).\nWithout it, firmware drives GPIO5\nlow (RP2350-E9)."
 		(exclude_from_sim no)
 		(at 330.2 190.5 0)
 		(effects
@@ -11612,7 +11708,7 @@
 			)
 			(justify left)
 		)
-		(uuid "2f23b21a-e5f0-5a62-8a11-96a1203ed7b8")
+		(uuid "f92f22e8-29f5-5954-b35e-f4e60539144b")
 	)
 	(label "RX_EN_N"
 		(at 355.6 139.7 0)
@@ -11674,6 +11770,68 @@
 			)
 		)
 		(uuid "62c0a275-66ff-515b-b729-82003fb0b176")
+	)
+	(text "Q3 gate: high while either USB is present"
+		(exclude_from_sim no)
+		(at 106.68 81.28 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "3cff98a3-0c4d-59c2-b6e4-2c08982e490d")
+	)
+	(label "Q3_GATE"
+		(at 127 91.44 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "8a01b2ce-4213-5265-ab5e-fbea5b786907")
+	)
+	(label "VBUS2"
+		(at 106.68 101.6 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "16ad5c43-fca0-53bd-8cc2-b1eb1a2da3e1")
+	)
+	(label "VREF_1V1"
+		(at 284.48 190.5 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "0b0f699a-2c63-54bd-ad05-0486c5be4e66")
+	)
+	(label "VREF_1V1"
+		(at 144.78 99.06 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "fb140535-e7f5-52de-ab87-535de2d39140")
+	)
+	(text "R26: +1V1 (±3%) on ADC1, a known\nvoltage for when +3V3 sags"
+		(exclude_from_sim no)
+		(at 106.68 111.76 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "2824e99a-ad09-5f1c-a36d-668819fe3b35")
 	)
 	(symbol
 		(lib_id "Connector:USB_C_Receptacle_USB2.0_16P")
@@ -16144,7 +16302,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "100k"
+		(property "Value" "10k"
 			(at 230.6 45.72 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16188,7 +16346,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C25741"
+		(property "LCSC" "C25744"
 			(at 228.6 44.45 0)
 			(hide yes)
 			(show_name no)
@@ -16286,84 +16444,6 @@
 			(project "crustose"
 				(path "/699f99d0-29e8-5f04-8f50-f38368946335"
 					(reference "#PWR031")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Customs:VIN")
-		(at 233.68 40.64 270)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board no)
-		(in_pos_files no)
-		(dnp no)
-		(uuid "2b60e017-4eaa-5c50-a65d-e7455956e4ed")
-		(property "Reference" "#PWR032"
-			(at 233.68 45.64 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "VIN"
-			(at 236.48 40.64 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" ""
-			(at 233.68 40.64 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 233.68 40.64 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"VIN\""
-			(at 233.68 40.64 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "6be21c35-d849-53b3-98c7-9dfe5f8802a2")
-		)
-		(instances
-			(project "crustose"
-				(path "/699f99d0-29e8-5f04-8f50-f38368946335"
-					(reference "#PWR032")
 					(unit 1)
 				)
 			)
@@ -16471,8 +16551,8 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "68b61a55-0ab0-57a3-b50b-db7fc2a5de8a")
-		(property "Reference" "#PWR033"
+		(uuid "2b60e017-4eaa-5c50-a65d-e7455956e4ed")
+		(property "Reference" "#PWR032"
 			(at 243.84 43.1 0)
 			(hide yes)
 			(show_name no)
@@ -16527,12 +16607,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "e288a552-9af7-5220-9714-a30119a49bd4")
+			(uuid "6be21c35-d849-53b3-98c7-9dfe5f8802a2")
 		)
 		(instances
 			(project "crustose"
 				(path "/699f99d0-29e8-5f04-8f50-f38368946335"
-					(reference "#PWR033")
+					(reference "#PWR032")
 					(unit 1)
 				)
 			)
@@ -16641,8 +16721,8 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "ee6787c2-de96-5865-b7dd-1a0b7534040a")
-		(property "Reference" "#PWR034"
+		(uuid "68b61a55-0ab0-57a3-b50b-db7fc2a5de8a")
+		(property "Reference" "#PWR033"
 			(at 256.54 43.1 0)
 			(hide yes)
 			(show_name no)
@@ -16697,12 +16777,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "e33b89dc-a46b-56b0-bd15-8be21f9908b4")
+			(uuid "e288a552-9af7-5220-9714-a30119a49bd4")
 		)
 		(instances
 			(project "crustose"
 				(path "/699f99d0-29e8-5f04-8f50-f38368946335"
-					(reference "#PWR034")
+					(reference "#PWR033")
 					(unit 1)
 				)
 			)
@@ -16810,8 +16890,8 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "b24a0e1f-44de-59c7-8aa8-0700ac5c438a")
-		(property "Reference" "#PWR035"
+		(uuid "ee6787c2-de96-5865-b7dd-1a0b7534040a")
+		(property "Reference" "#PWR034"
 			(at 266.7 43.1 0)
 			(hide yes)
 			(show_name no)
@@ -16866,12 +16946,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "1b6f3d86-6d58-599f-9673-c4d79b2249d9")
+			(uuid "e33b89dc-a46b-56b0-bd15-8be21f9908b4")
 		)
 		(instances
 			(project "crustose"
 				(path "/699f99d0-29e8-5f04-8f50-f38368946335"
-					(reference "#PWR035")
+					(reference "#PWR034")
 					(unit 1)
 				)
 			)
@@ -16977,8 +17057,8 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "d30bfa23-a8e2-5c36-9b41-029799918b3f")
-		(property "Reference" "#PWR036"
+		(uuid "b24a0e1f-44de-59c7-8aa8-0700ac5c438a")
+		(property "Reference" "#PWR035"
 			(at 284.48 35.48 0)
 			(hide yes)
 			(show_name no)
@@ -17033,12 +17113,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "f1fc3857-9952-5b0d-a40d-c8741bc1344f")
+			(uuid "1b6f3d86-6d58-599f-9673-c4d79b2249d9")
 		)
 		(instances
 			(project "crustose"
 				(path "/699f99d0-29e8-5f04-8f50-f38368946335"
-					(reference "#PWR036")
+					(reference "#PWR035")
 					(unit 1)
 				)
 			)
@@ -17054,8 +17134,8 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "dd2e5988-b0bc-54ae-8e1e-72a56818227c")
-		(property "Reference" "#FLG037"
+		(uuid "35c4d79b-6140-5ac9-b725-43dc826a992d")
+		(property "Reference" "#FLG036"
 			(at 294.64 35.48 0)
 			(hide yes)
 			(show_name no)
@@ -17110,12 +17190,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "80557743-b7ae-5f0e-b3a5-c73e2e28d4fd")
+			(uuid "e8d0096b-f703-5ca9-9820-7ffef7f6c882")
 		)
 		(instances
 			(project "crustose"
 				(path "/699f99d0-29e8-5f04-8f50-f38368946335"
-					(reference "#FLG037")
+					(reference "#FLG036")
 					(unit 1)
 				)
 			)
@@ -17223,8 +17303,8 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "6896e5f6-1b67-5fc9-a472-0b8d06dc638e")
-		(property "Reference" "#PWR038"
+		(uuid "60c4118a-e31a-56b7-8aee-adeed276b714")
+		(property "Reference" "#PWR037"
 			(at 289.56 43.1 0)
 			(hide yes)
 			(show_name no)
@@ -17279,12 +17359,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "deb2657e-241a-51d8-8509-0ca2006a253e")
+			(uuid "092dc543-36d2-5fab-9854-d77519196897")
 		)
 		(instances
 			(project "crustose"
 				(path "/699f99d0-29e8-5f04-8f50-f38368946335"
-					(reference "#PWR038")
+					(reference "#PWR037")
 					(unit 1)
 				)
 			)
@@ -17569,8 +17649,8 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "f809bb6f-d353-5c89-b7b1-1980e872be44")
-		(property "Reference" "#PWR039"
+		(uuid "6896e5f6-1b67-5fc9-a472-0b8d06dc638e")
+		(property "Reference" "#PWR038"
 			(at 166.37 104.06 0)
 			(hide yes)
 			(show_name no)
@@ -17625,12 +17705,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "86ddc609-a537-54c1-a727-aa573e7d7829")
+			(uuid "deb2657e-241a-51d8-8509-0ca2006a253e")
 		)
 		(instances
 			(project "crustose"
 				(path "/699f99d0-29e8-5f04-8f50-f38368946335"
-					(reference "#PWR039")
+					(reference "#PWR038")
 					(unit 1)
 				)
 			)
@@ -18366,8 +18446,8 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "b3e9a008-5afb-542c-9ff6-b19f122db8fc")
-		(property "Reference" "#PWR040"
+		(uuid "f809bb6f-d353-5c89-b7b1-1980e872be44")
+		(property "Reference" "#PWR039"
 			(at 166.37 111.68 0)
 			(hide yes)
 			(show_name no)
@@ -18422,12 +18502,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "1896a8aa-eaad-5ad0-9897-cd5e6ed2c9e5")
+			(uuid "86ddc609-a537-54c1-a727-aa573e7d7829")
 		)
 		(instances
 			(project "crustose"
 				(path "/699f99d0-29e8-5f04-8f50-f38368946335"
-					(reference "#PWR040")
+					(reference "#PWR039")
 					(unit 1)
 				)
 			)
@@ -18535,8 +18615,8 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "2e8656a9-e43c-5b2c-a0b0-adb910cfb730")
-		(property "Reference" "#FLG041"
+		(uuid "9f19e56c-133a-5efe-a810-a20b6e2d10ca")
+		(property "Reference" "#FLG040"
 			(at 220.98 116.76 0)
 			(hide yes)
 			(show_name no)
@@ -18592,12 +18672,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "df0a4fc1-05a3-55f4-9772-6951ac5e7940")
+			(uuid "95a3f32c-942b-5df2-bf77-e29cacbf3eca")
 		)
 		(instances
 			(project "crustose"
 				(path "/699f99d0-29e8-5f04-8f50-f38368946335"
-					(reference "#FLG041")
+					(reference "#FLG040")
 					(unit 1)
 				)
 			)
@@ -18705,8 +18785,8 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "81b1f239-a0d1-565b-9b11-49c0143d497b")
-		(property "Reference" "#PWR042"
+		(uuid "7ae5ea8d-3cae-5f73-9610-2c2f69a8b765")
+		(property "Reference" "#PWR041"
 			(at 223.52 124.38 0)
 			(hide yes)
 			(show_name no)
@@ -18761,12 +18841,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "5cfc151a-189d-501a-968f-0c63093e4965")
+			(uuid "3515c1fc-55da-574c-ab3f-74f7a063a902")
 		)
 		(instances
 			(project "crustose"
 				(path "/699f99d0-29e8-5f04-8f50-f38368946335"
-					(reference "#PWR042")
+					(reference "#PWR041")
 					(unit 1)
 				)
 			)
@@ -18872,8 +18952,8 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "66f1192d-909b-50df-a43c-f5e5fc6313a0")
-		(property "Reference" "#PWR043"
+		(uuid "81b1f239-a0d1-565b-9b11-49c0143d497b")
+		(property "Reference" "#PWR042"
 			(at 297.18 106.6 0)
 			(hide yes)
 			(show_name no)
@@ -18928,12 +19008,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "7c44fd51-79f5-52b6-9a2d-c9f31158849f")
+			(uuid "5cfc151a-189d-501a-968f-0c63093e4965")
 		)
 		(instances
 			(project "crustose"
 				(path "/699f99d0-29e8-5f04-8f50-f38368946335"
-					(reference "#PWR043")
+					(reference "#PWR042")
 					(unit 1)
 				)
 			)
@@ -18949,8 +19029,8 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "2f93aeb5-7d2b-54de-9075-d7441c11832a")
-		(property "Reference" "#FLG044"
+		(uuid "d736e828-ee68-5b6b-9b99-0fd850698da4")
+		(property "Reference" "#FLG043"
 			(at 299.72 106.6 0)
 			(hide yes)
 			(show_name no)
@@ -19006,12 +19086,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "7742cad9-075c-5a9a-8d24-d2fde5812a24")
+			(uuid "78b8dfdf-7eb0-554d-9d83-d4b2904852d7")
 		)
 		(instances
 			(project "crustose"
 				(path "/699f99d0-29e8-5f04-8f50-f38368946335"
-					(reference "#FLG044")
+					(reference "#FLG043")
 					(unit 1)
 				)
 			)
@@ -19387,8 +19467,8 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "187db4aa-2824-5da1-a693-0df2b56182f5")
-		(property "Reference" "#PWR045"
+		(uuid "0a0590a6-c2e1-547d-bed9-52f70a0ba7ca")
+		(property "Reference" "#PWR044"
 			(at 297.18 114.22 0)
 			(hide yes)
 			(show_name no)
@@ -19443,12 +19523,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "6ce509f0-e4dc-599f-8e0f-23085ee1b3be")
+			(uuid "b7b0850b-9959-538e-9820-adbc3b278993")
 		)
 		(instances
 			(project "crustose"
 				(path "/699f99d0-29e8-5f04-8f50-f38368946335"
-					(reference "#PWR045")
+					(reference "#PWR044")
 					(unit 1)
 				)
 			)
@@ -19464,8 +19544,8 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "3ceac2fe-c42a-5f5a-87cd-fc8e6dbba3cc")
-		(property "Reference" "#PWR046"
+		(uuid "187db4aa-2824-5da1-a693-0df2b56182f5")
+		(property "Reference" "#PWR045"
 			(at 254 210.74 0)
 			(hide yes)
 			(show_name no)
@@ -19520,12 +19600,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "94b80cc3-3c3e-50a7-994f-8f367c6daaea")
+			(uuid "6ce509f0-e4dc-599f-8e0f-23085ee1b3be")
 		)
 		(instances
 			(project "crustose"
 				(path "/699f99d0-29e8-5f04-8f50-f38368946335"
-					(reference "#PWR046")
+					(reference "#PWR045")
 					(unit 1)
 				)
 			)
@@ -19907,8 +19987,8 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "b44e1ed8-d0da-5c97-b372-0b91af18f3ba")
-		(property "Reference" "#PWR047"
+		(uuid "3ceac2fe-c42a-5f5a-87cd-fc8e6dbba3cc")
+		(property "Reference" "#PWR046"
 			(at 187.96 159.94 0)
 			(hide yes)
 			(show_name no)
@@ -19963,12 +20043,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "ed4342c0-a57f-50ed-9d68-7110745783a8")
+			(uuid "94b80cc3-3c3e-50a7-994f-8f367c6daaea")
 		)
 		(instances
 			(project "crustose"
 				(path "/699f99d0-29e8-5f04-8f50-f38368946335"
-					(reference "#PWR047")
+					(reference "#PWR046")
 					(unit 1)
 				)
 			)
@@ -20356,8 +20436,8 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "4fc28a45-1222-5d8f-a042-2348d9d690dc")
-		(property "Reference" "#PWR048"
+		(uuid "b44e1ed8-d0da-5c97-b372-0b91af18f3ba")
+		(property "Reference" "#PWR047"
 			(at 203.2 195.5 0)
 			(hide yes)
 			(show_name no)
@@ -20412,12 +20492,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "64bfa472-826e-53c2-8116-b653647b67ea")
+			(uuid "ed4342c0-a57f-50ed-9d68-7110745783a8")
 		)
 		(instances
 			(project "crustose"
 				(path "/699f99d0-29e8-5f04-8f50-f38368946335"
-					(reference "#PWR048")
+					(reference "#PWR047")
 					(unit 1)
 				)
 			)
@@ -20445,7 +20525,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "100k"
+		(property "Value" "5.1k"
 			(at 316.96 142.24 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -20489,7 +20569,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C25741"
+		(property "LCSC" "C25905"
 			(at 314.96 140.97 0)
 			(hide yes)
 			(show_name no)
@@ -20525,8 +20605,8 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "916366a1-7f8c-5764-b3a1-bb387d58eab1")
-		(property "Reference" "#PWR049"
+		(uuid "4fc28a45-1222-5d8f-a042-2348d9d690dc")
+		(property "Reference" "#PWR048"
 			(at 314.96 142.16 0)
 			(hide yes)
 			(show_name no)
@@ -20581,12 +20661,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "aa428fa2-53d7-5efb-9153-0977dffed905")
+			(uuid "64bfa472-826e-53c2-8116-b653647b67ea")
 		)
 		(instances
 			(project "crustose"
 				(path "/699f99d0-29e8-5f04-8f50-f38368946335"
-					(reference "#PWR049")
+					(reference "#PWR048")
 					(unit 1)
 				)
 			)
@@ -20614,7 +20694,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "100k"
+		(property "Value" "5.1k"
 			(at 316.96 149.86 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -20658,7 +20738,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C25741"
+		(property "LCSC" "C25905"
 			(at 314.96 148.59 0)
 			(hide yes)
 			(show_name no)
@@ -20694,8 +20774,8 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "58434f7b-263e-5700-b169-e33902c93757")
-		(property "Reference" "#PWR050"
+		(uuid "916366a1-7f8c-5764-b3a1-bb387d58eab1")
+		(property "Reference" "#PWR049"
 			(at 314.96 157.4 0)
 			(hide yes)
 			(show_name no)
@@ -20750,12 +20830,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "b5aeb453-68fe-585a-bd74-ce358bf461c1")
+			(uuid "aa428fa2-53d7-5efb-9153-0977dffed905")
 		)
 		(instances
 			(project "crustose"
 				(path "/699f99d0-29e8-5f04-8f50-f38368946335"
-					(reference "#PWR050")
+					(reference "#PWR049")
 					(unit 1)
 				)
 			)
@@ -20863,8 +20943,8 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "df454888-14f2-5f43-9570-bad38a941426")
-		(property "Reference" "#PWR051"
+		(uuid "58434f7b-263e-5700-b169-e33902c93757")
+		(property "Reference" "#PWR050"
 			(at 314.96 185.34 0)
 			(hide yes)
 			(show_name no)
@@ -20919,12 +20999,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "e32e43fa-d39c-53ed-a745-cf57dbbad101")
+			(uuid "b5aeb453-68fe-585a-bd74-ce358bf461c1")
 		)
 		(instances
 			(project "crustose"
 				(path "/699f99d0-29e8-5f04-8f50-f38368946335"
-					(reference "#PWR051")
+					(reference "#PWR050")
 					(unit 1)
 				)
 			)
@@ -21032,8 +21112,8 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "eef2b00f-e2a7-5f4e-a1a1-498dd30c7c2f")
-		(property "Reference" "#PWR052"
+		(uuid "df454888-14f2-5f43-9570-bad38a941426")
+		(property "Reference" "#PWR051"
 			(at 314.96 200.58 0)
 			(hide yes)
 			(show_name no)
@@ -21088,12 +21168,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "34a003e7-6eef-5b53-b13c-8b47b571b816")
+			(uuid "e32e43fa-d39c-53ed-a745-cf57dbbad101")
 		)
 		(instances
 			(project "crustose"
 				(path "/699f99d0-29e8-5f04-8f50-f38368946335"
-					(reference "#PWR052")
+					(reference "#PWR051")
 					(unit 1)
 				)
 			)
@@ -21201,8 +21281,8 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "cad9e5bb-21d6-593c-9d3c-4d7fe98289dc")
-		(property "Reference" "#PWR053"
+		(uuid "eef2b00f-e2a7-5f4e-a1a1-498dd30c7c2f")
+		(property "Reference" "#PWR052"
 			(at 320.04 200.58 0)
 			(hide yes)
 			(show_name no)
@@ -21257,12 +21337,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "11e862a0-1043-544a-a607-5069db2f8540")
+			(uuid "34a003e7-6eef-5b53-b13c-8b47b571b816")
 		)
 		(instances
 			(project "crustose"
 				(path "/699f99d0-29e8-5f04-8f50-f38368946335"
-					(reference "#PWR053")
+					(reference "#PWR052")
 					(unit 1)
 				)
 			)
@@ -21369,8 +21449,8 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "814a7871-5f2c-5f96-8f5c-38028e9cc9b6")
-		(property "Reference" "#PWR054"
+		(uuid "cad9e5bb-21d6-593c-9d3c-4d7fe98289dc")
+		(property "Reference" "#PWR053"
 			(at 45.72 264.08 0)
 			(hide yes)
 			(show_name no)
@@ -21425,12 +21505,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "d1884f9d-ac30-565e-81b3-16a7ec5ce8e7")
+			(uuid "11e862a0-1043-544a-a607-5069db2f8540")
 		)
 		(instances
 			(project "crustose"
 				(path "/699f99d0-29e8-5f04-8f50-f38368946335"
-					(reference "#PWR054")
+					(reference "#PWR053")
 					(unit 1)
 				)
 			)
@@ -21536,8 +21616,8 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "a804ab92-3fa4-5a5d-a243-487de856527e")
-		(property "Reference" "#PWR055"
+		(uuid "814a7871-5f2c-5f96-8f5c-38028e9cc9b6")
+		(property "Reference" "#PWR054"
 			(at 114.3 241.22 0)
 			(hide yes)
 			(show_name no)
@@ -21592,12 +21672,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "34a495bc-70ea-569c-904d-4899046a6e98")
+			(uuid "d1884f9d-ac30-565e-81b3-16a7ec5ce8e7")
 		)
 		(instances
 			(project "crustose"
 				(path "/699f99d0-29e8-5f04-8f50-f38368946335"
-					(reference "#PWR055")
+					(reference "#PWR054")
 					(unit 1)
 				)
 			)
@@ -21793,8 +21873,8 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "3dfff9ac-3c93-5186-9183-92c220b82010")
-		(property "Reference" "#PWR056"
+		(uuid "a804ab92-3fa4-5a5d-a243-487de856527e")
+		(property "Reference" "#PWR055"
 			(at 114.3 253.92 0)
 			(hide yes)
 			(show_name no)
@@ -21849,12 +21929,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "4a947dd3-eaa0-5943-acf4-fe82195f98f0")
+			(uuid "34a495bc-70ea-569c-904d-4899046a6e98")
 		)
 		(instances
 			(project "crustose"
 				(path "/699f99d0-29e8-5f04-8f50-f38368946335"
-					(reference "#PWR056")
+					(reference "#PWR055")
 					(unit 1)
 				)
 			)
@@ -21975,7 +22055,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "100k"
+		(property "Value" "4.7k"
 			(at 353.6 43.18 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -22019,7 +22099,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C25741"
+		(property "LCSC" "C25900"
 			(at 355.6 41.91 0)
 			(hide yes)
 			(show_name no)
@@ -22055,8 +22135,8 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "7873c9b6-d044-5c2d-bf9a-9e416cadf2f2")
-		(property "Reference" "#PWR057"
+		(uuid "3dfff9ac-3c93-5186-9183-92c220b82010")
+		(property "Reference" "#PWR056"
 			(at 342.9 50.72 0)
 			(hide yes)
 			(show_name no)
@@ -22111,12 +22191,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "a13a9288-0d5a-5188-a511-24d6fb5b0188")
+			(uuid "4a947dd3-eaa0-5943-acf4-fe82195f98f0")
 		)
 		(instances
 			(project "crustose"
 				(path "/699f99d0-29e8-5f04-8f50-f38368946335"
-					(reference "#PWR057")
+					(reference "#PWR056")
 					(unit 1)
 				)
 			)
@@ -22306,8 +22386,8 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "630782b1-f512-50e3-8ffa-06f60b0521db")
-		(property "Reference" "#PWR058"
+		(uuid "7873c9b6-d044-5c2d-bf9a-9e416cadf2f2")
+		(property "Reference" "#PWR057"
 			(at 386.08 58.34 0)
 			(hide yes)
 			(show_name no)
@@ -22362,12 +22442,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "1488e946-e7b6-57b0-856b-4e579e412feb")
+			(uuid "a13a9288-0d5a-5188-a511-24d6fb5b0188")
 		)
 		(instances
 			(project "crustose"
 				(path "/699f99d0-29e8-5f04-8f50-f38368946335"
-					(reference "#PWR058")
+					(reference "#PWR057")
 					(unit 1)
 				)
 			)
@@ -22383,8 +22463,8 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "772607d0-a909-5dc5-865a-263b6276d968")
-		(property "Reference" "#FLG059"
+		(uuid "db931f96-24f2-55a5-8ddc-b6d88635cffd")
+		(property "Reference" "#FLG058"
 			(at 370.84 50.72 0)
 			(hide yes)
 			(show_name no)
@@ -22439,12 +22519,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "eff51f9b-8b18-5df5-8f2d-9d587d999127")
+			(uuid "96dca8c7-8cdb-5f7f-9ca3-7a41f5f92fba")
 		)
 		(instances
 			(project "crustose"
 				(path "/699f99d0-29e8-5f04-8f50-f38368946335"
-					(reference "#FLG059")
+					(reference "#FLG058")
 					(unit 1)
 				)
 			)
@@ -22460,8 +22540,8 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "132400b5-a020-5f64-95e0-989e8fb4d957")
-		(property "Reference" "#PWR060"
+		(uuid "4cea9c88-ad1d-59b1-a5af-c9f94f37a026")
+		(property "Reference" "#PWR059"
 			(at 378.46 73.58 0)
 			(hide yes)
 			(show_name no)
@@ -22516,12 +22596,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "121afbad-f153-5df7-baca-e0ee98074497")
+			(uuid "0e56a0eb-2689-51af-8fed-344353320b82")
 		)
 		(instances
 			(project "crustose"
 				(path "/699f99d0-29e8-5f04-8f50-f38368946335"
-					(reference "#PWR060")
+					(reference "#PWR059")
 					(unit 1)
 				)
 			)
@@ -22717,8 +22797,8 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "f5c84168-5156-5fe8-92d3-965e5a686501")
-		(property "Reference" "#PWR061"
+		(uuid "132400b5-a020-5f64-95e0-989e8fb4d957")
+		(property "Reference" "#PWR060"
 			(at 342.9 71.04 0)
 			(hide yes)
 			(show_name no)
@@ -22773,12 +22853,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "23dc15e3-5ffc-5b48-9656-1c8fcd49c3c4")
+			(uuid "121afbad-f153-5df7-baca-e0ee98074497")
 		)
 		(instances
 			(project "crustose"
 				(path "/699f99d0-29e8-5f04-8f50-f38368946335"
-					(reference "#PWR061")
+					(reference "#PWR060")
 					(unit 1)
 				)
 			)
@@ -22886,8 +22966,8 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "60122ac9-c31d-50d6-9b7b-173d550544b9")
-		(property "Reference" "#PWR062"
+		(uuid "f5c84168-5156-5fe8-92d3-965e5a686501")
+		(property "Reference" "#PWR061"
 			(at 353.06 78.66 0)
 			(hide yes)
 			(show_name no)
@@ -22942,12 +23022,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "7c42e26f-bd23-5b52-9f81-fd43c58e9060")
+			(uuid "23dc15e3-5ffc-5b48-9656-1c8fcd49c3c4")
 		)
 		(instances
 			(project "crustose"
 				(path "/699f99d0-29e8-5f04-8f50-f38368946335"
-					(reference "#PWR062")
+					(reference "#PWR061")
 					(unit 1)
 				)
 			)
@@ -22963,8 +23043,8 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "24428a59-61c2-5e03-bfb5-832676c4b385")
-		(property "Reference" "#PWR063"
+		(uuid "60122ac9-c31d-50d6-9b7b-173d550544b9")
+		(property "Reference" "#PWR062"
 			(at 342.9 93.9 0)
 			(hide yes)
 			(show_name no)
@@ -23019,12 +23099,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "9c42ba06-c769-5891-a9ff-c870a1061617")
+			(uuid "7c42e26f-bd23-5b52-9f81-fd43c58e9060")
 		)
 		(instances
 			(project "crustose"
 				(path "/699f99d0-29e8-5f04-8f50-f38368946335"
-					(reference "#PWR063")
+					(reference "#PWR062")
 					(unit 1)
 				)
 			)
@@ -23222,8 +23302,8 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "b28db3f3-5471-5b61-941b-0b05f18c3f98")
-		(property "Reference" "#PWR064"
+		(uuid "24428a59-61c2-5e03-bfb5-832676c4b385")
+		(property "Reference" "#PWR063"
 			(at 373.38 104.06 0)
 			(hide yes)
 			(show_name no)
@@ -23278,12 +23358,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "e895b5d6-033d-546b-aea4-8a5f506ead85")
+			(uuid "9c42ba06-c769-5891-a9ff-c870a1061617")
 		)
 		(instances
 			(project "crustose"
 				(path "/699f99d0-29e8-5f04-8f50-f38368946335"
-					(reference "#PWR064")
+					(reference "#PWR063")
 					(unit 1)
 				)
 			)
@@ -23479,8 +23559,8 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "0b976f86-4cf8-5c81-96ce-2cfe922047b3")
-		(property "Reference" "#PWR065"
+		(uuid "b28db3f3-5471-5b61-941b-0b05f18c3f98")
+		(property "Reference" "#PWR064"
 			(at 393.7 101.52 0)
 			(hide yes)
 			(show_name no)
@@ -23535,12 +23615,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "76a25a98-d534-5ee7-b0e8-366b8e457c4e")
+			(uuid "e895b5d6-033d-546b-aea4-8a5f506ead85")
 		)
 		(instances
 			(project "crustose"
 				(path "/699f99d0-29e8-5f04-8f50-f38368946335"
-					(reference "#PWR065")
+					(reference "#PWR064")
 					(unit 1)
 				)
 			)
@@ -23661,7 +23741,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "100k"
+		(property "Value" "4.7k"
 			(at 340.9 144.78 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -23705,7 +23785,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C25741"
+		(property "LCSC" "C25900"
 			(at 342.9 143.51 0)
 			(hide yes)
 			(show_name no)
@@ -23741,8 +23821,8 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "993c7edc-68a5-5f54-89a5-7128b1a0ba9c")
-		(property "Reference" "#PWR066"
+		(uuid "0b976f86-4cf8-5c81-96ce-2cfe922047b3")
+		(property "Reference" "#PWR065"
 			(at 330.2 152.32 0)
 			(hide yes)
 			(show_name no)
@@ -23797,12 +23877,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "54e30d65-a60f-5997-ad78-6cef477a243d")
+			(uuid "76a25a98-d534-5ee7-b0e8-366b8e457c4e")
 		)
 		(instances
 			(project "crustose"
 				(path "/699f99d0-29e8-5f04-8f50-f38368946335"
-					(reference "#PWR066")
+					(reference "#PWR065")
 					(unit 1)
 				)
 			)
@@ -24082,8 +24162,8 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "f4ccb16c-210d-5b73-a586-83e77c94a0c6")
-		(property "Reference" "#PWR067"
+		(uuid "993c7edc-68a5-5f54-89a5-7128b1a0ba9c")
+		(property "Reference" "#PWR066"
 			(at 368.3 159.94 0)
 			(hide yes)
 			(show_name no)
@@ -24138,12 +24218,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "a545d9eb-ec24-5432-9a13-0fe5966d68d5")
+			(uuid "54e30d65-a60f-5997-ad78-6cef477a243d")
 		)
 		(instances
 			(project "crustose"
 				(path "/699f99d0-29e8-5f04-8f50-f38368946335"
-					(reference "#PWR067")
+					(reference "#PWR066")
 					(unit 1)
 				)
 			)
@@ -24159,8 +24239,8 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "fe01dca2-debd-5ac5-a02d-5333f092ec72")
-		(property "Reference" "#FLG068"
+		(uuid "b9669929-f6c8-5a14-9e81-a63a35b6ab3c")
+		(property "Reference" "#FLG067"
 			(at 373.38 152.32 0)
 			(hide yes)
 			(show_name no)
@@ -24215,12 +24295,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "04385f8f-573c-534f-9b39-5ff7074be9f4")
+			(uuid "55724fa0-b8a1-5178-9c26-1d110c5eb070")
 		)
 		(instances
 			(project "crustose"
 				(path "/699f99d0-29e8-5f04-8f50-f38368946335"
-					(reference "#FLG068")
+					(reference "#FLG067")
 					(unit 1)
 				)
 			)
@@ -24236,8 +24316,8 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "5e592319-5c93-5348-a82d-80c61dfd9c3c")
-		(property "Reference" "#PWR069"
+		(uuid "cb5fa5c0-1dac-5c82-bf77-7e41f0d39667")
+		(property "Reference" "#PWR068"
 			(at 373.38 180.26 0)
 			(hide yes)
 			(show_name no)
@@ -24292,12 +24372,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "7aea7bcb-56bd-5484-8b35-97d40845eabf")
+			(uuid "0b72d270-ae78-5929-b3f4-468477397ede")
 		)
 		(instances
 			(project "crustose"
 				(path "/699f99d0-29e8-5f04-8f50-f38368946335"
-					(reference "#PWR069")
+					(reference "#PWR068")
 					(unit 1)
 				)
 			)
@@ -24661,8 +24741,8 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "dded5101-c3f0-5bf3-9612-3d12ae86abc3")
-		(property "Reference" "#PWR070"
+		(uuid "5e592319-5c93-5348-a82d-80c61dfd9c3c")
+		(property "Reference" "#PWR069"
 			(at 243.84 271.7 0)
 			(hide yes)
 			(show_name no)
@@ -24717,12 +24797,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "f1c08e0d-2280-54a9-ac85-e49aff8f68f8")
+			(uuid "7aea7bcb-56bd-5484-8b35-97d40845eabf")
 		)
 		(instances
 			(project "crustose"
 				(path "/699f99d0-29e8-5f04-8f50-f38368946335"
-					(reference "#PWR070")
+					(reference "#PWR069")
 					(unit 1)
 				)
 			)
@@ -24816,8 +24896,8 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "4edf7052-0c8c-5904-9659-d20dd4d5b710")
-		(property "Reference" "#PWR071"
+		(uuid "dded5101-c3f0-5bf3-9612-3d12ae86abc3")
+		(property "Reference" "#PWR070"
 			(at 251.46 271.7 0)
 			(hide yes)
 			(show_name no)
@@ -24872,12 +24952,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "98fcb1f1-455a-5933-9eba-3810b773ddd0")
+			(uuid "f1c08e0d-2280-54a9-ac85-e49aff8f68f8")
 		)
 		(instances
 			(project "crustose"
 				(path "/699f99d0-29e8-5f04-8f50-f38368946335"
-					(reference "#PWR071")
+					(reference "#PWR070")
 					(unit 1)
 				)
 			)
@@ -24971,8 +25051,8 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "dfca6127-2e12-58b1-91df-0c7270fe84cb")
-		(property "Reference" "#PWR072"
+		(uuid "4edf7052-0c8c-5904-9659-d20dd4d5b710")
+		(property "Reference" "#PWR071"
 			(at 259.08 271.7 0)
 			(hide yes)
 			(show_name no)
@@ -25027,12 +25107,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "4535f67b-5c77-5b51-a1e2-0a90bce4d44d")
+			(uuid "98fcb1f1-455a-5933-9eba-3810b773ddd0")
 		)
 		(instances
 			(project "crustose"
 				(path "/699f99d0-29e8-5f04-8f50-f38368946335"
-					(reference "#PWR072")
+					(reference "#PWR071")
 					(unit 1)
 				)
 			)
@@ -25126,8 +25206,8 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "fd3a6770-4f62-5c00-bf55-1d8137501032")
-		(property "Reference" "#PWR073"
+		(uuid "dfca6127-2e12-58b1-91df-0c7270fe84cb")
+		(property "Reference" "#PWR072"
 			(at 266.7 271.7 0)
 			(hide yes)
 			(show_name no)
@@ -25182,12 +25262,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "3a16b104-8601-5790-a1db-586fda732e12")
+			(uuid "4535f67b-5c77-5b51-a1e2-0a90bce4d44d")
 		)
 		(instances
 			(project "crustose"
 				(path "/699f99d0-29e8-5f04-8f50-f38368946335"
-					(reference "#PWR073")
+					(reference "#PWR072")
 					(unit 1)
 				)
 			)
@@ -25281,8 +25361,8 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "327fcac5-0d1a-5c29-b62e-b547e14493e8")
-		(property "Reference" "#PWR074"
+		(uuid "fd3a6770-4f62-5c00-bf55-1d8137501032")
+		(property "Reference" "#PWR073"
 			(at 274.32 271.7 0)
 			(hide yes)
 			(show_name no)
@@ -25337,12 +25417,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "0f2371c3-2be6-5379-9989-f04ebcc4e27f")
+			(uuid "3a16b104-8601-5790-a1db-586fda732e12")
 		)
 		(instances
 			(project "crustose"
 				(path "/699f99d0-29e8-5f04-8f50-f38368946335"
-					(reference "#PWR074")
+					(reference "#PWR073")
 					(unit 1)
 				)
 			)
@@ -25436,8 +25516,8 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "6ad373c5-2f0e-551e-8923-8482faca10f1")
-		(property "Reference" "#PWR075"
+		(uuid "327fcac5-0d1a-5c29-b62e-b547e14493e8")
+		(property "Reference" "#PWR074"
 			(at 281.94 271.7 0)
 			(hide yes)
 			(show_name no)
@@ -25492,12 +25572,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "fe2fb7e8-33fe-58f7-baa3-c121436513ed")
+			(uuid "0f2371c3-2be6-5379-9989-f04ebcc4e27f")
 		)
 		(instances
 			(project "crustose"
 				(path "/699f99d0-29e8-5f04-8f50-f38368946335"
-					(reference "#PWR075")
+					(reference "#PWR074")
 					(unit 1)
 				)
 			)
@@ -25591,8 +25671,8 @@
 		(on_board no)
 		(in_pos_files no)
 		(dnp no)
-		(uuid "3559b755-1836-546a-9a63-b4cfb44e4eab")
-		(property "Reference" "#PWR076"
+		(uuid "6ad373c5-2f0e-551e-8923-8482faca10f1")
+		(property "Reference" "#PWR075"
 			(at 289.56 269.16 0)
 			(hide yes)
 			(show_name no)
@@ -25647,12 +25727,438 @@
 			)
 		)
 		(pin "1"
+			(uuid "fe2fb7e8-33fe-58f7-baa3-c121436513ed")
+		)
+		(instances
+			(project "crustose"
+				(path "/699f99d0-29e8-5f04-8f50-f38368946335"
+					(reference "#PWR075")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:VBUS")
+		(at 106.68 91.44 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(in_pos_files no)
+		(dnp no)
+		(uuid "3559b755-1836-546a-9a63-b4cfb44e4eab")
+		(property "Reference" "#PWR076"
+			(at 106.68 96.44 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "VBUS"
+			(at 106.68 87.63 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 106.68 91.44 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 106.68 91.44 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"VBUS\""
+			(at 106.68 91.44 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
 			(uuid "84a99c88-5713-5f56-b1cf-ccde8b283372")
 		)
 		(instances
 			(project "crustose"
 				(path "/699f99d0-29e8-5f04-8f50-f38368946335"
 					(reference "#PWR076")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:D_Schottky")
+		(at 115.57 91.44 180)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "6f297237-9033-5aec-b7e4-3cc04f5d59e4")
+		(property "Reference" "D6"
+			(at 115.57 87.122 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "B5819W"
+			(at 115.57 94.488 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Diode_SMD:D_SOD-123"
+			(at 115.57 91.44 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 115.57 91.44 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Schottky diode"
+			(at 115.57 91.44 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C8598"
+			(at 115.57 91.44 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "f76d1502-55d9-5817-a62e-2b378cbf4023")
+		)
+		(pin "2"
+			(uuid "15de11dd-66b1-5839-9aa2-50d692f78f3d")
+		)
+		(instances
+			(project "crustose"
+				(path "/699f99d0-29e8-5f04-8f50-f38368946335"
+					(reference "D6")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:D_Schottky")
+		(at 115.57 101.6 180)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "ce7c4c72-f7a2-5dac-845a-a238bd581767")
+		(property "Reference" "D7"
+			(at 115.57 98.552 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "B5819W"
+			(at 115.57 105.918 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Diode_SMD:D_SOD-123"
+			(at 115.57 101.6 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 115.57 101.6 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Schottky diode"
+			(at 115.57 101.6 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C8598"
+			(at 115.57 101.6 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "41c9dcad-b7e9-5b0c-b8e0-eefbadee662c")
+		)
+		(pin "2"
+			(uuid "019adb99-3a83-51db-8b71-228473daef17")
+		)
+		(instances
+			(project "crustose"
+				(path "/699f99d0-29e8-5f04-8f50-f38368946335"
+					(reference "D7")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:+1V1")
+		(at 137.16 88.9 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(in_pos_files no)
+		(dnp no)
+		(uuid "c961e309-127e-5ba8-832c-b47188d050ee")
+		(property "Reference" "#PWR077"
+			(at 137.16 93.9 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "+1V1"
+			(at 137.16 85.09 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 137.16 88.9 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 137.16 88.9 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+1V1\""
+			(at 137.16 88.9 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "9467980b-8b4a-5804-a8c0-19e5bff776fd")
+		)
+		(instances
+			(project "crustose"
+				(path "/699f99d0-29e8-5f04-8f50-f38368946335"
+					(reference "#PWR077")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 137.16 92.71 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "be758a6d-b1ba-571e-8eb6-f1026a3f2ba0")
+		(property "Reference" "R26"
+			(at 139.16 91.44 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "10k"
+			(at 139.16 93.98 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+			(at 137.16 92.71 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 137.16 92.71 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 137.16 92.71 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C25744"
+			(at 137.16 92.71 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "9032654d-740b-5fb6-aee0-4db7d1f8172a")
+		)
+		(pin "2"
+			(uuid "7b51581c-5f79-5f36-afa3-59445cab0e04")
+		)
+		(instances
+			(project "crustose"
+				(path "/699f99d0-29e8-5f04-8f50-f38368946335"
+					(reference "R26")
 					(unit 1)
 				)
 			)

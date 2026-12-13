@@ -20,7 +20,7 @@ C0603 = 'Capacitor_SMD:C_0603_1608Metric'
 C0805 = 'Capacitor_SMD:C_0805_2012Metric'
 SOD123 = 'Diode_SMD:D_SOD-123'
 LC = dict(  # JLC/LCSC codes, checked 2026-12-11
-    R27='C25190', R33='C25105', R470='C25117', R1k='C11702', R5k1='C25905', R3k='C4211', R10k='C25744',
+    R27='C25190', R33='C25105', R470='C25117', R1k='C11702', R5k1='C25905', R3k='C4211', R10k='C25744', R4k7='C25900',
     R100k='C25741', R1M='C26083', R330='C25104', R0='C21189', R1k0603='C21190',
     R240='C23350', R100='C22775', R22='C23345', R100k0603='C25803',
     C100n='C1525', C4u7='C23733', C15p='C1548', C1u='C52923', C10u0603='C19702',
@@ -105,7 +105,7 @@ txt('2nd USB-C, power only, for a charger left\nplugged in. Fitted (HRO TYPE-C-3
 J2 = sym('Connector:USB_C_Receptacle_PowerOnly_6P', 'J', 'USB-C power', 12, 70,
          fp='Connector_USB:USB_C_Receptacle_HRO_TYPE-C-31-M-17', lcsc='C283540')
 J2.ref_at = (g(9, 61.4)[0], g(9, 61.4)[1], 'left'); J2.val_at = (g(9, 62.4)[0], g(9, 62.4)[1], 'left')
-W(P(J2, 'A9'), (21, 67))
+W(P(J2, 'A9'), (21, 67)); lab('VBUS2', 18, 67)
 D3 = sym('Device:D_Schottky', 'D', 'B5819W', 22.5, 67, 180, fp=SOD123, lcsc=LC['D'],
          ref_at=(g(22.5, 65.3)[0], g(22.5, 65.3)[1], None), val_at=(g(22.5, 68.7)[0], g(22.5, 68.7)[1], None))
 W(P(D3, 'K'), (26, 67)); pwr('VIN', 26, 67)
@@ -117,7 +117,7 @@ W(P(J2, 'A12'), (12, 78)); gnd(12, 78); W(P(J2, 'SH'), (9, 78), (12, 78))
 # Charger
 # =====================================================================
 cx, cy = 52, 20
-txt('Li-ion charger, ≈400 mA', cx, 8, size=1.6)
+txt('Li-ion charger, 367 mA', cx, 8, size=1.6)
 U1 = sym('Battery_Management:TP4056-42-ESOP8', 'U', 'TP4056', cx, cy, lcsc='C16581', fp='Package_SO:SOIC-8-1EP_3.9x4.9mm_P1.27mm_EP2.41x3.3mm',
          ref_at=(g(cx + 1, cy + 6)[0], g(cx + 1, cy + 6)[1], 'left'), val_at=(g(cx + 1, cy + 7)[0], g(cx + 1, cy + 7)[1], 'left'))
 pwr('VIN', 44, 12); W((44, 12), (52, 12), P(U1, 'V_{CC}')); flag(49, 12)
@@ -131,7 +131,7 @@ W(P(U1, 'TEMP'), (62, 20), (62, 24)); gnd(62, 24)
 W(P(U1, 'GND'), (52, 26)); W(P(U1, 'EPAD'), (51, 26), (52, 26)); gnd(52, 26)
 W(P(U1, 'BAT'), (66, 18)); pwr('VBAT', 66, 18)
 C('10u', 64, 19.5, fp=C0805, lcsc=LC['C10u0805']); gnd(64, 21)
-txt('PROG 3k → ≈400 mA\nTEMP tied low: no NTC', cx + 5, 28, justify='left')
+txt('PROG 3k → 1100 V / 3k = 367 mA\nTEMP tied low: no NTC', cx + 5, 28, justify='left')
 
 # =====================================================================
 # Cell, protection, reverse-polarity
@@ -178,8 +178,8 @@ Q3 = sym('Transistor_FET:AO3401A', 'Q', 'AO3401A', lx + 8, ly + 4, 180, lcsc=LC[
 W(P(Q3, 'S'), (lx + 7, ly))
 W(P(Q3, 'D'), (lx + 7, ly + 7)); pwr('VBAT', lx + 7, ly + 7, 180)
 W(P(Q3, 'G'), (lx + 12, ly + 4))
-R('100k', lx + 12, ly + 5.5, lcsc=LC['R100k']); gnd(lx + 12, ly + 7)
-W((lx + 12, ly + 4), (lx + 14, ly + 4)); pwr('VIN', lx + 14, ly + 4, 270)
+R('10k', lx + 12, ly + 5.5, lcsc=LC['R10k']); gnd(lx + 12, ly + 7)
+W((lx + 12, ly + 4), (lx + 14, ly + 4)); lab('Q3_GATE', lx + 14, ly + 4)
 C('1u', lx + 18, ly + 1.5, lcsc=LC['C1u']); gnd(lx + 18, ly + 3)
 U3 = sym('Regulator_Linear:XC6206PxxxMR', 'U', 'XC6206P332MR', lx + 23, ly, lcsc='C5446',
          ref_at=(g(lx + 23, ly - 3.6)[0], g(lx + 23, ly - 3.6)[1], None), val_at=(g(lx + 23, ly - 2.6)[0], g(lx + 23, ly - 2.6)[1], None))
@@ -189,7 +189,7 @@ C('1u', lx + 27, ly + 1.5, lcsc=LC['C1u']); gnd(lx + 27, ly + 3)
 R13 = R('0', lx + 30.5, ly, 90, fp=R0603, lcsc=LC['R0'])
 W(P(R13, '2'), (lx + 38, ly)); pwr('+3V3', lx + 34, ly); flag(lx + 38, ly)
 C('10u', lx + 36, ly + 1.5, fp=C0603, lcsc=LC['C10u0603']); gnd(lx + 36, ly + 3)
-txt('Q3 conducts from the cell when VIN is absent;\nwith VIN present, VSYS comes through D4.\nR13: 0 Ω patch link.', lx + 2, ly + 10, justify='left')
+txt('Q3 conducts from the cell when USB is absent;\nwith USB present, VSYS comes through D4.\nGate driven from VBUS, not VIN: VIN\'s 10 µF would\nkeep Q3 off for ~80 ms after unplug.\nR13: 0 Ω patch link.', lx + 2, ly + 11.5, justify='left')
 
 # =====================================================================
 # RP2354A
@@ -280,12 +280,12 @@ for i in range(30):
     name = 'GPIO%d' % i if i < 26 else 'GPIO%d/ADC%d' % (i, i - 26)
     x, y = P(U4, name)
     if i in gp: W((x, y), (x + 2, y)); lab(gp[i], x + 2, y)
-    elif i in (10, 26): pass
+    elif i in (10, 26, 27): pass
     else: nc(x, y)
 # VBUS detect divider on GPIO10
 x, y = P(U4, 'GPIO10'); W((x, y), (mx + 24, y)); lab('VBUS_DET', x + 2, y)
-R('100k', mx + 24, y - 1.5, lcsc=LC['R100k']); pwr('VBUS', mx + 24, y - 3)
-R('100k', mx + 24, y + 1.5, lcsc=LC['R100k']); gnd(mx + 24, y + 3)
+R('5.1k', mx + 24, y - 1.5, lcsc=LC['R5k1']); pwr('VBUS', mx + 24, y - 3)
+R('5.1k', mx + 24, y + 1.5, lcsc=LC['R5k1']); gnd(mx + 24, y + 3)
 # battery sense on GPIO26/ADC0
 x, y = P(U4, 'GPIO26/ADC0'); W((x, y), (mx + 26, y)); lab('VBAT_SENSE', x + 2, y)
 R('1M', mx + 24, y - 1.5, lcsc=LC['R1M']); pwr('VBAT', mx + 24, y - 3)
@@ -327,7 +327,7 @@ ax, ay = 136, 14
 txt('S/PDIF out', ax + 4, ay - 5, size=1.6)
 Q4 = sym('Transistor_FET:AO3401A', 'Q', 'AO3401A', ax + 6, ay + 3, 270, lcsc=LC['Q'],
          ref_at=(g(ax + 6, ay + 5.4)[0], g(ax + 6, ay + 5.4)[1], None), val_at=(g(ax + 6, ay + 6.4)[0], g(ax + 6, ay + 6.4)[1], None))
-R20 = R('100k', ax + 4, ay + 2.5, lcsc=LC['R100k'], side='left')
+R20 = R('4.7k', ax + 4, ay + 2.5, lcsc=LC['R4k7'], side='left')
 W(P(Q4, 'G'), (ax + 4, ay + 1)); W(P(Q4, 'G'), (ax + 9, ay + 1)); lab('TX_EN_N', ax + 9, ay + 1)
 W(P(Q4, 'S'), (ax - 1, ay + 4))
 pwr('+3V3', ax - 1, ay + 4)
@@ -365,10 +365,10 @@ txt('U5: hand-soldered (element14 3712055).\nSPDIF held low while Q4 is off.', a
 
 # optical in (optional)
 rx, ry = 131, 54
-txt('Optical in: U7 not fitted (hand-solder).\nWithout it, SPDIF_RX relies on the\nGPIO5 pad pull-down.', rx - 1, ry + 21, justify='left')
+txt('Optical in: U7 not fitted (hand-solder).\nWithout it, firmware drives GPIO5\nlow (RP2350-E9).', rx - 1, ry + 21, justify='left')
 Q5 = sym('Transistor_FET:AO3401A', 'Q', 'AO3401A', rx + 6, ry + 3, 270, lcsc=LC['Q'],
          ref_at=(g(rx + 6, ry + 5.4)[0], g(rx + 6, ry + 5.4)[1], None), val_at=(g(rx + 6, ry + 6.4)[0], g(rx + 6, ry + 6.4)[1], None))
-R('100k', rx + 4, ry + 2.5, lcsc=LC['R100k'], side='left')
+R('4.7k', rx + 4, ry + 2.5, lcsc=LC['R4k7'], side='left')
 W(P(Q5, 'G'), (rx + 4, ry + 1)); W(P(Q5, 'G'), (rx + 9, ry + 1)); lab('RX_EN_N', rx + 9, ry + 1)
 W(P(Q5, 'S'), (rx - 1, ry + 4))
 pwr('+3V3', rx - 1, ry + 4)
@@ -405,6 +405,26 @@ for i, net in enumerate(['VBUS', 'VIN', 'VSYS', 'VBAT', '+3V3', '+1V1', 'GND']):
           ref_at=(g(x + 0.4, ty - 2.4)[0], g(x + 0.4, ty - 2.4)[1], 'left'), val_at=(g(x + 0.4, ty - 1.4)[0], g(x + 0.4, ty - 1.4)[1], 'left'))
     if net == 'GND': gnd(x, ty)
     else: W((x, ty), (x, ty + 1)); pwr(net, x, ty + 1, 180)
+
+# =====================================================================
+# Added after review (kept last so earlier references keep their numbers)
+# =====================================================================
+# Q3 gate drive from either USB connector's VBUS
+qx, qy = 42, 36
+txt('Q3 gate: high while either USB is present', qx, qy - 4, justify='left')
+pwr('VBUS', qx, qy); W((qx, qy), (qx + 2, qy))
+D6 = sym('Device:D_Schottky', 'D', 'B5819W', qx + 3.5, qy, 180, fp=SOD123, lcsc=LC['D'],
+         ref_at=(g(qx + 3.5, qy - 1.7)[0], g(qx + 3.5, qy - 1.7)[1], None), val_at=(g(qx + 3.5, qy + 1.2)[0], g(qx + 3.5, qy + 1.2)[1], None))
+W(P(D6, 'K'), (qx + 8, qy)); lab('Q3_GATE', qx + 8, qy)
+lab('VBUS2', qx, qy + 4, 180); W((qx, qy + 4), P(D7 := sym('Device:D_Schottky', 'D', 'B5819W', qx + 3.5, qy + 4, 180, fp=SOD123, lcsc=LC['D'],
+         ref_at=(g(qx + 3.5, qy + 2.8)[0], g(qx + 3.5, qy + 2.8)[1], None), val_at=(g(qx + 3.5, qy + 5.7)[0], g(qx + 3.5, qy + 5.7)[1], None)), 'A'))
+W(P(D7, 'K'), (qx + 8, qy + 4), (qx + 8, qy))
+# +1V1 on GPIO27/ADC1 as a known voltage for the ADC (its reference is +3V3)
+x, y = P(U4, 'GPIO27/ADC1'); W((x, y), (x + 2, y)); lab('VREF_1V1', x + 2, y)
+pwr('+1V1', qx + 12, qy - 1)
+R('10k', qx + 12, qy + 0.5, lcsc=LC['R10k'])
+W((qx + 12, qy + 2), (qx + 12, qy + 3), (qx + 15, qy + 3)); lab('VREF_1V1', qx + 15, qy + 3)
+txt('R26: +1V1 (±3%) on ADC1, a known\nvoltage for when +3V3 sags', qx, qy + 8, justify='left')
 
 S.write(os.path.join(OUT, 'crustose.kicad_sch'))
 import json

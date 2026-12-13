@@ -18,10 +18,10 @@ XC6206 (Torex), DW01A (Puolop Rev B), AO3401A, HJ8205, RP2350 datasheet
 
 | # | Finding | Severity | Fix | Status |
 |---|---|---|---|---|
-| H1 | Unplugging USB while running drops +3V3 for up to ~80 ms. The board runs through Q3's body diode until VIN's 10 µF bleeds down. With a low cell and a worst-case LDO, the dip goes under the RP2350's 2.7 V VREG_VIN minimum, which can reset it | Medium | Drive Q3's gate from both VBUS lines through two B5819W, with a 10 kΩ pull-down, instead of from VIN | Proposed (needs layout) |
-| H2 | VBUS_DET (GPIO10) is held low only by 100 kΩ. RP2350-E9 can leave the pad stuck at ~2.2 V after unplug, which reads as "VBUS present" | Medium | R15/R16 100 k → 5.1 k (E9 needs ≤ 8.2 kΩ; 5.1 k is already on the board) | Proposed (values only) |
-| H3 | TX_EN_N / RX_EN_N use 100 kΩ pull-ups. Against the RP2350's default pad pull-down (36–113 kΩ), the gate sits at 0.9–1.8 V, so Q4/Q5 are on from reset until firmware drives the pin | Low | R20/R23 100 k → 4.7 k, or a firmware rule (F4) | Proposed (values only) |
-| H4 | The ADC's reference is +3V3. When the LDO drops out at low battery, VBAT_SENSE readings flatten, so firmware can't tell 3.4 V from 3.2 V under load | Low | Firmware rule F2. Optional hardware: 10 kΩ from +1V1 to GPIO27/ADC1 as a known voltage | Firmware; hardware optional |
+| H1 | Unplugging USB while running drops +3V3 for up to ~80 ms. The board runs through Q3's body diode until VIN's 10 µF bleeds down. With a low cell and a worst-case LDO, the dip goes under the RP2350's 2.7 V VREG_VIN minimum, which can reset it | Medium | Drive Q3's gate from both VBUS lines through two B5819W, with a 10 kΩ pull-down, instead of from VIN | Done: D6, D7, R8 → 10 k; board rerouted |
+| H2 | VBUS_DET (GPIO10) is held low only by 100 kΩ. RP2350-E9 can leave the pad stuck at ~2.2 V after unplug, which reads as "VBUS present" | Medium | R15/R16 100 k → 5.1 k (E9 needs ≤ 8.2 kΩ; 5.1 k is already on the board) | Done |
+| H3 | TX_EN_N / RX_EN_N use 100 kΩ pull-ups. Against the RP2350's default pad pull-down (36–113 kΩ), the gate sits at 0.9–1.8 V, so Q4/Q5 are on from reset until firmware drives the pin | Low | R20/R23 100 k → 4.7 k (Basic C25900); F4 stays good practice | Done |
+| H4 | The ADC's reference is +3V3. When the LDO drops out at low battery, VBAT_SENSE readings flatten, so firmware can't tell 3.4 V from 3.2 V under load | Low | Firmware rule F2. Hardware: R26, 10 kΩ from +1V1 to GPIO27/ADC1 as a known voltage (F7) | Done |
 | S1 | Spec says firmware cuts off at ≈ 3.2 V. VREG_AVDD must stay ≥ 3.135 V and comes from the LDO, so the cutoff must be ≈ 3.45 V or higher | Medium | Spec updated | Done |
 | S2 | Charge current is 1100 V / 3 kΩ = 367 mA, not ≈ 400 mA (TP4056 REV 2.4 formula) | Info | Spec updated | Done |
 | — | DW01A sees −4 V through R6 (330 Ω, ≈ 10 mA) while a cell is in backwards. That's outside its −0.3 V rating, but current-limited, and LED2 says to pull the cell | Accepted | — | — |
@@ -43,12 +43,13 @@ Everything else checks out (sections below).
   - GPIO5 (SPDIF_RX) when U7 is not fitted: keep its input disabled, or drive
     it low as an output. Otherwise the pad can sit at ~2.2 V and put U6's I1
     input mid-rail.
-  - GPIO10 (VBUS_DET) unless H2 is done: read it with the input enabled only
-    briefly (turn input-enable off between reads).
+  - GPIO10 (VBUS_DET) is now held by 2.55 kΩ (5.1 k ∥ 5.1 k), well under
+    E9's 8.2 kΩ, so it reads correctly with its input enabled.
 - **F4, transmitter and receiver switches:** drive TX_EN_N and RX_EN_N high
   (off) as outputs early in boot and before any sleep state. Never leave them
-  on the default pull-down: that switches Q4/Q5 on, costing ~5 mA (unless H3
-  is done).
+  on the default pull-down: that switches Q4/Q5 on, costing ~5 mA. The 4.7 k
+  pull-ups (H3) now hold the switches off until then, but against an
+  enabled pad pull-down they draw ≈ 50 µA, so disable that pull-down.
 - **F5, coax output (J4 not fitted):** set GPIO1 to 12 mA drive. The load is
   ≈ 11.7 mA (240 Ω + 100 Ω ∥ 75 Ω). At the 12 mA V<sub>OH</sub> minimum of
   2.62 V the coax level is 0.40 Vpp, still within S/PDIF's 0.4–0.6 V.
@@ -56,6 +57,11 @@ Everything else checks out (sections below).
   open-drain). With VIN absent, whether TP4056 back-feeds VIN through these
   pins isn't documented. Check at bring-up (step 4), and only enable the
   pull-ups briefly to read them if it does.
+- **F7, ADC reference check:** GPIO27/ADC1 sees +1V1 through R26 (core
+  regulator, ±3 % in normal mode, ±9 % in its low-power mode). Disable that
+  pad's digital input (1.1 V sits between V<sub>IL</sub> and V<sub>IH</sub>)
+  and its pulls. Measure it alongside VBAT_SENSE: VBAT ≈ 2 × ADC0 × 1.1 V /
+  ADC1, which cancels the +3V3 reference when the LDO is in dropout.
 
 ## Pin review
 
@@ -68,8 +74,8 @@ each datasheet's pin table.
 | U2 DW01A SOT-23-6 | 1 OD: Q2 G1, 2 VM: R7 1 k to P−, 3 OC: Q2 G2, 4 TD: open, 5 VCC: R6 330 Ω from CELL+, C3 100 n, 6 GND: CELL− | Application circuit: R1 100 Ω, C1 0.1 µF, R2 1 kΩ, TD open (internal pull-down) | ✓ |
 | Q2 HJ8205 | 1 S1: CELL−, 2/5 D, 3 S2: GND (P−), 4 G2: OC, 6 G1: OD | Discharge FET (OD) has its source on the cell side, charge FET (OC) on P− | ✓ |
 | Q1 AO3401A | 1 G: GND, 2 S: VBAT, 3 D: CELL+ | Reverse-polarity P-FET: body diode conducts cell → board, then V<sub>GS</sub> = −V<sub>BAT</sub> turns it on | ✓ |
-| Q3 AO3401A | 1 G: VIN, 2 S: VSYS, 3 D: VBAT | Body diode VBAT → VSYS; off while VIN > VSYS (but see H1) | ✓ |
-| Q4/Q5 AO3401A | G: TX/RX_EN_N, S: +3V3, D: module VCC | High-side switch, 100 k pull-up (see H3) | ✓ |
+| Q3 AO3401A | 1 G: Q3_GATE (D6 from VBUS, D7 from J2's VBUS, R8 10 k to GND), 2 S: VSYS, 3 D: VBAT | Body diode VBAT → VSYS; off while either VBUS is present (H1) | ✓ |
+| Q4/Q5 AO3401A | G: TX/RX_EN_N, S: +3V3, D: module VCC | High-side switch, 4.7 k pull-up (H3) | ✓ |
 | U3 XC6206P332MR SOT-23 | 1 VSS: GND, 2 VOUT, 3 VIN: VSYS | Pin table for SOT-23 ("MR"); 1 µF in and out, ceramic OK | ✓ |
 | U6 74LVC1G157 SOT-363 | 1 I1: SPDIF_RX, 2 GND, 3 I0: SPDIF_GEN, 4 Y: SPDIF_TX, 5 VCC, 6 S: MUX_SEL | S low selects I0 | ✓ |
 | U5 MP-FCR6842031T | 1 GND, 2 VCC, 3 VIN | Pinout checked when the part was chosen (parts.md) | ✓ |
@@ -94,7 +100,7 @@ each datasheet's pin table.
 | Crystal load | 15 pF ∥ 15 pF in series = 7.5 pF + 3–5 pF stray | 10.5–12.5 pF against the ABM8-272-T3's 10 pF (Raspberry Pi's values for this crystal) |
 | DW01A trip points | Overcharge 4.30 V (TP4056 stops at 4.2), over-discharge 2.50 V, overcurrent 150 mV / (2 × HJ8205 ≈ 28 mΩ) | ≈ 2.7 A; load < 0.1 A |
 | Q1 loss, charging | 0.367 A × 85 mΩ (V<sub>GS</sub> −2.5 V worst) | 31 mV |
-| VBUS_DET | 5 V × ½ | 2.5 V on a 5 V-tolerant pin (FT pads take 5.5 V with IOVDD up, 3.63 V without) |
+| VBUS_DET | 5 V × ½, 5.1 k + 5.1 k | 0.49 mA from VBUS only; 2.5 V on a 5 V-tolerant pin (FT pads take 5.5 V with IOVDD up, 3.63 V without) |
 | VBAT_SENSE | 4.2 V × ½, 500 kΩ source, 100 nF | 2.1 V max, τ = 50 ms, 2.1 µA drain |
 | Coax out | V<sub>th</sub> = 3.3 × 100/340 = 0.97 V, R<sub>th</sub> = 240 ∥ 100 = 70.6 Ω, into 75 Ω | 0.50 Vpp at 70.6 Ω source; 0.40 Vpp at V<sub>OH</sub> min. 100 nF with 75 Ω: corner 21 kHz, far below S/PDIF's 3 MHz+ content |
 | LED1 | (3.3 − 1.9 V) / 1 kΩ | 1.4 mA |
@@ -130,7 +136,7 @@ The model:
 
 Results:
 - **Unplug while running (H1).**
-  - As built: VSYS falls to cell − 0.55 V (Q3's body diode) until VIN bleeds
+  - First draft (gate on VIN): VSYS falls to cell − 0.55 V (Q3's body diode) until VIN bleeds
     down through 100 kΩ ∥ the TP4056's ~73 kΩ, which takes ≈ 70–80 ms.
   - The +3V3 low points:
 
@@ -143,11 +149,11 @@ Results:
     VREG_VIN's 2.7 V.
   - A smaller pull-down only shortens the dip (10 k: ~17 ms, 1 k: ~2 ms),
     not its depth.
-  - With the H1 fix, the gate node has only Q3's ~0.7 nF on it and falls in
+  - As built now (H1), the gate node has only Q3's ~0.7 nF on it and falls in
     microseconds. Q3 takes over at once: +3V3 holds 3.30 V (typical LDO) and
     3.28 V (worst case at a 3.7 V cell).
 - **Charging (both gate drives):** no current through Q3 at VBUS 4.75–5.25 V
-  with the cell at 3.7 or 4.15 V. In the H1 fix, V<sub>GS</sub> =
+  with the cell at 3.7 or 4.15 V. With the H1 gate drive, V<sub>GS</sub> =
   V<sub>F</sub>(D1) + V<sub>F</sub>(D4) − V<sub>F</sub>(gate diode) > 0 always,
   so Q3 can't half-turn-on and charge the cell directly.
 - **Plug-in:**
@@ -212,8 +218,9 @@ TP8 GND.
 5. **Charging (real cell, USB meter on J1):**
    - About 370 mA plus the board's draw; CHRG_N low.
    - Stops at 4.2 V; STDBY_N low.
-6. **Unplug test (H1):** scope TP6 and TP4 while pulling J1 with the board
-   on a part-charged cell. Compare with `tools/sim/results.md`.
+6. **Unplug test (H1):** scope TP6 and TP4 while pulling J1 (then J2) with
+   the board on a part-charged cell. TP6 should stay at 3.3 V and TP4 drop
+   straight to the cell voltage (`tools/sim/results.md`, as-built rows).
 7. **Protection** (bench supply as the cell, through the holder):
    - Raise to 4.35 V: charging is cut (DW01A overcharge).
    - Lower to 2.45 V: the board is cut off (over-discharge).

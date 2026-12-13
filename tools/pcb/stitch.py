@@ -64,7 +64,7 @@ def mktrack(x0, y0, x1, y1, layer, w, net):
     t.SetLayer(layer); t.SetWidth(MM(w)); t.SetNet(net); b.Add(t)
 
 # --- power vias: each gets two more vias beside it, tied in on both outer layers
-PWR = ('VBUS', 'VIN', 'VSYS', 'VBAT', '/CELL+', '/CELL-', '/Q2_DRAIN', 'Net-(D3-A)', 'Net-(U3-VO)')
+PWR = ('VBUS', 'VIN', 'VSYS', 'VBAT', '/CELL+', '/CELL-', '/Q2_DRAIN', '/VBUS2', 'Net-(U3-VO)')
 CLR = 0.2
 pv = [t for t in b.GetTracks() if t.GetClass() == 'PCB_VIA' and t.GetNetname() in PWR]
 extra = 0

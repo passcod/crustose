@@ -15,13 +15,13 @@ economic PCBA; verify at checkout).
 | Y1 | 12 MHz crystal (Pico 2 part) | Abracon ABM8-272-T3 | C20625731 | Ext | 12 051 | 0.40 | 3225-4 |
 | L1 | RP2354 core regulator inductor, 3.3 µH (Pico 2 part, polarity-marked; dot on +1V1) | Abracon AOTA-B201610S3R3-101-T | C42411119 | Ext | 58 | 0.30 | 0806 |
 | J1 | USB-C receptacle, 16-pin USB 2.0 | HRO TYPE-C-31-M-12 | C165948 | Ext | 199 352 | 0.19 | SMD |
-| D1 | USB ESD (D+, D−, VBUS) | SRV05-4-P-T7 | C85364 | Preferred | 71 926 | 0.21 | SOT-23-6 |
-| U1 | Li-ion charger, 4.2 V, set to ≈400 mA | TP4056-42-ESOP8 | C16581 | Preferred | 147 805 | 0.18 | ESOP-8 |
+| D2 | USB ESD (D+, D−, VBUS) | SRV05-4-P-T7 | C85364 | Preferred | 71 926 | 0.21 | SOT-23-6 |
+| U1 | Li-ion charger, 4.2 V, set to 367 mA | TP4056-42-ESOP8 | C16581 | Preferred | 147 805 | 0.18 | ESOP-8 |
 | U2 | Cell protector (PUOLOP; pinout checked: 1 OD, 2 VM, 3 OC, 4 TD n/c, 5 VCC, 6 GND) | DW01A | C351410 | Ext | 62 093 | 0.04 | SOT-23-6 |
 | Q2 | Protector dual N-MOSFET (Hongjiacheng; pinout checked: 1 S1, 2/5 D, 3 S2, 4 G2, 6 G1, same as the FS8205A it replaced; 20 V, < 30 mΩ at 4 V) | HJ8205 | C20069150 | Preferred | 25 324 | 0.04 | SOT-23-6 |
 | U3 | 3.3 V LDO, 1 µA Iq, 200 mA | Torex XC6206P332MR-G | C5446 | Basic | 734 728 | 0.13 | SOT-23 |
 | Q1, Q3–Q5 | Reverse-polarity, load sharing, optical TX and RX power switches | AO3401A (P-ch) | C15127 | Basic | 802 514 | 0.08 | SOT-23 |
-| D2–D4 | VBUS OR (both USB-C) and load-sharing Schottky | B5819W SL | C8598 | Basic | 1 715 884 | 0.02 | SOD-123 |
+| D1, D3, D4, D6, D7 | VBUS OR (both USB-C), load-sharing, and Q3 gate drive from either VBUS | B5819W SL | C8598 | Basic | 1 715 884 | 0.02 | SOD-123 |
 | D5 | Blocks reverse voltage on LED2 in normal use | 1N4148W | C81598 | Basic | 3 220 576 | 0.01 | SOD-123 |
 | U6 | 2:1 S/PDIF source mux (optical in vs. generated; pinout checked, Nexperia Rev. 12) | 74LVC1G157GW | C135822 | Ext | — | 0.21 | SC-88 / TSSOP-6 |
 | LED1, LED2 | Red low-battery LED; backwards-cell warning LED. Side view, at the board edge so they shine through a case wall | Lite-On LTST-S270KRKT | C125114 | Ext | 25 915 | 0.04 | 1.65×0.68 mm side view |
@@ -52,12 +52,12 @@ alternative, but check its footprint against the -17's before swapping.
 - **RP2354A instead of RP2350A**: in stock, and its in-package flash removes
   the external flash chip.
 - **TP4056 instead of MCP73831**: Preferred (no loading fee), status pins for
-  the MCU, NTC input (tied off). Charge current set by RPROG ≈ 3 kΩ → ≈400 mA.
+  the MCU, NTC input (tied off). Charge current set by RPROG = 3 kΩ → 367 mA.
   No 4.1 V option; 4.2 V it is.
 - **XC6206 as the 3.3 V LDO**: Basic part, 1 µA quiescent current. 200 mA
   limit is enough (MCU + optical TX < 100 mA). Dropout means the rail sags
-  slightly below 3.3 V near the 3.2 V firmware cutoff; fine for the RP2354 and
-  the optical TX (check its minimum supply).
+  below 3.3 V at low cell voltage; the firmware cutoff (≈ 3.45 V) keeps it
+  above the RP2354's 3.135 V VREG_AVDD minimum (see [review.md](review.md)).
 - **SRV05-4 instead of USBLC6-2SC6**: Preferred, covers VBUS too.
 
 ## Hand-soldered / sourced separately

@@ -1,6 +1,6 @@
 * crustose power path: USB VBUS -> D2 -> VIN -> D4 -> VSYS, cell -> Q3 -> VSYS, XC6206 LDO -> +3V3.
 * Parameters are set by run.py (.param lines below are defaults). Units: V, A, ohm, F, s.
-.param vbat=3.7 rpd=100k rdo=2.5 pload=0.1155 isd=4u tplug=1m tunplug=1m plugin=0 nobat=0 vbus=5.0 tstop=400m fix=0
+.param vbat=3.7 rpd=100k rdo=2.5 pload=0.1155 isd=4u tplug=1m tunplug=1m plugin=0 nobat=0 vbus=5.0 tstop=400m fix=0 rdet=200k
 .param ic3={(1-nobat)*min(vbat,3.3)} icsys={(1-nobat)*vbat}
 
 * ---- parts ----
@@ -21,8 +21,8 @@ SCABLE host vbus_r ctl 0 SW
 RCABLE vbus_r vbus_l 0.15
 * about 1 m of USB cable
 LCABLE vbus_l vbus 1u
-* VBUS_DET divider (2 x 100k) and ESD diode capacitance; no bulk cap on VBUS
-RDET vbus 0 200k
+* VBUS_DET divider (2 x 100k first draft, 2 x 5.1k now) and ESD diode capacitance; no bulk cap on VBUS
+RDET vbus 0 {rdet}
 CVBUS vbus 0 100p
 D2 vbus vin B5819W
 * VIN: C1 10 uF at the TP4056, Q3 gate pull-down, TP4056 supply current (55 uA shutdown, about 73k)
@@ -38,8 +38,8 @@ CBAT vbat_t 0 10u
 * ---- load sharing ----
 D4 vin vsys B5819W
 * Q3: drain = VBAT, gate = VIN, source = VSYS; body diode drain -> source
-* fix=0 (as built): Q3 gate on VIN, pulled down by rpd.
-* fix=1 (proposed): Q3 gate on its own node, fed from VBUS (and the 2nd connector's VBUS) through
+* fix=0 (first draft): Q3 gate on VIN, pulled down by rpd.
+* fix=1 (as built): Q3 gate on its own node, fed from VBUS (and the 2nd connector's VBUS) through
 * B5819W diodes and pulled down by rpd, so it falls within microseconds when the cable is pulled.
 RPD qg 0 {rpd}
 RGV vin qg {1m+fix*1e12}
