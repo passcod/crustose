@@ -1,0 +1,212 @@
+{
+ "C11702": {
+  "mfr": "UNI-ROYAL",
+  "mpn": "0402WGF1001TCE",
+  "desc": "-55℃~+155℃ 1kΩ 50V 62.5mW Thick Film Resistor ±1% ±100ppm/℃ 0402 Chip Resistor - Surface Mount"
+ },
+ "C125114": {
+  "mfr": "Lite-On",
+  "mpn": "LTST-S270KRKT",
+  "desc": "-30℃~+85℃ 130° 20mA 2V 54mcd 631nm 639nm 75mW Discrete Diode Red Side View Mount Water Clear SMD,1.6x1.2mm LED Indication - Discrete"
+ },
+ "C135822": {
+  "mfr": "Nexperia",
+  "mpn": "74LVC1G157GW,125",
+  "desc": "-40℃~+125℃ 1.65V~5.5V 2/1 32mA 32mA 4uA 5ns@5.5V,50pF 74LVC Multiplexer Power-off protection、Level shifting Single Supply SOT363-2 Signal Switches, Multiplexers, Decoders"
+ },
+ "C14663": {
+  "mfr": "YAGEO",
+  "mpn": "CC0603KRX7R9BB104",
+  "desc": "100nF 50V X7R ±10% 0603 Multilayer Ceramic Capacitors MLCC - SMD/SMT"
+ },
+ "C15127": {
+  "mfr": "Alpha & Omega Semicon",
+  "mpn": "AO3401A",
+  "desc": "1 P-Channel 14nC@10V 30V 47mΩ@10V、60mΩ@4.5V、85mΩ@2.5V 4A 55pF 645pF 80pF 900mV SOT-23 MOSFETs"
+ },
+ "C1525": {
+  "mfr": "Samsung Electro-Mechanics",
+  "mpn": "CL05B104KO5NNNC",
+  "desc": "100nF 16V X7R ±10% 0402 Multilayer Ceramic Capacitors MLCC - SMD/SMT"
+ },
+ "C1548": {
+  "mfr": "Fenghua (FH)",
+  "mpn": "0402CG150J500NT",
+  "desc": "15pF 50V C0G ±5% 0402 Multilayer Ceramic Capacitors MLCC - SMD/SMT"
+ },
+ "C15850": {
+  "mfr": "Samsung Electro-Mechanics",
+  "mpn": "CL21A106KAYNNNE",
+  "desc": "10uF 25V X5R ±10% 0805 Multilayer Ceramic Capacitors MLCC - SMD/SMT"
+ },
+ "C16581": {
+  "mfr": "TOPPOWER (Nanjing)",
+  "mpn": "TP4056-42-ESOP8",
+  "desc": "-40℃~+85℃ 1 1A 2uA 4.2V 4V~8V Charging IC Lithium Battery Support ESOP-8 Battery Management"
+ },
+ "C165948": {
+  "mfr": "HRO (Korean Hroparts)",
+  "mpn": "TYPE-C-31-M-12",
+  "desc": "-30℃~+80℃ 1 10,000 cycles 16P 20V 5A 7.35mm Female Surface Mount, Right Angle Type-C SMD USB Connectors"
+ },
+ "C19702": {
+  "mfr": "Samsung Electro-Mechanics",
+  "mpn": "CL10A106KP8NNNC",
+  "desc": "10V 10uF X5R ±10% 0603 Multilayer Ceramic Capacitors MLCC - SMD/SMT"
+ },
+ "C20069150": {
+  "mfr": "Hongjiacheng",
+  "mpn": "HJ8205",
+  "desc": "-55℃~+150℃ 1.25W 138pF 164pF 1V 2 N-Channel 20V 30mΩ@4V、46mΩ@2.5V 4.3A 550pF 6.2nC@4.5V N-Channel SOT-23-6L MOSFETs"
+ },
+ "C20625731": {
+  "mfr": "Abracon LLC",
+  "mpn": "ABM8-272-T3",
+  "desc": "-40℃~+85℃ 10pF 12MHz 50Ω SMD crystal oscillator ±30ppm ±30ppm SMD3225-4P Crystals"
+ },
+ "C21189": {
+  "mfr": "UNI-ROYAL",
+  "mpn": "0603WAF0000T5E",
+  "desc": "-55℃~+155℃ 0Ω 100mW 75V Thick Film Resistor ±1% 0603 Chip Resistor - Surface Mount"
+ },
+ "C22359757": {
+  "mfr": "Same Sky (CUI)",
+  "mpn": "RCJ-017",
+  "desc": "-40℃~+85℃ 1 12V 1A Brass RCA Jack Right Angle Tin Plugin RCA Connector"
+ },
+ "C22775": {
+  "mfr": "UNI-ROYAL",
+  "mpn": "0603WAF1000T5E",
+  "desc": "-55℃~+155℃ 100mW 100Ω 75V Thick Film Resistor ±1% ±100ppm/℃ 0603 Chip Resistor - Surface Mount"
+ },
+ "C23345": {
+  "mfr": "UNI-ROYAL",
+  "mpn": "0603WAF220JT5E",
+  "desc": "-55℃~+155℃ 100mW 22Ω 75V Thick Film Resistor ±1% ±100ppm/℃ 0603 Chip Resistor - Surface Mount"
+ },
+ "C23350": {
+  "mfr": "UNI-ROYAL",
+  "mpn": "0603WAF2400T5E",
+  "desc": "-55℃~+155℃ 100mW 240Ω 75V Thick Film Resistor ±1% ±100ppm/℃ 0603 Chip Resistor - Surface Mount"
+ },
+ "C23733": {
+  "mfr": "Samsung Electro-Mechanics",
+  "mpn": "CL05A475MP5NRNC",
+  "desc": "10V 4.7uF X5R ±20% 0402 Multilayer Ceramic Capacitors MLCC - SMD/SMT"
+ },
+ "C25104": {
+  "mfr": "UNI-ROYAL",
+  "mpn": "0402WGF3300TCE",
+  "desc": "-55℃~+155℃ 330Ω 50V 62.5mW Thick Film Resistor ±1% ±100ppm/℃ 0402 Chip Resistor - Surface Mount"
+ },
+ "C25105": {
+  "mfr": "UNI-ROYAL",
+  "mpn": "0402WGF330JTCE",
+  "desc": "-55℃~+155℃ 33Ω 50V 62.5mW Thick Film Resistor ±1% ±100ppm/℃ 0402 Chip Resistor - Surface Mount"
+ },
+ "C25117": {
+  "mfr": "UNI-ROYAL",
+  "mpn": "0402WGF4700TCE",
+  "desc": "-55℃~+155℃ 470Ω 50V 62.5mW Thick Film Resistor ±1% ±100ppm/℃ 0402 Chip Resistor - Surface Mount"
+ },
+ "C25190": {
+  "mfr": "UNI-ROYAL",
+  "mpn": "0603WAF270JT5E",
+  "desc": "-55℃~+155℃ 100mW 27Ω 75V Thick Film Resistor ±1% ±200ppm/℃ 0603 Chip Resistor - Surface Mount"
+ },
+ "C25744": {
+  "mfr": "UNI-ROYAL",
+  "mpn": "0402WGF1002TCE",
+  "desc": "-55℃~+155℃ 10kΩ 50V 62.5mW Thick Film Resistor ±1% ±100ppm/℃ 0402 Chip Resistor - Surface Mount"
+ },
+ "C25900": {
+  "mfr": "UNI-ROYAL",
+  "mpn": "0402WGF4701TCE",
+  "desc": "-55℃~+155℃ 4.7kΩ 50V 62.5mW Thick Film Resistor ±1% ±100ppm/℃ 0402 Chip Resistor - Surface Mount"
+ },
+ "C25905": {
+  "mfr": "UNI-ROYAL",
+  "mpn": "0402WGF5101TCE",
+  "desc": "-55℃~+155℃ 5.1kΩ 50V 62.5mW Thick Film Resistor ±1% ±100ppm/℃ 0402 Chip Resistor - Surface Mount"
+ },
+ "C26083": {
+  "mfr": "UNI-ROYAL",
+  "mpn": "0402WGF1004TCE",
+  "desc": "-55℃~+155℃ 1MΩ 50V 62.5mW Thick Film Resistor ±1% ±100ppm/℃ 0402 Chip Resistor - Surface Mount"
+ },
+ "C283540": {
+  "mfr": "HRO (Korean Hroparts)",
+  "mpn": "TYPE-C-31-M-17",
+  "desc": "-30℃~+80℃ 1 20V 3,000 Cycles 5A 6.8mm 6P Female Surface Mount, Right Angle Type-C SMD USB Connectors"
+ },
+ "C2988620": {
+  "mfr": "MYOUNG",
+  "mpn": "BH-18650-B1BA002",
+  "desc": "-25~85℃ 18650 Battery holder Gold plating Phosphor bronze - Batter Holder"
+ },
+ "C318884": {
+  "mfr": "XKB Connection",
+  "mpn": "TS-1187A-B-A-B",
+  "desc": "-30℃~+85℃ 1.5mm 1.6N 100,000 cycles 12V 5.1mm 5.1mm 50mA Gold No Round Button SPST Surface Mount,Vertical Without Bracket SMD-4P,5.1x5.1mm Tactile Switches"
+ },
+ "C351410": {
+  "mfr": "PUOLOP",
+  "mpn": "DW01A",
+  "desc": "-40℃~+85℃ 1 2.5V 300mV~10V 3uA 4.3V Protection IC Support SOT-23-6L Battery Management"
+ },
+ "C41378174": {
+  "mfr": "Raspberry Pi",
+  "mpn": "RP2354A",
+  "desc": "150MHz 32 Bit ARM Cortex-M33 Built-in+External Power-on reset (POR)、Undervoltage detection (BOR/LVD/LVR/LVI)、Watchdog reset、Built-in general-purpose timer、Integrated LDO、Calendar function、True random number generator (TRNG)、Hardware ECC check、Independent watchdog (IWDG) QFN-60(7x7) Microcontrollers (MCU/MPU/SOC)"
+ },
+ "C4211": {
+  "mfr": "UNI-ROYAL",
+  "mpn": "0603WAF3001T5E",
+  "desc": "-55℃~+155℃ 100mW 3kΩ 75V Thick Film Resistor ±1% ±100ppm/℃ 0603 Chip Resistor - Surface Mount"
+ },
+ "C42411119": {
+  "mfr": "Abracon LLC",
+  "mpn": "AOTA-B201610S3R3-101-T",
+  "desc": "115mΩ 2.1A 2.4A 3.3uH Consumer grade Molded inductor 0806 Molding Power Inductors"
+ },
+ "C52923": {
+  "mfr": "Samsung Electro-Mechanics",
+  "mpn": "CL05A105KA5NQNC",
+  "desc": "1uF 25V X5R ±10% 0402 Multilayer Ceramic Capacitors MLCC - SMD/SMT"
+ },
+ "C5446": {
+  "mfr": "Torex Semicon",
+  "mpn": "XC6206P332MR-G",
+  "desc": "-40℃~+85℃@(Ta) 1 1uA 200mA 3.3V 6V Fixed Over Current Protection Positive SOT-23-3L Voltage Regulators - Linear, Low Drop Out (LDO) Regulators"
+ },
+ "C81598": {
+  "mfr": "generic (JLC: ST/Semtech)",
+  "mpn": "1N4148W",
+  "desc": "150mA 1A 1V@50mA 1uA@75V 400mW 4ns 75V Independent SOD-123 Switching Diodes"
+ },
+ "C85364": {
+  "mfr": "ProTek Devices",
+  "mpn": "SRV05-4-P-T7",
+  "desc": "12V 1A@8/20us 3.5pF 500W@8/20us 5V 5uA 6V ESD Four channels IEC 61000-4-2、IEC 61000-4-5、IEC 61000-4-4 SOT-23-6 ESD and Surge Protection (TVS/ESD)"
+ },
+ "C8598": {
+  "mfr": "Changjiang (CJ)",
+  "mpn": "B5819W SL",
+  "desc": "1A 40V 600mV@1A 9A Independent SOD-123 Schottky Diodes"
+ },
+ "_U5": {
+  "mfr": "Multicomp Pro",
+  "mpn": "MP-FCR6842031T",
+  "desc": "Optical (TOSLINK) transmitter, 3.3 V, through-hole; Farnell/element14 3712055"
+ },
+ "_U7": {
+  "mfr": "Multicomp Pro",
+  "mpn": "MP-FCR6842032R",
+  "desc": "Optical (TOSLINK) receiver, 3.3 V, through-hole; same family as U5"
+ },
+ "_J3": {
+  "mfr": "Würth Elektronik (or any equivalent)",
+  "mpn": "61300611121",
+  "desc": "Pin header, 1x6, 2.54 mm pitch, vertical, through-hole"
+ }
+}

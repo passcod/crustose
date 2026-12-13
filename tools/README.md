@@ -16,7 +16,7 @@ requirement.
 | `pcb.sh place` | Placed, unrouted board; lists courtyard, edge and hole problems | `tools/build/try.*` |
 | `pcb.sh post` | Board with the stored placement and routing (`pcb/crustose.ses`), then patches, stitching, DRC, finalize | `crustose.kicad_pcb`, `crustose.kicad_pro` |
 | `pcb.sh route` | Full autoroute with Freerouting, then everything `post` does | also `pcb/crustose.ses` |
-| `fab.sh` | Gerbers, drill files, assembly PDF, JLC BOM and CPL | `fab/` |
+| `fab.sh` | Gerbers, drill files, assembly PDF, JLC BOM and CPL; full-assembly BOM/CPL with manufacturer part numbers (`pcb/mpn.json`) for other assemblers | `fab/`, `fab/pcbway/` |
 | `render.sh` | 3D renders | `fab/render-*.png` |
 
 Order: `sch.sh` → `pcb.sh post` (or `route`) → `fab.sh` → `render.sh`.

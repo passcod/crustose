@@ -3,10 +3,18 @@ Closes trapped GND pour pockets by running tracks alongside each other."""
 import pcbnew, sys
 b = pcbnew.LoadBoard(sys.argv[1]); MM = pcbnew.FromMM; T = pcbnew.ToMM
 P = lambda x, y: pcbnew.VECTOR2I(MM(x), MM(y))
-TWEAKS = []  # (net, layer, width, segments to remove, segments to add)
-# None for the current routing. USB D-/D+ run up to ~3 mm apart between the ESD chip and the series resistors:
-# harmless at full speed (12 Mb/s, ~20 mm). The earlier routing had a tweak pulling them together; see git
-# history for the form of an entry.
+TWEAKS = [  # (net, layer, width, segments to remove, segments to add)
+    # USB pair from the ESD chip to the series resistors: D- beside D+ (0.5 mm pitch, 0.25 mm gap) instead of ~3 mm apart.
+    # D- leaves pad 1 over D+'s via, drops past pad 3 and runs on the inside; D+ moved 0.133 mm down to make room.
+    ('/USB_D-', pcbnew.F_Cu, 0.25,
+     [((111.05, 118.413), (121.678, 118.413)), ((121.678, 118.413), (124.556, 121.291)), ((124.556, 121.291), (125.46, 121.291)),
+      ((125.46, 121.291), (127.4, 119.351)), ((127.4, 119.351), (127.4, 118.725))],
+     [((111.05, 118.413), (113.6, 118.413)), ((113.6, 118.413), (113.6, 119.35)), ((113.6, 119.35), (115.583, 121.333)),
+      ((115.583, 121.333), (125.585, 121.333)), ((125.585, 121.333), (127.4, 119.518)), ((127.4, 119.518), (127.4, 118.725))]),
+    ('/USB_D+', pcbnew.F_Cu, 0.25,
+     [((112.95, 119.388), (115.262, 121.7)), ((115.262, 121.7), (125.925, 121.7)), ((125.925, 121.7), (128.9, 118.725))],
+     [((112.95, 119.388), (115.395, 121.833)), ((115.395, 121.833), (125.792, 121.833)), ((125.792, 121.833), (128.9, 118.725))]),
+]
 # GND pads the pour reaches with fewer than two thermal spokes (or only through an island): connect solid
 for ref, num in (('J2', 'SH'), ('U1', '3'), ('TP8', '1'), ('C19', '2'), ('C14', '2')):
     for p in b.FindFootprintByReference(ref).Pads():
