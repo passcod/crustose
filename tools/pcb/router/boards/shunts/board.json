@@ -1,0 +1,24 @@
+{
+  "pours": {"/V+": {}, "/GND": {}, "/LOAD-": {}, "/SENSE-": {"sides": "B"}},
+  "style": {"straight": 0.015, "mirror": {"x": 98, "swap": [["/GND", "/LOAD-"]]}},
+  "flows": [
+    {"from": "J1.1", "to": "J2.2", "amps": 20, "limit": 2.145},
+    {"from": "H1.1", "to": "H2.1", "amps": 20, "limit": 0.752},
+    {"from": "J1.1", "to": "V+ tab", "amps": 20, "limit": 1.014},
+    {"from": "R1.4", "to": "J1.2", "amps": 20, "weight": 3, "limit": 0.493},
+    {"from": "R1.4", "to": "H3.1", "amps": 20, "weight": 3, "limit": 0.364},
+    {"from": "R1.4", "to": "GND tab", "amps": 20, "weight": 3, "limit": 0.417},
+    {"from": "J2.1", "to": "R1.1", "amps": 20, "weight": 3, "limit": 0.494},
+    {"from": "H4.1", "to": "R1.1", "amps": 20, "weight": 3, "limit": 0.366},
+    {"from": "LOAD- tab", "to": "R1.1", "amps": 20, "weight": 3, "limit": 0.418}
+  ],
+  "contacts": {
+    "V+ tab": {"net": "/V+", "rect": [91, 40, 105, 46], "clear": 3.4},
+    "GND tab": {"net": "/GND", "rect": [50, 57, 59, 73], "clear": 1.5},
+    "LOAD- tab": {"net": "/LOAD-", "rect": [137, 57, 146, 73], "clear": 1.5},
+    "SENSE+ tab": {"net": "/SENSE+", "rect": [115, 114, 125, 122], "clear": 1.5},
+    "SENSE- tab": {"net": "/SENSE-", "rect": [137, 109, 146, 122], "clear": 1.5}
+  },
+  "clear": {"H1.1": 4.6, "H2.1": 4.6, "H3.1": 4.6, "H4.1": 4.6, "J5.1": 6.5, "J6.1": 6.5},
+  "zone": {"clearance": 0.4, "min_width": 0.25, "gap": 0.5, "spoke": 1.6}
+}

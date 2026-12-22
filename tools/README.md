@@ -36,8 +36,9 @@ Order: `sch.sh` → `pcb.sh post` (or `route`) → `fab.sh` → `render.sh`.
    routes everything, lets connections fight over space, and raises the
    price of contested spots until nothing clashes, then re-routes each net
    for fewer bends and vias. The layout rules are at the
-   top of `router/src/main.rs`, and what it can't do yet in
-   `router/TODO.md`. Same input, same output.
+   top of `router/src/main.rs`, how to use it on other boards in
+   `router/README.md`, and what it can't do yet in `router/TODO.md`.
+   Same input, same output.
 4. `finish.py`: adds the routes, the outer GND pours, the silk labels and
    references (`silk.py`), and GND stitching.
 5. DRC and `audit.py` (vias at pads, corners, junctions, unpaired signal
