@@ -296,8 +296,10 @@ Stackup and rules:
   joined between layers by rows of vias inside the pours. Low-current taps
   off those nets are 0.3 mm tracks, USB 0.25 mm, everything else 0.2 mm.
 - USB D+ and D− are drawn by hand from J1 through the ESD chip's pads to the
-  series resistors, side by side, on F.Cu with no vias. So is the regulator
-  copper.
+  series resistors, on F.Cu with no vias, over unbroken GND. They pass either
+  side of the ESD chip, so they are not a coupled pair: fine for full speed
+  (12 Mb/s), the only speed the RP2354 has. The regulator copper is drawn by
+  hand too.
 - The rest is routed by a small router written for this board
   (`tools/pcb/router/`). Its rules: tracks turn by 45° at most; a net
   joins only at pads and vias, not in the middle of a track; each supply pin
