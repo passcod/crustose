@@ -38,6 +38,11 @@ own (`../prep.py`, `../finish.py`), with its planes, USB and stitching.
       path for the GND via rule.
 - [ ] **Several via sizes**, and blind, buried or in-pad vias where the fab
       offers them.
+- [ ] **Via rings only on connected layers**, on by default, with an opt-out in
+      `board.json`: keep the top and bottom rings (KiCad's "start, end, and
+      connected layers"), or keep them all. Where a ring is gone, use
+      hole-to-copper clearance instead of via-to-copper, so tracks and pours
+      get the space. The importer sets the same mode on the vias.
 - [ ] **Finer or no grid.** Everything snaps to 0.1 mm. Pads off the grid and
       pitches under 0.4 mm are the likely trouble.
 - [ ] **Necking down.** A wide track can't narrow to reach a fine-pitch pad, so
