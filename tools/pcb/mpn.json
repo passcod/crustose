@@ -64,6 +64,11 @@
   "mpn": "ABM8-272-T3",
   "desc": "-40℃~+85℃ 10pF 12MHz 50Ω SMD crystal oscillator ±30ppm ±30ppm SMD3225-4P Crystals"
  },
+ "C20917": {
+  "mfr": "Alpha & Omega Semicon",
+  "mpn": "AO3400A",
+  "desc": "1 N-Channel 30V 5.7A 48mΩ@2.5V 1.45V SOT-23 MOSFETs"
+ },
  "C21189": {
   "mfr": "UNI-ROYAL",
   "mpn": "0603WAF0000T5E",
@@ -114,10 +119,20 @@
   "mpn": "0603WAF270JT5E",
   "desc": "-55℃~+155℃ 100mW 27Ω 75V Thick Film Resistor ±1% ±200ppm/℃ 0603 Chip Resistor - Surface Mount"
  },
+ "C25741": {
+  "mfr": "UNI-ROYAL",
+  "mpn": "0402WGF1003TCE",
+  "desc": "-55℃~+155℃ 100kΩ 50V 62.5mW Thick Film Resistor ±1% ±100ppm/℃ 0402 Chip Resistor - Surface Mount"
+ },
  "C25744": {
   "mfr": "UNI-ROYAL",
   "mpn": "0402WGF1002TCE",
   "desc": "-55℃~+155℃ 10kΩ 50V 62.5mW Thick Film Resistor ±1% ±100ppm/℃ 0402 Chip Resistor - Surface Mount"
+ },
+ "C25767": {
+  "mfr": "UNI-ROYAL",
+  "mpn": "0402WGF2203TCE",
+  "desc": "-55℃~+155℃ 220kΩ 50V 62.5mW Thick Film Resistor ±1% ±100ppm/℃ 0402 Chip Resistor - Surface Mount"
  },
  "C25900": {
   "mfr": "UNI-ROYAL",
@@ -194,6 +209,11 @@
   "mpn": "B5819W SL",
   "desc": "1A 40V 600mV@1A 9A Independent SOD-123 Schottky Diodes"
  },
+ "_J3": {
+  "mfr": "Würth Elektronik (or any equivalent)",
+  "mpn": "61300611121",
+  "desc": "Pin header, 1x6, 2.54 mm pitch, vertical, through-hole"
+ },
  "_U5": {
   "mfr": "Multicomp Pro",
   "mpn": "MP-FCR6842031T",
@@ -203,10 +223,5 @@
   "mfr": "Multicomp Pro",
   "mpn": "MP-FCR6842032R",
   "desc": "Optical (TOSLINK) receiver, 3.3 V, through-hole; same family as U5"
- },
- "_J3": {
-  "mfr": "Würth Elektronik (or any equivalent)",
-  "mpn": "61300611121",
-  "desc": "Pin header, 1x6, 2.54 mm pitch, vertical, through-hole"
  }
 }

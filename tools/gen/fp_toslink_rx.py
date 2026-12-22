@@ -10,20 +10,18 @@ def rect(x1, y1, x2, y2, layer, w):
     line(x1, y1, x2, y1, layer, w); line(x2, y1, x2, y2, layer, w); line(x2, y2, x1, y2, layer, w); line(x1, y2, x1, y1, layer, w)
 def text(t, x, y, layer, size=1):
     L.append(f'\t(fp_text user "{t}"\n\t\t(at {x:g} {y:g} 0)\n\t\t(layer "{layer}")\n\t\t(uuid "{u("t", t)}")\n\t\t(effects\n\t\t\t(font\n\t\t\t\t(size {size:g} {size:g})\n\t\t\t\t(thickness {size*0.15:g})\n\t\t\t)\n\t\t)\n\t)')
-# Body 9.5 wide; body face 3.75 + 4.7 = 8.45 ahead of the pin row, port a further 2.3, depth 13.6 overall.
-X = 4.75; YF = -8.45; YP = YF - 2.3; YB = 13.6 + YP
+# Main body 11.5 wide (as the transmitter's drawing, same moulding); body face 3.75 + 4.7 = 8.45 ahead of the pin row, port a further 2.3, depth 13.6 overall.
+X = 5.75; YF = -8.45; YP = YF - 2.3; YB = 13.6 + YP
 rect(-X, YF, X, YB, 'F.Fab', 0.1)
-rect(-4.1, YP, 4.1, YF, 'F.Fab', 0.1)  # port collar, width approximate
+rect(-4.75, YP, 4.75, YF, 'F.Fab', 0.1)  # port collar
 line(-X, YF + 1, -X + 1, YF, 'F.Fab', 0.1)  # chamfer marks the front
 s = 0.12; o = 0.11
-# silk: sides and back, kept clear of the peg holes
-for sx in (-1, 1):
-    line(sx * (X + o), YF - o, sx * (X + o), -3.75 - 1.6, 'F.SilkS', s)
-    line(sx * (X + o), -3.75 + 1.6, sx * (X + o), YB + o, 'F.SilkS', s)
+# silk: sides and back, and the step at the front
+for sx in (-1, 1): line(sx * (X + o), YF - o, sx * (X + o), YB + o, 'F.SilkS', s)
 line(-X - o, YB + o, X + o, YB + o, 'F.SilkS', s)
-line(-X - o, YF - o, X + o, YF - o, 'F.SilkS', s)
+for sx in (-1, 1): line(sx * (X + o), YF - o, sx * 4.9, YF - o, 'F.SilkS', s)
 # pin 1 marker on silk, outside the body next to pin 1 (west)
-line(-X - 0.6, 0, -X - 0.3, 0, 'F.SilkS', s)
+line(-X - 0.45, 0, -X - 0.25, 0, 'F.SilkS', s)
 c = 0.25
 rect(-X - c, YP - c, X + c, YB + c, 'F.CrtYd', 0.05)
 text('${REFERENCE}', 0, 1.8, 'F.Fab')
@@ -39,8 +37,8 @@ def prop(k, v, x, y, layer, hide=False, size=1):
     return f'\t(property "{k}" "{v}"\n\t\t(at {x:g} {y:g} 0)\n\t\t(layer "{layer}"){h}\n\t\t(uuid "{u("prop", k)}")\n\t\t(effects\n\t\t\t(font\n\t\t\t\t(size {size:g} {size:g})\n\t\t\t\t(thickness {size*0.15:g})\n\t\t\t)\n\t\t)\n\t)'
 descr = ('Multicomp Pro MP-FCR6842032R TOSLINK receiver jack, through-hole, right angle (element14 3958909; Cliff FCR6842032R). '
          'From the Cliff datasheet v1.1 dated 24-05-2021, page 2: three pins at 2.54 mm pitch; two locating pegs 7.6 mm apart, '
-         'centred on pin 2 and 3.75 mm from the pin row towards the opening; body 9.5 mm wide, its face 4.7 mm beyond the pegs, '
-         'port collar a further 2.3 mm, 13.6 mm deep overall. Same pin and peg layout as the MP-FCR6842031T transmitter '
+         'centred on pin 2 and 3.75 mm from the pin row towards the opening; main body 11.5 mm wide, its face 4.7 mm beyond the pegs, '
+         'port collar 9.5 mm wide and a further 2.3 mm, 13.6 mm deep overall. Same pin and peg layout as the MP-FCR6842031T transmitter '
          '(pegs 7.62 mm there), so the same holes are used: 0.8 mm pin holes, 2.65 mm peg holes. Pins read 3-2-1 left to right '
          'looking into the jack: with the opening towards -Y (up), pin 1 is at -X. Pin 1 Vout, 2 GND, 3 Vcc.')
 out = [f'(footprint "{name}"\n\t(version 20260206)\n\t(generator "pcbnew")\n\t(generator_version "10.0")\n\t(layer "F.Cu")',

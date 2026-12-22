@@ -1,7 +1,8 @@
 # Design review
 
-Review of the schematic, done 2026-12-13 before ordering (there is no
-prototype). It covers:
+Two reviews, done before ordering (there is no prototype): the schematic on
+2026-12-13, and the whole design and board on 2026-12-21/22, which led to a
+new layout. They cover:
 
 - every IC pin, checked against its datasheet;
 - the calculations behind each part value;
@@ -11,7 +12,7 @@ prototype). It covers:
 - a bring-up plan.
 
 Datasheets used: B5819W (CJ, Mar 2015), TP4056 (NanJing Top Power REV 2.4),
-XC6206 (Torex), DW01A (Puolop Rev B), AO3401A, HJ8205, RP2350 datasheet
+XC6206 (Torex), DW01A (Puolop Rev B), AO3401A, AO3400A, HJ8205, RP2350 datasheet
 (RP-008373-DS-4).
 
 ## Summary
@@ -19,12 +20,29 @@ XC6206 (Torex), DW01A (Puolop Rev B), AO3401A, HJ8205, RP2350 datasheet
 | # | Finding | Severity | Fix | Status |
 |---|---|---|---|---|
 | H1 | Unplugging USB while running drops +3V3 for up to ~80 ms. The board runs through Q3's body diode until VIN's 10 µF bleeds down. With a low cell and a worst-case LDO, the dip goes under the RP2350's 2.7 V VREG_VIN minimum, which can reset it | Medium | Drive Q3's gate from both VBUS lines through two B5819W, with a 10 kΩ pull-down, instead of from VIN | Done: D6, D7, R8 → 10 k; board rerouted |
-| H2 | VBUS_DET (GPIO10) is held low only by 100 kΩ. RP2350-E9 can leave the pad stuck at ~2.2 V after unplug, which reads as "VBUS present" | Medium | R15/R16 100 k → 5.1 k (E9 needs ≤ 8.2 kΩ; 5.1 k is already on the board) | Done |
+| H2 | VBUS_DET (GPIO10) is held low only by 100 kΩ. RP2350-E9 can leave the pad stuck at ~2.2 V after unplug, which reads as "VBUS present" | Medium | R15/R16 100 k → 5.1 k, later 3 k (E9 needs ≤ 8.2 kΩ). E9 affects stepping A2 only and is fixed in A3; JLC's RP2354A is A4, so this is margin | Done |
 | H3 | TX_EN_N / RX_EN_N use 100 kΩ pull-ups. Against the RP2350's default pad pull-down (36–113 kΩ), the gate sits at 0.9–1.8 V, so Q4/Q5 are on from reset until firmware drives the pin | Low | R20/R23 100 k → 4.7 k (Basic C25900); F4 stays good practice | Done |
 | H4 | The ADC's reference is +3V3. When the LDO drops out at low battery, VBAT_SENSE readings flatten, so firmware can't tell 3.4 V from 3.2 V under load | Low | Firmware rule F2. Hardware: R26, 10 kΩ from +1V1 to GPIO27/ADC1 as a known voltage (F7) | Done |
 | S1 | Spec says firmware cuts off at ≈ 3.2 V. VREG_AVDD must stay ≥ 3.135 V and comes from the LDO, so the cutoff must be ≈ 3.45 V or higher | Medium | Spec updated | Done |
 | S2 | Charge current is 1100 V / 3 kΩ = 367 mA, not ≈ 400 mA (TP4056 REV 2.4 formula) | Info | Spec updated | Done |
 | — | DW01A sees −4 V through R6 (330 Ω, ≈ 10 mA) while a cell is in backwards. That's outside its −0.3 V rating, but current-limited, and LED2 says to pull the cell | Accepted | — | — |
+
+Second review:
+
+| # | Finding | Severity | Fix |
+|---|---|---|---|
+| A1 | A reversed cell was only blocked with USB unplugged. With USB in, the charger's output held Q1 (gate on GND) on, and the reversed cell sat in series with it: 45 A peak, then 37 mA steady in simulation | High | Q6 (AO3400A), R27 and R28 switch Q1's gate from the cell's own polarity: a reversed cell leaves Q1 off. 79 µA in simulation, USB on or off |
+| A2 | H1's fix assumed VBUS vanishes at once. When a charger loses mains with the cable still in, VBUS decays over 20–200 ms, Q3 turns on late and the rail dips through its body diode as before | Medium | D8 (B5819W) across Q3: 0.3 V instead of 0.7–0.8 V |
+| A3 | D2's clamp pin was on VBUS. With the board on its cell and the cable in an unpowered PC, D+ could feed VBUS through D2 and VBUS_DET would never see the unplug | Medium | D2's VP on +3V3, and firmware rule F8 |
+| A4 | J2's VBUS had no bleed: D3's and D7's leakage could float it, and firmware could not tell J2 from the cell | Low | R29/R30 (3 k/3 k) from J2's VBUS to GPIO11 |
+| A5 | About 70 vias sat in or against solder pads (solder wicks away during reflow) | High | New layout: no via in or against a pad |
+| A6 | Q2's GND pin, which carries all cell current, had one 0.2 mm track and one via | Medium | Solid into the pour, five vias |
+| A7 | GND ran under VREG_LX and L1 on In1; the RP2350 datasheet (6.3.8.1) asks for it cut away | Medium | Cut-out in In1, F.Cu pour kept off the regulator, whose GND joins the plane at its own vias |
+| A8 | The stitching script never placed a via: no ring, no grid | Medium | Rewritten |
+| A9 | VBUS and the button ran on F.Cu under J2's metal shell | Medium | Only GND under either shell |
+| A10 | J1 and J2 sat behind the board-edge position in their drawings; U5/U7 outlines were 2 mm too narrow | Medium | Moved; footprints and models redrawn |
+| A11 | The button was the only way to recover a hung chip, and only with a power cycle, which a fitted cell prevents | Low | SW3 (RESET) |
+| A12 | VBAT_SENSE's 500 kΩ source against the ADC pad's leakage (up to 1 µA) could read far off | Low | R17/R18 220 k |
 
 Everything else checks out (sections below).
 
@@ -37,14 +55,17 @@ Everything else checks out (sections below).
   at ≈ 3.5 V.
 - **F2, battery measurement:** read VBAT_SENSE while the load is low (before
   raising the clock or turning the transmitter on), with GPIO26's digital
-  input disabled (RP2350-E9). The ADC reference is +3V3, so readings are only
+  input and pulls disabled. Its source is 110 kΩ with 100 nF: wait 100 ms
+  after changing the pad, and sample slowly. The ADC reference is +3V3, so readings are only
   valid while the LDO is regulating.
 - **F3, E9 on inputs without a strong pull:**
   - GPIO5 (SPDIF_RX) when U7 is not fitted: keep its input disabled, or drive
     it low as an output. Otherwise the pad can sit at ~2.2 V and put U6's I1
     input mid-rail.
-  - GPIO10 (VBUS_DET) is now held by 2.55 kΩ (5.1 k ∥ 5.1 k), well under
-    E9's 8.2 kΩ, so it reads correctly with its input enabled.
+  - GPIO10 and GPIO11 (VBUS_DET, VBUS2_DET) are held by 1.5 kΩ (3 k ∥ 3 k),
+    well under E9's 8.2 kΩ, so they read correctly with inputs enabled.
+  - E9 is an A2-stepping problem, fixed from A3. The rules cost nothing, so
+    keep them, but do not chase E9 on an A4 part.
 - **F4, transmitter and receiver switches:** drive TX_EN_N and RX_EN_N high
   (off) as outputs early in boot and before any sleep state. Never leave them
   on the default pull-down: that switches Q4/Q5 on, costing ~5 mA. The 4.7 k
@@ -58,10 +79,25 @@ Everything else checks out (sections below).
   pins isn't documented. Check at bring-up (step 4), and only enable the
   pull-ups briefly to read them if it does.
 - **F7, ADC reference check:** GPIO27/ADC1 sees +1V1 through R26 (core
-  regulator, ±3 % in normal mode, ±9 % in its low-power mode). Disable that
+  regulator, ±3 % in normal mode, ±9 % in its low-power mode). ±3 % of 3.45 V
+  is 0.1 V, so calibrate it once per board against a meter. Disable that
   pad's digital input (1.1 V sits between V<sub>IL</sub> and V<sub>IH</sub>)
   and its pulls. Measure it alongside VBAT_SENSE: VBAT ≈ 2 × ADC0 × 1.1 V /
   ADC1, which cancels the +3V3 reference when the LDO is in dropout.
+- **F8, unplug detection:** the D+ pull-up can hold up a dead cable. On
+  suspend or loss of SOF, drop the pull-up, wait a few ms, then read
+  VBUS_DET. VBUS_DET is J1 only; VBUS2_DET is J2. On the cell only if both
+  are low.
+- **F9, turning the transmitter off:** stop SPDIF_GEN low and set MUX_SEL low
+  before turning Q4 off, so no signal pin feeds an unpowered U5.
+- **F10, clocks:** clk_sys must stay at or above 52.8 MHz while USB runs
+  (RP2350-E12), so 61.44 MHz is fine and anything slower is not. If 44.1 kHz
+  is ever added, 107.25 MHz is the nearest PLL setting (11 ppm off).
+- **F11, sleep timer:** the low-power oscillator is ±20 % untrimmed: measure
+  it against the crystal at boot, or a 10-minute gap can be 12.
+- **F12, blank or stuck chip:** USB boot idles at ≈ 7.6 mA and drains a full
+  cell in about 16 days, so load firmware before fitting a cell. Charging
+  cannot be stopped by firmware (TP4056 CE is tied to VIN).
 
 ## Pin review
 
@@ -73,18 +109,19 @@ each datasheet's pin table.
 | U1 TP4056 ESOP-8 | 1 TEMP: GND, 2 PROG: R5 3 k, 3 GND, 4 VCC: VIN, 5 BAT: VBAT, 6 STDBY: GPIO9, 7 CHRG: GPIO8, 8 CE: VIN, EP: GND | TEMP grounded disables the NTC check; CE high = enabled; CHRG/STDBY open-drain; 10 µF on VCC and BAT | ✓ |
 | U2 DW01A SOT-23-6 | 1 OD: Q2 G1, 2 VM: R7 1 k to P−, 3 OC: Q2 G2, 4 TD: open, 5 VCC: R6 330 Ω from CELL+, C3 100 n, 6 GND: CELL− | Application circuit: R1 100 Ω, C1 0.1 µF, R2 1 kΩ, TD open (internal pull-down) | ✓ |
 | Q2 HJ8205 | 1 S1: CELL−, 2/5 D, 3 S2: GND (P−), 4 G2: OC, 6 G1: OD | Discharge FET (OD) has its source on the cell side, charge FET (OC) on P− | ✓ |
-| Q1 AO3401A | 1 G: GND, 2 S: VBAT, 3 D: CELL+ | Reverse-polarity P-FET: body diode conducts cell → board, then V<sub>GS</sub> = −V<sub>BAT</sub> turns it on | ✓ |
+| Q1 AO3401A | 1 G: Q1_GATE, 2 S: VBAT, 3 D: CELL+ | Reverse-polarity P-FET. R27 (1 MΩ) holds it off; Q6 turns it on | ✓ |
+| Q6 AO3400A | 1 G: CELL+ (R28, 100 kΩ, from VBAT), 2 S: GND, 3 D: Q1_GATE | On only when the cell is the right way round | ✓ |
 | Q3 AO3401A | 1 G: Q3_GATE (D6 from VBUS, D7 from J2's VBUS, R8 10 k to GND), 2 S: VSYS, 3 D: VBAT | Body diode VBAT → VSYS; off while either VBUS is present (H1) | ✓ |
 | Q4/Q5 AO3401A | G: TX/RX_EN_N, S: +3V3, D: module VCC | High-side switch, 4.7 k pull-up (H3) | ✓ |
 | U3 XC6206P332MR SOT-23 | 1 VSS: GND, 2 VOUT, 3 VIN: VSYS | Pin table for SOT-23 ("MR"); 1 µF in and out, ceramic OK | ✓ |
 | U6 74LVC1G157 SOT-363 | 1 I1: SPDIF_RX, 2 GND, 3 I0: SPDIF_GEN, 4 Y: SPDIF_TX, 5 VCC, 6 S: MUX_SEL | S low selects I0 | ✓ |
 | U5 MP-FCR6842031T | 1 GND, 2 VCC, 3 VIN | Pinout checked when the part was chosen (parts.md) | ✓ |
 | U7 MP-FCR6842032R | 1 VOUT, 2 GND, 3 VCC | Same (parts.md) | ✓ |
-| D2 SRV05-4 SOT-23-6 | 1 IO1: D−, 2 VN: GND, 3 IO2: D+, 5 VP: VBUS, 4/6 open | Standard SRV05-4 pinout | ✓ |
-| D1, D3, D4 B5819W | 1 K, 2 A: D1 VBUS→VIN, D3 VBUS2→VIN, D4 VIN→VSYS | | ✓ |
+| D2 SRV05-4 SOT-23-6 | 1 IO1: D−, 2 VN: GND, 3 IO2: D+, 5 VP: +3V3 (A3), 4/6 open | Standard SRV05-4 pinout | ✓ |
+| D1, D3, D4 B5819W | 1 K, 2 A: D1 VBUS→VIN, D3 VBUS2→VIN, D4 VIN→VSYS, D8 VBAT→VSYS | | ✓ |
 | D5 / LED2 | CELL− → LED2 (A→K) → D5 (A→K) → R25 470 Ω → CELL+ | Forward-biased only when the cell is in backwards | ✓ |
 | Y1 3225 4-pin | 1 XIN, 3 → C21 and R14 1 k → XOUT, 2/4 GND | As the RP2350 minimal design | ✓ |
-| U4 RP2354A | Supplies, VREG and USB as the minimal design. QSPI pins open except QSPI_SS → R13 1 k → BOOTSEL. RUN open (internal ~50 kΩ pull-up to IOVDD; the datasheet allows it floating) | | ✓ |
+| U4 RP2354A | Supplies, VREG and USB as the minimal design. QSPI pins open except QSPI_SS → R13 1 k → BOOTSEL. RUN to SW3 and J3 (internal ~50 kΩ pull-up to IOVDD) | | ✓ |
 
 ## Calculations
 
@@ -100,8 +137,8 @@ each datasheet's pin table.
 | Crystal load | 15 pF ∥ 15 pF in series = 7.5 pF + 3–5 pF stray | 10.5–12.5 pF against the ABM8-272-T3's 10 pF (Raspberry Pi's values for this crystal) |
 | DW01A trip points | Overcharge 4.30 V (TP4056 stops at 4.2), over-discharge 2.50 V, overcurrent 150 mV / (2 × HJ8205 ≈ 28 mΩ) | ≈ 2.7 A; load < 0.1 A |
 | Q1 loss, charging | 0.367 A × 85 mΩ (V<sub>GS</sub> −2.5 V worst) | 31 mV |
-| VBUS_DET | 5 V × ½, 5.1 k + 5.1 k | 0.49 mA from VBUS only; 2.5 V on a 5 V-tolerant pin (FT pads take 5.5 V with IOVDD up, 3.63 V without) |
-| VBAT_SENSE | 4.2 V × ½, 500 kΩ source, 100 nF | 2.1 V max, τ = 50 ms, 2.1 µA drain |
+| VBUS_DET, VBUS2_DET | 5 V × ½, 3 k + 3 k | 0.83 mA from VBUS only, 4 mW a resistor; 2.5 V on a 5 V-tolerant pin (FT pads take 5.5 V with IOVDD up, 3.63 V without) |
+| VBAT_SENSE | 4.2 V × ½, 110 kΩ source, 100 nF | 2.1 V max, τ = 11 ms, 9.5 µA drain at 4.2 V |
 | Coax out | V<sub>th</sub> = 3.3 × 100/340 = 0.97 V, R<sub>th</sub> = 240 ∥ 100 = 70.6 Ω, into 75 Ω | 0.50 Vpp at 70.6 Ω source; 0.40 Vpp at V<sub>OH</sub> min. 100 nF with 75 Ω: corner 21 kHz, far below S/PDIF's 3 MHz+ content |
 | LED1 | (3.3 − 1.9 V) / 1 kΩ | 1.4 mA |
 | LED2, cell reversed | (V<sub>cell</sub> − 1.9 − 0.7 V) / 470 Ω | 2.3 mA at 3.7 V, 3.4 mA at 4.2 V; plus ≈ 10 mA through DW01A's R6 |
@@ -110,7 +147,7 @@ each datasheet's pin table.
 
 | State | Draw | Basis |
 |---|---|---|
-| Sleep (deepest POWMAN state, TX off) | ≈ 70 µA | RP2350 P1.7 ≈ 57 µA (datasheet table 1692, incl. flash), DW01A 3, LDO 1, divider 2, TP4056 BAT 1, D4 leakage ≈ 4 (25 °C; ≈ 60 µA at 75 °C) |
+| Sleep (deepest POWMAN state, TX off) | ≈ 80 µA | RP2350 P1.7 ≈ 57 µA (datasheet table 1692, incl. flash), DW01A 3, LDO 1, divider 9, Q1's gate drive 4, TP4056 BAT 1, D4 leakage ≈ 4 (25 °C; ≈ 60 µA at 75 °C) |
 | Burst (MCU ~60 MHz, TX on) | ≈ 11 mA typ, 16 mA max | RP2350 ≈ 6 mA (scaled from 11 mA at 150 MHz), TX 5 mA typ / 10 mA max |
 | Average (10 s burst every 10 min) | ≈ 0.25 mA typ | Spec's conservative figure is 0.9 mA |
 
@@ -151,7 +188,25 @@ Results:
     not its depth.
   - As built now (H1), the gate node has only Q3's ~0.7 nF on it and falls in
     microseconds. Q3 takes over at once: +3V3 holds 3.30 V (typical LDO) and
-    3.28 V (worst case at a 3.7 V cell).
+    3.28 V (worst case at a 3.7 V cell). At a 3.5 V cell a worst-case LDO is
+    in dropout anyway: 3.05 V, under VREG_AVDD's limit but above VREG_VIN's.
+- **Slow VBUS decay (A2)**, 200 ms fall:
+
+    | Cell | LDO | without D8 | with D8 |
+    |---|---|---|---|
+    | 3.5 V | typical | 2.80 V | 3.13 V |
+    | 3.5 V | worst | 2.31 V | 2.73 V |
+    | 3.7 V | typical | 3.01 V | 3.30 V |
+    | 3.7 V | worst | 2.57 V | 2.97 V |
+
+  Every case now stays above VREG_VIN's 2.7 V. A worst-case LDO still goes
+  under VREG_AVDD's 3.135 V below a cell voltage of about 3.9 V; so
+  firmware must tolerate a reset at that moment.
+- **Reversed cell (A1)**, 3.7 V cell, `tools/sim/reversed.py`: with USB in and
+  the charge FET on, 45 A peak and 37 mA steady before, 79 µA now; without
+  USB 35 µA. A correct cell still charges at 367 mA, also from 2.4 V with
+  the protector tripped (37 mA trickle from 1.5 V). Simplified FET models,
+  Q6 threshold 0.65–1.45 V.
 - **Charging (both gate drives):** no current through Q3 at VBUS 4.75–5.25 V
   with the cell at 3.7 or 4.15 V. With the H1 gate drive, V<sub>GS</sub> =
   V<sub>F</sub>(D1) + V<sub>F</sub>(D4) − V<sub>F</sub>(gate diode) > 0 always,
@@ -166,9 +221,9 @@ Results:
     the inrush rule is exceeded. This is common, and hosts tolerate it.
 - **Diode leakage on battery:**
   - D4 leaks VSYS → VIN (B5819W: ≈ 4 µA at 25 °C, ≈ 60 µA at 75 °C at 4 V).
-  - As built at 75 °C, VIN (Q3's gate) rises to 2.1 V: V<sub>GS</sub> −1.6 V,
-    still on, but with less margin.
-  - With 10 k on the gate (either drive), it stays ≤ 0.6 V.
+  - In the first draft at 75 °C, VIN (then Q3's gate) rises to 2.1 V:
+    V<sub>GS</sub> −1.6 V, still on, but with less margin.
+  - As built, VIN reaches ≤ 0.4 V and no longer drives Q3.
 
 ## ERC and DRC
 
@@ -177,9 +232,14 @@ Results:
   global library tables. `tools/sch.sh` now installs the stock tables and
   runs ERC on the repo copy.
 - **DRC with schematic parity:** 0 errors, 0 unconnected, 0 footprint
-  errors. Footprints match their libraries. Left as accepted: 8 silkscreen
-  warnings (clipped at the board edge and J2's pads) and 1 narrow GND pour
-  neck under U4.
+  errors. Footprints match their libraries. Left as accepted: about 10
+  silkscreen warnings (clipped at the board edge, at J2's shell pads, and
+  0.12 mm between R1's and D2's outlines) and one 0.13 mm neck where a
+  +3V3 track joins U4 pin 53 (USB_OTP_VDD).
+- **`tools/pcb/audit.py`** checks what DRC does not: no via in or against a
+  pad, no corner sharper than 45°, no junction in the middle of a track
+  (except in Raspberry Pi's regulator copper and D+'s jumper at J1), no
+  loose track ends, no tracks under the USB-C shells.
 
 ## Not covered
 
@@ -197,36 +257,38 @@ Use a current-limited bench supply where noted. Test points: TP1
 SPDIF_TX, TP2 VBUS, TP3 VIN, TP4 VSYS, TP5 VBAT, TP6 +3V3, TP7 +1V1,
 TP8 GND.
 
-0. **Before power:** fit L1 (not assembled by JLC) with its dot on pad 1,
-   the +1V1 pad toward R11 (silk dot): without it the RP2354 has no core
-   supply. Check LED and diode orientation, and J2 seated. Leave U5 off for
-   now.
+0. **Before power:** check that L1's dot is on the silk dot, both side-view
+   LEDs face the edge, and J1/J2 are seated. Leave U5 and the holder off if
+   that is easier: the cell can be a bench supply on the holder's pads.
 1. **J2, 5 V at 100 mA limit, no cell.**
    - TP2 ≈ 0 V (J2 doesn't feed VBUS).
    - TP3 ≈ 4.6 V, TP4 ≈ 4.3 V, TP6 3.30 V, TP7 1.10 V.
    - Draw under 30 mA (a blank RP2350 sits in USB boot).
 2. **J1 to a PC:** it enumerates as RP2350 boot, since the flash is blank.
-   Load firmware by UF2.
+   Load firmware by UF2, before any cell is fitted (F12). Recovery is
+   always: hold BOOT, tap RESET, release BOOT.
 3. **Firmware smoke test:**
    - LED and button.
-   - VBUS_DET follows J1.
-   - CHRG_N/STDBY_N show no cell: both high, or STDBY blinking, per the
-     TP4056.
+   - VBUS_DET follows J1, VBUS2_DET follows J2.
+   - With no cell, STDBY_N is low and CHRG_N pulses (TP4056 datasheet).
 4. **Cell from a bench supply at 3.7 V, 50 mA limit, USB unplugged.**
-   - TP5 and TP4 ≈ 3.7 V, TP6 3.30 V.
+   - TP5 and TP4 ≈ 3.7 V, TP6 3.30 V. If TP5 and TP4 are dead, plug USB in
+     briefly: the protector can need waking after a cell is first fitted.
    - Measure sleep current (target ~0.1 mA).
    - With the RP2350 pull-ups on CHRG_N/STDBY_N, measure TP3 (VIN): if it
      rises above ~0.5 V, TP4056 back-feeds through those pins (F6).
-5. **Charging (real cell, USB meter on J1):**
+5. **Protection, before a real cell is charged** (bench supply as the cell; use
+   one that can sink, or put a load resistor across it):
+   - Raise to 4.40 V: the charge FET turns off (Q2 pin 4 goes low).
+   - Lower to 2.35 V: the board is cut off (over-discharge).
+   - Reverse the supply at 3.7 V, 20 mA limit: LED2 lights, and the draw is
+     only R6's ~10 mA plus the LED's ~2 mA. **Repeat with USB connected:** the
+     draw must not change and TP5 must stay at the charger's 4.2 V.
+6. **Charging (real cell, USB meter on J1):**
    - About 370 mA plus the board's draw; CHRG_N low.
    - Stops at 4.2 V; STDBY_N low.
-6. **Unplug test (H1):** scope TP6 and TP4 while pulling J1 (then J2) with
-   the board on a part-charged cell. TP6 should stay at 3.3 V and TP4 drop
-   straight to the cell voltage (`tools/sim/results.md`, as-built rows).
-7. **Protection** (bench supply as the cell, through the holder):
-   - Raise to 4.35 V: charging is cut (DW01A overcharge).
-   - Lower to 2.45 V: the board is cut off (over-discharge).
-   - Reverse the supply at 3.7 V, 20 mA limit: LED2 lights, nothing else
-     draws beyond R6's ~10 mA. Keep it brief.
+7. **Unplug test (H1, A2):** scope TP6 and TP4 on a part-charged cell. Pull
+   the cable from J1, then J2; then leave the cable in and switch the charger
+   off at the wall. TP6 should stay at 3.3 V.
 8. **Optical:** fit U5. Check the S/PDIF waveform on TP1 and play into the
    soundbar.

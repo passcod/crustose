@@ -1,6 +1,6 @@
 * crustose power path: USB VBUS -> D2 -> VIN -> D4 -> VSYS, cell -> Q3 -> VSYS, XC6206 LDO -> +3V3.
 * Parameters are set by run.py (.param lines below are defaults). Units: V, A, ohm, F, s.
-.param vbat=3.7 rpd=100k rdo=2.5 pload=0.1155 isd=4u tplug=1m tunplug=1m plugin=0 nobat=0 vbus=5.0 tstop=400m fix=0 rdet=200k
+.param vbat=3.7 rpd=100k rdo=2.5 pload=0.1155 isd=4u tplug=1m tunplug=1m plugin=0 nobat=0 vbus=5.0 tstop=400m fix=0 rdet=200k d8=0 tfall=0
 .param ic3={(1-nobat)*min(vbat,3.3)} icsys={(1-nobat)*vbat}
 
 * ---- parts ----
@@ -15,13 +15,14 @@
 * ---- USB input ----
 * plugin=0: connected until tunplug, then the cable is pulled (switch opens).
 * plugin=1: disconnected until tplug, then plugged in (switch closes).
-VBUSSRC host 0 {vbus}
+* tfall>0: the source itself decays to 0 over tfall from 1 ms (charger or PC losing mains), cable still in
+VBUSSRC host 0 PWL(0 {vbus} 1m {vbus} {1m+max(tfall,1u)} {(tfall>0) ? 0 : vbus})
 VCTL ctl 0 PWL(0 {1-plugin} {plugin*tplug+(1-plugin)*tunplug} {1-plugin} {plugin*tplug+(1-plugin)*tunplug+1u} {plugin})
 SCABLE host vbus_r ctl 0 SW
 RCABLE vbus_r vbus_l 0.15
 * about 1 m of USB cable
 LCABLE vbus_l vbus 1u
-* VBUS_DET divider (2 x 100k first draft, 2 x 5.1k now) and ESD diode capacitance; no bulk cap on VBUS
+* VBUS_DET divider (2 x 100k first draft, 2 x 3k now) and ESD diode capacitance; no bulk cap on VBUS
 RDET vbus 0 {rdet}
 CVBUS vbus 0 100p
 D2 vbus vin B5819W
@@ -49,6 +50,9 @@ RGF qg_d qg {1e12-fix*(1e12-1m)}
 VQ3 vbat_t q3d 0
 MQ3 q3d qg vsys vsys AO3401A
 DQ3 q3d vsys BODY
+* D8 across Q3 (d8=1: fitted)
+RD8 vbat_t d8a {1m+(1-d8)*1e12}
+DD8 d8a vsys B5819W
 CGS3 qg vsys 600p
 CGD3 qg q3d 80p
 CSYS vsys 0 1u

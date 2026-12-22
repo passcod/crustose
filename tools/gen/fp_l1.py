@@ -11,9 +11,7 @@ def rect(x1, y1, x2, y2, layer, w):
     return f'\t(fp_rect\n\t\t(start {x1:g} {y1:g})\n\t\t(end {x2:g} {y2:g})\n\t\t(stroke\n\t\t\t(width {w:g})\n\t\t\t(type solid)\n\t\t)\n\t\t(fill no)\n\t\t(layer "{layer}")\n\t\t(uuid "{u("r", layer, x1)}")\n\t)'
 def dot(x, y, r, layer):
     return f'\t(fp_circle\n\t\t(center {x:g} {y:g})\n\t\t(end {x + r:g} {y:g})\n\t\t(stroke\n\t\t\t(width 0.1)\n\t\t\t(type solid)\n\t\t)\n\t\t(fill yes)\n\t\t(layer "{layer}")\n\t\t(uuid "{u("c", layer)}")\n\t)'
-# L1 is hand-fitted (JLC has no stock): no paste opening, so JLC's stencil leaves the pads with only the HASL coat
-# instead of reflowed lumps of high-temperature solder. Put "F.Paste" back if JLC assembles it again.
-LAYERS = '"F.Cu" "F.Mask"'
+LAYERS = '"F.Cu" "F.Mask" "F.Paste"'
 pads = [f'\t(pad "{n}" smd roundrect\n\t\t(at {x:g} 0)\n\t\t(size 0.7 1.7)\n\t\t(layers {LAYERS})\n\t\t(roundrect_rratio 0.1)\n\t\t(uuid "{u("pad", n)}")\n\t)'
         for n, x in (('1', -0.7), ('2', 0.7))]
 out = [f'(footprint "{name}"\n\t(version 20260206)\n\t(generator "pcbnew")\n\t(generator_version "10.0")\n\t(layer "F.Cu")',

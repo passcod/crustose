@@ -7,15 +7,15 @@ file it writes, or the next run overwrites the change.
 Each script runs from anywhere, writes into the repo, and keeps scratch files
 in `tools/build/` (ignored). KiCad work runs in the `kicad/kicad:10.0.8`
 docker image (override with `KICAD_IMAGE`), so docker is the only hard
-requirement.
+requirement, except for `pcb.sh route`, which needs `cargo` (Rust).
 
 | Script | Does | Writes |
 |---|---|---|
 | `sch.sh` | Symbol library and schematic from `gen/customs.py` and `gen/design.py`, then ERC and the netlist | `crustose.kicad_sch`, `library.kicad_sym`, `tools/build/sch/` |
 | `footprints.sh` | Drawn footprints (`gen/fp_*.py`) and simple VRML models (`pcb/gen3d.py`) | `customs.pretty/`, `3d/` |
-| `pcb.sh place` | Placed, unrouted board; lists courtyard, edge and hole problems | `tools/build/try.*` |
-| `pcb.sh post` | Board with the stored placement and routing (`pcb/crustose.ses`), then patches, stitching, DRC, finalize | `crustose.kicad_pcb`, `crustose.kicad_pro` |
-| `pcb.sh route` | Full autoroute with Freerouting, then everything `post` does | also `pcb/crustose.ses` |
+| `pcb.sh place` | Placed, unrouted board; lists courtyard, edge and hole problems | `tools/build/placed.*` |
+| `pcb.sh route` | Routes from scratch, then everything `post` does. A few minutes | also `pcb/routes.txt` |
+| `pcb.sh post` | Board with the stored routing (`pcb/routes.txt`), pours, silk, stitching, DRC, finalize | `crustose.kicad_pcb`, `crustose.kicad_pro` |
 | `fab.sh` | Gerbers, drill files, assembly PDF, JLC BOM and CPL; full-assembly BOM/CPL with manufacturer part numbers (`pcb/mpn.json`) for other assemblers | `fab/`, `fab/pcbway/` |
 | `render.sh` | 3D renders | `fab/render-*.png` |
 
@@ -25,34 +25,29 @@ Order: `sch.sh` → `pcb.sh post` (or `route`) → `fab.sh` → `render.sh`.
 
 ## Board pipeline (`pcb/`)
 
-1. `build.py`: footprints and nets from the netlist, outline, and placement
-   from `place.py`. `PLACE` is fixed positions, `NEAR` puts a part by a pin,
-   and `ROWS` lines passives up along the RP2350's sides. It also lays the
-   fixed copper: GND vias under the chips, the inner planes, and the RP2350
-   core regulator copper copied from Raspberry Pi's minimal design.
-2. `dsn.py` + `dsnfix.py`: Specctra export for Freerouting, plus edge and
-   hole keepouts, the regulator keepouts and fixed (protected) pre-routed
-   copper.
-3. Freerouting 2.6.0 (`route` only): `java` on the PATH, and
-   `FREEROUTING=/path/to/freerouting-2.6.0-executable.jar`.
-4. `ses.py`: imports the session. **The SES stores placement as well as
-   routes**, so moving a part in `place.py` only takes effect after a
-   `route`, or after editing its `place` line in `crustose.ses` (0.1 µm
-   units, y negated). Also adds the outer GND pours, and places the silk
-   labels and references (`silk.py`).
-5. `patch.py`: hand fixes after routing: the USB D+/D− pair side by side
-   (`TWEAKS`), solid GND pads, via nudges for hole clearance.
-6. `stitch.py`: extra power vias, GND vias for pour islands, and edge
-   stitching.
-7. DRC, then `finalize.py`: inserts the JLC 4-layer stackup
+1. `build.py`: footprints and nets from the netlist, the outline, and
+   everything in `place.py`: each part's position, the power pours and their
+   vias, and the USB pair. It also lays the vias under the chips, the inner
+   planes, and the RP2350 core regulator copper copied from Raspberry Pi's
+   minimal design.
+2. `prep.py` (`route` only): describes the placed board as text for the
+   router: obstacles, holes, keepouts, and what still needs connecting.
+3. `router/` (`route` only): a small Rust program with no dependencies. It
+   routes everything, lets connections fight over space, and raises the
+   price of contested spots until nothing clashes, then re-routes each net
+   for fewer bends and vias. The layout rules are at the
+   top of `router/src/main.rs`. Same input, same output.
+4. `finish.py`: adds the routes, the outer GND pours, the silk labels and
+   references (`silk.py`), and GND stitching.
+5. DRC and `audit.py` (vias at pads, corners, junctions, unpaired signal
+   vias), then `finalize.py`: inserts the JLC 4-layer stackup
    (`stackup.txt`) and writes the board and project into the repo.
    `models.py` points footprints at their 3D models.
 
-Freerouting is not deterministic. After a `route`, check that `patch.py`
-printed `tweak ... ok` for each tweak. A `SKIPPED` tweak was written for
-segments of the previous routing: redo it by hand. `post` starting from a
-fresh build can also differ from the committed board by a few stitching
-vias, because zone fill order follows the new UUIDs.
+`routes.txt` belongs to one placement: after moving a part, run `route`.
+If the router ends with clashes, it names the nets; make room in `place.py`.
+`WHY=1` prints where each clash is. `PASSES=120` or `ROUTER="50 1.5"` (price
+cap, history step) try other settings; they can also give shorter routes.
 
 ## Renders
 
@@ -67,11 +62,12 @@ KICAD3D=/usr/share/kicad/3dmodels sh tools/render.sh
 ## Power-path simulation
 
 `tools/sim/powerpath.cir` is an ngspice model of the USB / battery power
-path (D1, D3, D4, Q3, TP4056, XC6206 and a constant-power load).
+path (D1, D3, D4, D8, Q3, TP4056, XC6206 and a constant-power load).
+`reversed.py` models a cell put in backwards, with and without USB.
 `run.py` runs the cases behind [docs/review.md](../docs/review.md) and
 prints them as markdown; needs `ngspice` on the PATH (Arch: `pacman -S
 ngspice`). Takes about a minute.
 
 ```sh
-python3 tools/sim/run.py > tools/sim/results.md
+(python3 tools/sim/run.py; python3 tools/sim/reversed.py) > tools/sim/results.md
 ```

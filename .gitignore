@@ -10,3 +10,4 @@
 *_missing3Dmodels.txt
 *.FC{Bak,Std}
 *.kicad_prl
+tools/pcb/router/target/

@@ -92,17 +92,19 @@ def fab(b):
     print('fab refs tidied; added', added)
 
 FRONT = [  # (anchor footprints, label, preferred (x, y, angle) or None to search around the anchors)
-    (('J1',), 'USB AUDIO', None),
-    (('U7',), 'OPTICAL IN', None),
-    (('J2',), 'USB POWER', 'left-top'),        # beside the port, along the top edge
-    (('U5', 'J4'), 'AUDIO OUT', 'between'),    # one label for both outputs, between them
+    (('J1',), 'USB AUDIO', (104.75, 124.6, 0)),
+    (('U7',), 'OPTICAL IN', (114.75, 105.3, 90)),
+    (('J2',), 'USB POWER', 'right-top'),       # beside the port, along the top edge
+    (('U5', 'J4'), 'AUDIO OUT', (190.4, 113.38, 0)),    # one label for both outputs, between them
     (('SW2',), 'USER', None),
     (('LED1',), 'LOW BATT', None),
-    (('SW1',), 'BOOT', None),
+    (('SW1',), 'BOOT', (122.75, 107.15, 0)),
+    (('SW3',), 'RESET', (128.8, 107.15, 0)),
+    (('J3',), 'DEBUG', (138.85, 117.37, 0)),
     (('LED2',), '! POLA\nRITY !', (106.7, 132.4, 0)),   # beside the cell-reversed LED: between H1 and the holder body, over the + tab's tracks (checked by hand)
 ]
 PINS = {'/SWCLK': 'CLK', '/SWDIO': 'DIO', '/RUN': 'RUN', '/UART_TX': 'TX', '/UART_RX': 'RX', 'GND': 'GND', '+3V3': '3V3'}
-CELL = [('+', 102.0, 143.2), ('-', 194.0, 144.4)]   # big polarity marks just past the holder's pad ends, below them
+CELL = [('+', 106.6, 143.6), ('-', 194.0, 144.4)]   # big polarity marks just past the holder's pad ends, below them
 BACK = [  # (y, size, text), centred on the holder area
     (131.0, 2.5, 'crustose'),
     (134.6, 1.0, 'USB sound card with an optical S/PDIF output.'),
@@ -126,6 +128,8 @@ def mktext(b, text, layer, size=1.0, knockout=True, angle=0, h=None):
 def tbox(t):
     r = R(t.GetBoundingBox())
     return (r[0] + SHRINK, r[1] + SHRINK, r[2] - SHRINK, r[3] - SHRINK) if t.IsKnockout() else r
+def ink(t):   # plain text: KiCad's box is roomier than the strokes
+    r = R(t.GetBoundingBox()); return (r[0] + 0.25, r[1] + 0.25, r[2] - 0.25, r[3] - 0.25)
 def labels(b):
     mm = pcbnew.FromMM; P = lambda x, y: pcbnew.VECTOR2I(mm(x), mm(y))
     edge = R(b.GetBoardEdgesBoundingBox())
@@ -144,22 +148,24 @@ def labels(b):
             else:
                 c = f.GetCourtyard(pcbnew.F_CrtYd)
                 if c.OutlineCount(): obst.append(R(c.BBox()))
-    for t in b.GetTracks():
-        if t.GetClass() == 'PCB_VIA': obst.append(R(t.GetBoundingBox()))
+    vias = [R(t.GetBoundingBox()) for t in b.GetTracks() if t.GetClass() == 'PCB_VIA']   # tented, but text reads better beside them
     def inb(r): return r[0] >= edge[0] + 0.5 and r[1] >= edge[1] + 0.5 and r[2] <= edge[2] - 0.5 and r[3] <= edge[3] - 0.5
-    def free(r, ignore=()): return inb(r) and not any(ov(r, o, 0.15) for o in obst if o not in ignore)
+    def free(r, on_vias=False): return inb(r) and not any(ov(r, o, 0.15) for o in obst) and (on_vias or not any(ov(r, o) for o in vias))
     def crt(ref):
         f = b.FindFootprintByReference(ref); c = f.GetCourtyard(pcbnew.F_CrtYd)
         return R(c.BBox()) if c.OutlineCount() else R(f.GetBoundingBox(False))
     miss = []
-    # debug header: pin names above the pins, DEBUG above them
-    j3 = b.FindFootprintByReference('J3'); jb = crt('J3'); top = jb[1] - 0.3; top_pins = top
+    # debug header: a name beside each pin, on the left where there is room
+    j3 = b.FindFootprintByReference('J3')
     for p in j3.Pads():
-        t = mktext(b, PINS.get(p.GetNetname(), p.GetNumber()), pcbnew.F_SilkS, knockout=False, angle=90, h=pcbnew.GR_TEXT_H_ALIGN_LEFT)
-        t.SetPosition(P(pcbnew.ToMM(p.GetPosition().x), top)); b.Add(t); r = tbox(t); obst.append(r)
-        top_pins = min(top_pins, r[1])
-    t = mktext(b, 'DEBUG', pcbnew.F_SilkS)
-    t.SetPosition(P((jb[0] + jb[2]) / 2, top_pins - 0.4 - 0.7)); b.Add(t); obst.append(tbox(t))
+        x, y = pcbnew.ToMM(p.GetPosition().x), pcbnew.ToMM(p.GetPosition().y)
+        t = mktext(b, PINS[p.GetNetname()], pcbnew.F_SilkS, knockout=False); t.SetPosition(P(0, 0)); r = ink(t); hw = (r[2] - r[0]) / 2
+        for ok_via, dx, dy in [(v, k * (1.56 + hw + 0.05 * i), -0.05 * j) for k in (-1, 1) for v in (False, True) for j in range(4) for i in range(8)]:
+            t.SetPosition(P(x + dx, y + dy))
+            if free(ink(t), ok_via): break
+            if DEBUG == t.GetText(): print(dx, dy, ink(t), [o for o in obst if ov(ink(t), o, 0.15)])
+        else: miss.append(t.GetText())
+        obst.append(ink(t)); b.Add(t)
     for refs, text, how in FRONT:
         bs = [crt(r) for r in refs]
         cb = (min(x[0] for x in bs), min(x[1] for x in bs), max(x[2] for x in bs), max(x[3] for x in bs))
@@ -169,22 +175,19 @@ def labels(b):
         cand = []
         if isinstance(how, tuple):   # fixed by hand
             t.SetTextAngleDegrees(how[2]); t.SetPosition(P(how[0], how[1])); obst.append(tbox(t)); b.Add(t); continue
-        if how == 'left-top':      # horizontal, right end just left of the anchor, as near the top edge as fits
-            cand = [(cb[0] - 0.3 - hw - k * 0.2, edge[1] + 0.5 + hh + j * 0.1, 0) for j in range(30) for k in range(10)]
-        elif how == 'between':     # vertical, in the gap between two stacked anchors' bodies, nearest the edge
-            g0, g1 = bs[0][3], bs[1][1]
-            cand = [(x, (bs[0][3] + bs[1][3]) / 2 + j * 0.2, 90) for x in [cb[2] - 0.5 - hh - 0.2 * i for i in range(80)] for j in (0, -1, 1, -2, 2, -3, 3, -4, 4)]
+        if how == 'right-top':     # horizontal, just right of the anchor, as near the top edge as fits
+            cand = [(cb[2] + 0.3 + hw + k * 0.2, edge[1] + 0.5 + hh + j * 0.1, 0) for j in range(30) for k in range(10)]
         for d in [0.1 * i for i in range(50)]:   # gap from the anchors' courtyard to the label's edge
             for k in (0, -1, 1, -2, 2, -3, 3, -4, 4, -6, 6):
                 cand += [(cx + k, cb[1] - d - hh, 0), (cx + k, cb[3] + d + hh, 0), (cb[0] - d - hh, cy + k, 90), (cb[2] + d + hh, cy + k, 90),
                          (cb[2] + d + hw, cy + k * 0.25, 0), (cb[0] - d - hw, cy + k * 0.25, 0)]
-        mine = set(bs) if how == 'between' else set()   # 'between' sits beside both courtyards' bodies
-        nfix = len(cand) - 50 * 11 * 6   # hand-ordered candidates come first; the generic ring after them
+        ring = cand[-50 * 11 * 6:]; cand += ring   # tried twice, see below
+        nfix = len(cand) - 2 * len(ring)   # hand-ordered candidates come first; the generic ring after them
         best = None
         for i, (x, y, a) in enumerate(cand):
-            if best and i >= nfix and best[0] < 0: break   # a hand-ordered spot fitted
+            if best and (best[0] < 0 or i == len(cand) - len(ring)): break   # a hand-ordered spot, or one clear of vias
             t.SetTextAngleDegrees(a); t.SetPosition(P(x, y)); r = tbox(t)
-            if not free(r, mine): continue
+            if not free(r, i >= len(cand) - len(ring)): continue   # second time round, over tented vias if need be
             key = -1 if i < nfix else bdist(r, cb)   # generic ring: the free spot nearest the part wins
             if best is None or key < best[0]: best = (key, x, y, a)
             if i < nfix: break

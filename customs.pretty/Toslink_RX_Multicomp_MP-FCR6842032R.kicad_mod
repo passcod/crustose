@@ -3,7 +3,7 @@
 	(generator "pcbnew")
 	(generator_version "10.0")
 	(layer "F.Cu")
-	(descr "Multicomp Pro MP-FCR6842032R TOSLINK receiver jack, through-hole, right angle (element14 3958909; Cliff FCR6842032R). From the Cliff datasheet v1.1 dated 24-05-2021, page 2: three pins at 2.54 mm pitch; two locating pegs 7.6 mm apart, centred on pin 2 and 3.75 mm from the pin row towards the opening; body 9.5 mm wide, its face 4.7 mm beyond the pegs, port collar a further 2.3 mm, 13.6 mm deep overall. Same pin and peg layout as the MP-FCR6842031T transmitter (pegs 7.62 mm there), so the same holes are used: 0.8 mm pin holes, 2.65 mm peg holes. Pins read 3-2-1 left to right looking into the jack: with the opening towards -Y (up), pin 1 is at -X. Pin 1 Vout, 2 GND, 3 Vcc.")
+	(descr "Multicomp Pro MP-FCR6842032R TOSLINK receiver jack, through-hole, right angle (element14 3958909; Cliff FCR6842032R). From the Cliff datasheet v1.1 dated 24-05-2021, page 2: three pins at 2.54 mm pitch; two locating pegs 7.6 mm apart, centred on pin 2 and 3.75 mm from the pin row towards the opening; main body 11.5 mm wide, its face 4.7 mm beyond the pegs, port collar 9.5 mm wide and a further 2.3 mm, 13.6 mm deep overall. Same pin and peg layout as the MP-FCR6842031T transmitter (pegs 7.62 mm there), so the same holes are used: 0.8 mm pin holes, 2.65 mm peg holes. Pins read 3-2-1 left to right looking into the jack: with the opening towards -Y (up), pin 1 is at -X. Pin 1 Vout, 2 GND, 3 Vcc.")
 	(tags "toslink optical spdif receiver MP-FCR6842032R")
 	(property "Reference" "U**"
 		(at 0 4.35 0)
@@ -54,8 +54,8 @@
 	(attr through_hole)
 	(duplicate_pad_numbers_are_jumpers no)
 	(fp_line
-		(start -4.75 -8.45)
-		(end 4.75 -8.45)
+		(start -5.75 -8.45)
+		(end 5.75 -8.45)
 		(stroke
 			(width 0.1)
 			(type solid)
@@ -64,8 +64,8 @@
 		(uuid "92e52ec1-0d18-5c2b-9e3b-dc5fd5768b97")
 	)
 	(fp_line
-		(start 4.75 -8.45)
-		(end 4.75 2.85)
+		(start 5.75 -8.45)
+		(end 5.75 2.85)
 		(stroke
 			(width 0.1)
 			(type solid)
@@ -74,8 +74,8 @@
 		(uuid "b3047170-4036-5304-89e4-2a3c93c65e65")
 	)
 	(fp_line
-		(start 4.75 2.85)
-		(end -4.75 2.85)
+		(start 5.75 2.85)
+		(end -5.75 2.85)
 		(stroke
 			(width 0.1)
 			(type solid)
@@ -84,8 +84,8 @@
 		(uuid "d2e832d3-2832-55c4-86e6-0a807b4dd5e5")
 	)
 	(fp_line
-		(start -4.75 2.85)
-		(end -4.75 -8.45)
+		(start -5.75 2.85)
+		(end -5.75 -8.45)
 		(stroke
 			(width 0.1)
 			(type solid)
@@ -94,8 +94,8 @@
 		(uuid "2dcb5cff-8c7d-5304-9928-3132e27e0a27")
 	)
 	(fp_line
-		(start -4.1 -10.75)
-		(end 4.1 -10.75)
+		(start -4.75 -10.75)
+		(end 4.75 -10.75)
 		(stroke
 			(width 0.1)
 			(type solid)
@@ -104,8 +104,8 @@
 		(uuid "fd0d6053-1fe0-5322-a624-39a5615afbc0")
 	)
 	(fp_line
-		(start 4.1 -10.75)
-		(end 4.1 -8.45)
+		(start 4.75 -10.75)
+		(end 4.75 -8.45)
 		(stroke
 			(width 0.1)
 			(type solid)
@@ -114,8 +114,8 @@
 		(uuid "6825392a-ed44-5dc2-b4ef-76fcb938a47b")
 	)
 	(fp_line
-		(start 4.1 -8.45)
-		(end -4.1 -8.45)
+		(start 4.75 -8.45)
+		(end -4.75 -8.45)
 		(stroke
 			(width 0.1)
 			(type solid)
@@ -124,8 +124,8 @@
 		(uuid "54f87b13-af85-5afa-b5c0-0010ce712447")
 	)
 	(fp_line
-		(start -4.1 -8.45)
-		(end -4.1 -10.75)
+		(start -4.75 -8.45)
+		(end -4.75 -10.75)
 		(stroke
 			(width 0.1)
 			(type solid)
@@ -134,8 +134,8 @@
 		(uuid "55c28197-7cfb-5bab-97df-de0889f918d1")
 	)
 	(fp_line
-		(start -4.75 -7.45)
-		(end -3.75 -8.45)
+		(start -5.75 -7.45)
+		(end -4.75 -8.45)
 		(stroke
 			(width 0.1)
 			(type solid)
@@ -144,8 +144,8 @@
 		(uuid "2d8852df-e51a-5d6b-8dd0-09d01b89ea1e")
 	)
 	(fp_line
-		(start -4.86 -8.56)
-		(end -4.86 -5.35)
+		(start -5.86 -8.56)
+		(end -5.86 2.96)
 		(stroke
 			(width 0.12)
 			(type solid)
@@ -154,8 +154,8 @@
 		(uuid "205b8ab3-b122-59fc-a521-961dfb3f910e")
 	)
 	(fp_line
-		(start -4.86 -2.15)
-		(end -4.86 2.96)
+		(start 5.86 -8.56)
+		(end 5.86 2.96)
 		(stroke
 			(width 0.12)
 			(type solid)
@@ -164,8 +164,8 @@
 		(uuid "c7ce89d8-4e66-5ef6-afaa-1b85c8cf2018")
 	)
 	(fp_line
-		(start 4.86 -8.56)
-		(end 4.86 -5.35)
+		(start -5.86 2.96)
+		(end 5.86 2.96)
 		(stroke
 			(width 0.12)
 			(type solid)
@@ -174,8 +174,8 @@
 		(uuid "978c1df0-37e2-5a1c-9114-fa0cbdff1bd7")
 	)
 	(fp_line
-		(start 4.86 -2.15)
-		(end 4.86 2.96)
+		(start -5.86 -8.56)
+		(end -4.9 -8.56)
 		(stroke
 			(width 0.12)
 			(type solid)
@@ -184,8 +184,8 @@
 		(uuid "9c878ae1-6905-5999-915c-eb9a3c211130")
 	)
 	(fp_line
-		(start -4.86 2.96)
-		(end 4.86 2.96)
+		(start 5.86 -8.56)
+		(end 4.9 -8.56)
 		(stroke
 			(width 0.12)
 			(type solid)
@@ -194,8 +194,8 @@
 		(uuid "8a80a8fb-57eb-5ad1-9169-dfea2fbfab38")
 	)
 	(fp_line
-		(start -4.86 -8.56)
-		(end 4.86 -8.56)
+		(start -6.2 0)
+		(end -6 0)
 		(stroke
 			(width 0.12)
 			(type solid)
@@ -204,18 +204,18 @@
 		(uuid "0ec419d6-9757-5e57-87b1-7e9e7e40c1ef")
 	)
 	(fp_line
-		(start -5.35 0)
-		(end -5.05 0)
+		(start -6 -11)
+		(end 6 -11)
 		(stroke
-			(width 0.12)
+			(width 0.05)
 			(type solid)
 		)
-		(layer "F.SilkS")
+		(layer "F.CrtYd")
 		(uuid "a11f39f9-2afd-5917-a67d-5dcbec6e6ae2")
 	)
 	(fp_line
-		(start -5 -11)
-		(end 5 -11)
+		(start 6 -11)
+		(end 6 3.1)
 		(stroke
 			(width 0.05)
 			(type solid)
@@ -224,8 +224,8 @@
 		(uuid "e88165b0-e276-5219-9f85-9cc611c98c2d")
 	)
 	(fp_line
-		(start 5 -11)
-		(end 5 3.1)
+		(start 6 3.1)
+		(end -6 3.1)
 		(stroke
 			(width 0.05)
 			(type solid)
@@ -234,24 +234,14 @@
 		(uuid "8632cbe2-dd09-561b-8f6f-c0818ed5414b")
 	)
 	(fp_line
-		(start 5 3.1)
-		(end -5 3.1)
+		(start -6 3.1)
+		(end -6 -11)
 		(stroke
 			(width 0.05)
 			(type solid)
 		)
 		(layer "F.CrtYd")
 		(uuid "e0f93806-3382-5e8b-ae2b-f2ca07f0b2ce")
-	)
-	(fp_line
-		(start -5 3.1)
-		(end -5 -11)
-		(stroke
-			(width 0.05)
-			(type solid)
-		)
-		(layer "F.CrtYd")
-		(uuid "8bb40f9b-d5d2-5d5a-8413-b3441d2ba7b8")
 	)
 	(fp_text user "${REFERENCE}"
 		(at 0 1.8 0)

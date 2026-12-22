@@ -100,14 +100,14 @@
 	(pad "1" smd roundrect
 		(at -0.7 0)
 		(size 0.7 1.7)
-		(layers "F.Cu" "F.Mask")
+		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.1)
 		(uuid "81bd8fbb-1dd3-581f-b218-f7277b5e9559")
 	)
 	(pad "2" smd roundrect
 		(at 0.7 0)
 		(size 0.7 1.7)
-		(layers "F.Cu" "F.Mask")
+		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.1)
 		(uuid "86e41894-c355-5500-990a-d531b38fbdf7")
 	)

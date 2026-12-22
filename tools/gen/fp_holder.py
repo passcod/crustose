@@ -33,7 +33,7 @@ rect(-CX - c, -BY - c, CX + c, BY + c, 'F.CrtYd', 0.05)
 text('${REFERENCE}', 0, 0, 'F.Fab', 2)
 pads = []
 for n, x in (('1', PX + EXT / 2), ('2', -PX - EXT / 2)):
-    pads.append(f'\t(pad "{n}" smd rect\n\t\t(at {x:g} 0)\n\t\t(size {PW + EXT:g} {PH:g})\n\t\t(layers "F.Cu" "F.Mask" "F.Paste")\n\t\t(uuid "{u("p", n)}")\n\t)')
+    pads.append(f'\t(pad "{n}" smd rect\n\t\t(at {x:g} 0)\n\t\t(size {PW + EXT:g} {PH:g})\n\t\t(layers "F.Cu" "F.Mask")\n\t\t(uuid "{u("p", n)}")\n\t)')
 for j, y in enumerate((HY,)):
     pads.append(f'\t(pad "" np_thru_hole circle\n\t\t(at {HX:g} {y:g})\n\t\t(size {HD:g} {HD:g})\n\t\t(drill {HD:g})\n\t\t(layers "*.Cu" "*.Mask")\n\t\t(uuid "{u("h", j)}")\n\t)')
 def prop(k, v, x, y, layer, hide=False, size=1):
@@ -41,7 +41,7 @@ def prop(k, v, x, y, layer, hide=False, size=1):
     return f'\t(property "{k}" "{v}"\n\t\t(at {x:g} {y:g} 0)\n\t\t(layer "{layer}"){h}\n\t\t(uuid "{u("prop", k)}")\n\t\t(effects\n\t\t\t(font\n\t\t\t\t(size {size:g} {size:g})\n\t\t\t\t(thickness {size*0.15:g})\n\t\t\t)\n\t\t)\n\t)'
 descr = ('MYOUNG BH-18650-B1BA002 single 18650 holder, surface mount, LCSC C2988620. '
          'From the MYOUNG drawing WD-CP-0088 (2018-11-14), PCB layout diagram: two 7.77 x 7.35 mm pads, 79.26 mm apart centre to centre, each lengthened 1.3 mm outward for hand soldering; '
-         'one 2.40 mm locating hole 35.84 mm from the centre towards the + end and 8 mm off the pad axis. '
+         'no paste openings, as it is soldered by hand; one 2.40 mm locating hole 35.84 mm from the centre towards the + end and 8 mm off the pad axis. '
          'The layout is captioned Bottom View, but it agrees with the holder top view on the same sheet (- left, + right, peg circle '
          'below the axis at the + end), so it is used as drawn, seen from the top: hole at (+35.84, +8), + at pad 1. Housing 77.05 x 20.65 mm, contacts 86.03 mm overall, 14.86 mm tall.')
 out = [f'(footprint "{name}"\n\t(version 20260206)\n\t(generator "pcbnew")\n\t(generator_version "10.0")\n\t(layer "F.Cu")',

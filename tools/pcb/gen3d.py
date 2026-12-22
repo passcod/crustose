@@ -44,12 +44,15 @@ def holder(path):
     w.cyl('x', (0, cz), 9.16, -32.6, -32.4, METAL, 48)
     w.save(path)
 def toslink(path, rx):
-    w = W(); rear = 2.85 if rx else 5.05; H = 10.7
-    w.box(-4.75, -8.45, 4.75, rear, 0, H, BLACK)
-    if rx: w.box(-4.1, -10.75, 4.1, -8.45, 1.6, 9.8, BLACK)        # port collar
-    fy = -10.75 if rx else -8.45
-    w.box(-2.6, fy - 0.05, 2.6, fy, 3.2, 8.4, DARK)                 # square port opening
-    w.cyl('y', (0, 5.8), 1.0, fy - 0.08, fy - 0.05, RED if not rx else DARK, 16)
+    """11.5 wide and tall, 9.5 collar 2.3 proud, screw ear to 19.5; both jacks share the moulding."""
+    w = W(); rear = 2.85 if rx else 2.75; fy = -10.75
+    w.box(-5.75, -8.45, 5.75, rear, 0, 11.5, BLACK)
+    w.box(-4.75, fy, 4.75, -8.45, 1.9, 10.1, BLACK)                 # port collar
+    w.box(-2.6, fy - 0.05, 2.6, fy, 3.4, 8.6, DARK)                 # square port opening
+    w.cyl('y', (0, 6.0), 1.0, fy - 0.08, fy - 0.05, RED if not rx else DARK, 16)
+    w.box(-2.6, -7.4, 2.6, -1.2, 11.5, 16.0, BLACK)                 # ear and its screw hole
+    w.cyl('y', (0, 16.0), 3.5, -8.4, -0.3, BLACK, 32)
+    w.cyl('y', (0, 16.0), 1.2, -8.45, -8.4, DARK, 16)
     w.save(path)
 def rca(path):
     w = W(); az = 6.5
