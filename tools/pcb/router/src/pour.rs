@@ -12,6 +12,7 @@ use std::collections::BinaryHeap;
 const H: f64 = 0.5; // cell size, mm
 const PITCH: f64 = 3.0; // stitching vias; twice that where a net carries no current
 const NEAR: f64 = 1.6; // the same, beside an SMD pad that current changes layer at
+const ROW: f64 = 1.2; // the same, in the straight style's columns
 const AMPS: f64 = 1.5; // through one of those vias
 const LAP: usize = 2; // cells that an outline reaches under what is cut out of it
 
@@ -22,7 +23,7 @@ pub struct Shape { pub net: u16, pub layers: u8, pub q: Vec<P>, pub clr: f64, pu
 pub enum Kind { Smd, Hole, Contact, Track, Bar, Tap } // Bar: nothing but the net's own copper, not even in the outline
 pub struct Flow { pub net: u16, pub amps: f64, pub weight: f64, pub a: P, pub b: P }
 #[derive(Default)]
-pub struct Input { pub nets: Vec<u16>, pub shapes: Vec<Shape>, pub flows: Vec<Flow> }
+pub struct Input { pub nets: Vec<u16>, pub sides: Vec<u8>, pub straight: Option<f64>, pub mirror: Option<(f64, Vec<(u16, u16)>)>, pub shapes: Vec<Shape>, pub flows: Vec<Flow> }
 pub struct Outline { pub net: u16, pub l: usize, pub rank: usize, pub outer: Vec<P>, pub holes: Vec<Vec<P>> }
 
 pub struct Pours {
@@ -36,6 +37,8 @@ pub struct Pours {
     pub lab: Vec<u16>,
     pub heat: Vec<f64>, // [cell + n * layer] watts lost
     guess: Vec<Vec<f64>>,
+    tile: Vec<u16>,  // [cell] straight style: whose zone this is, on both layers; empty otherwise
+    still: Vec<bool>, // [cell] part of a sense channel: not to be moved
 }
 
 fn shape_d(p: P, q: &[P]) -> f64 { match q.len() { 1 => (p.0 - q[0].0).hypot(p.1 - q[0].1), 2 => seg_d(p, q[0], q[1]), _ => poly_d(p, q) } }
@@ -46,7 +49,7 @@ impl Pours {
         let g = Grid { nx: ((bb.2 - bb.0) / H).round() as usize + 1, ny: ((bb.3 - bb.1) / H).round() as usize + 1, x0: bb.0, y0: bb.1, h: H };
         let n = g.n();
         let mut s = Pours { allow: vec![0; 2 * n], hard: vec![false; 2 * n], core: vec![0; 2 * n], solid: vec![false; 2 * n], hole: vec![false; n], want: vec![false; 2 * n],
-            lab: vec![0; 2 * n], heat: vec![0.0; 2 * n], guess: vec![vec![0.0; 2 * n]; inp.flows.len()], g };
+            lab: vec![0; 2 * n], heat: vec![0.0; 2 * n], guess: vec![vec![0.0; 2 * n]; inp.flows.len()], tile: vec![], still: vec![], g };
         for i in 0..n { if crate::rim_d(s.g.pos(i), outline) < edge { s.allow[i] = MULTI; s.allow[i + n] = MULTI } }
         for sh in &inp.shapes { s.block(sh) }
         // a net's own pads win over a neighbour's clearance only where they really are
@@ -303,10 +306,156 @@ impl Pours {
         let whole = |k: usize| self.lab[k] == net && self.beside(k).count() == 4;
         (0..2 * n).filter(|&k| { let i = k % n; i % self.g.nx % 2 == 0 && i / self.g.nx % 2 == 0 && whole(k) && self.beside(k).all(|j| whole(j) && self.beside(j).all(|m| self.lab[m] == net)) }).map(|k| (k / n, self.g.pos(k % n))).collect()
     }
+    // --- straight style: every net's zone is made of rectangles, the same on both layers, and each corner has its price
+
+    /// Cut the board in two, and each part again, where that keeps the nets' pads apart and leaves them the most room.
+    pub fn start_straight(&mut self, inp: &Input) {
+        let (nx, ny, n) = (self.g.nx, self.g.ny, self.g.n());
+        self.tile = vec![0; n];
+        self.still = vec![false; n];
+        let core = |i: usize| if self.core[i] != 0 { self.core[i] } else { self.core[i + n] };
+        let mut todo = vec![(0, 0, nx, ny)];
+        let mut tile = self.tile.clone();
+        while let Some((x0, y0, x1, y1)) = todo.pop() {
+            let mut boxes: Vec<(u16, [usize; 4])> = vec![];
+            for y in y0..y1 { for x in x0..x1 {
+                let c = core(y * nx + x);
+                if c == 0 { continue }
+                match boxes.iter_mut().find(|b| b.0 == c) {
+                    Some((_, b)) => *b = [b[0].min(x), b[1].min(y), b[2].max(x), b[3].max(y)],
+                    None => boxes.push((c, [x, y, x, y])),
+                }
+            } }
+            if boxes.len() < 2 { let v = boxes.first().map_or(inp.nets[0], |b| b.0); for y in y0..y1 { for x in x0..x1 { tile[y * nx + x] = v } } continue }
+            // (nets cut, -room, along y?, where)
+            let mut best: Option<(usize, i64, bool, usize)> = None;
+            for along_y in [true, false] {
+                let (a, z) = if along_y { (y0, y1) } else { (x0, x1) };
+                let k = along_y as usize;
+                for c in a + 1..z {
+                    let cut = boxes.iter().filter(|(_, b)| b[k] < c && b[k + 2] >= c).count();
+                    let (lo, hi) = (boxes.iter().filter(|(_, b)| b[k + 2] < c).map(|(_, b)| b[k + 2]).max(), boxes.iter().filter(|(_, b)| b[k] >= c).map(|(_, b)| b[k]).min());
+                    if let (Some(lo), Some(hi)) = (lo, hi) { let t = (cut, -((c - lo).min(hi + 1 - c) as i64), along_y, c); if best.map_or(true, |b| (t.0, t.1) < (b.0, b.1)) { best = Some(t) } }
+                }
+            }
+            let Some((_, _, along_y, c)) = best else { println!("pours: pads too mixed up for straight zones"); break };
+            if along_y { todo.push((x0, y0, x1, c)); todo.push((x0, c, x1, y1)) } else { todo.push((x0, y0, c, y1)); todo.push((c, y0, x1, y1)) }
+        }
+        // a sense channel: from between a net tie's force pads straight to the nearest zone without current
+        let quiet = |t: u16| !inp.flows.iter().any(|f| f.net == t);
+        for gap in inp.shapes.iter().filter(|s| s.kind == Kind::Bar && s.net == 0) {
+            let b = bbox(&gap.q);
+            let (a, z) = (self.g.at((b.0 - H, b.1 - H)), self.g.at((b.2 + H, b.3 + H)));
+            let (x0, y0, x1, y1) = (a % nx, a / nx, z % nx, z / nx);
+            let (mx, my) = ((x0 + x1) / 2, (y0 + y1) / 2);
+            let far = |m: usize, step: &dyn Fn(usize) -> Option<usize>| (0..m).find(|&d| step(d).map_or(false, |i| quiet(tile[i])));
+            let ways = [far(ny, &|d| (my + d < ny).then(|| (my + d) * nx + mx)), far(ny, &|d| my.checked_sub(d).map(|y| y * nx + mx)), far(nx, &|d| (mx + d < nx).then(|| my * nx + mx + d)), far(nx, &|d| mx.checked_sub(d).map(|x| my * nx + x))];
+            let Some((w, d)) = ways.iter().enumerate().filter_map(|(w, d)| d.map(|d| (w, d))).min_by_key(|w| w.1) else { continue };
+            let (to, r) = match w { 0 => ((my + d) * nx + mx, (x0, y0, x1, my + d)), 1 => ((my - d) * nx + mx, (x0, my - d, x1, y1)), 2 => (my * nx + mx + d, (x0, y0, mx + d, y1)), _ => (my * nx + mx - d, (mx - d, y0, x1, y1)) };
+            let net = tile[to];
+            for y in r.1..=r.3 { for x in r.0..=r.2 { let i = y * nx + x; tile[i] = net; self.still[i] = true } }
+        }
+        self.tile = tile;
+        self.lay(inp);
+    }
+    /// Copper from the zones: all that is not taken by something else.
+    fn lay(&mut self, inp: &Input) {
+        let n = self.g.n();
+        for k in 0..2 * n {
+            let t = self.tile[k % n];
+            let there = inp.nets.iter().position(|&x| x == t).map_or(false, |p| inp.sides[p] & (1 << (k / n)) != 0);
+            self.lab[k] = if self.core[k] != 0 { self.core[k] } else if there && self.may(k, t) { t } else { 0 };
+        }
+    }
+    /// Places where the zones' borders are not one straight line.
+    fn corners(&self, t: &[u16]) -> usize {
+        let nx = self.g.nx;
+        (1..self.g.ny).map(|y| (1..nx).filter(|&x| { let i = y * nx + x; let (a, b, c, d) = (t[i - nx - 1], t[i - nx], t[i - 1], t[i]); !(a == b && c == d || a == c && b == d) }).count()).sum()
+    }
+    /// Slide whole borders, or a stretch of one, while the watts saved are worth the corners.
+    pub fn improve_straight(&mut self, inp: &Input, rounds: usize) {
+        let (nx, ny, n) = (self.g.nx, self.g.ny, self.g.n());
+        let Some(first) = self.solve(inp, None) else { println!("pours: a net is in pieces"); return };
+        let price = inp.straight.unwrap_or(0.0) * first;
+        let powered: Vec<u16> = inp.nets.iter().copied().filter(|n| inp.flows.iter().any(|f| f.net == *n)).collect();
+        let hot = self.heat.iter().filter(|h| **h > 0.0).count();
+        let plane = 0.1 * first / hot as f64; // what a cell is worth to a net without current
+        let quiet = |t: &[u16]| t.iter().filter(|x| !powered.contains(x)).count() as f64 * plane;
+        let axis = inp.mirror.as_ref().map(|m| ((m.0 - self.g.x0) / H * 2.0).round() as usize); // twice the axis, in cells
+        let twin = |t: u16| inp.mirror.as_ref().and_then(|m| m.1.iter().find_map(|&(a, b)| if a == t { Some(b) } else if b == t { Some(a) } else { None })).unwrap_or(t);
+        let mut cost = first + price * self.corners(&self.tile) as f64 - quiet(&self.tile);
+        let mut watts = first;
+        let pads: Vec<(u16, Vec<usize>)> = inp.shapes.iter().filter(|s| matches!(s.kind, Kind::Smd | Kind::Hole | Kind::Contact) && inp.nets.contains(&s.net)).map(|s| (s.net, self.cells(&s.q, H * 0.4))).collect();
+        for _ in 0..rounds {
+            // stretches of border: (cells to take, by whom), with a guess of what each saves
+            let mut c: Vec<(f64, Vec<u16>)> = vec![];
+            for flat in [true, false] {
+                let (len, lines) = if flat { (nx, ny) } else { (ny, nx) };
+                let at = |along: usize, line: usize| if flat { line * nx + along } else { along * nx + line };
+                for line in 1..lines {
+                    let mut p = 0;
+                    while p < len {
+                        let (a, b) = (self.tile[at(p, line - 1)], self.tile[at(p, line)]);
+                        let mut q = p + 1;
+                        while q < len && self.tile[at(q, line - 1)] == a && self.tile[at(q, line)] == b { q += 1 }
+                        if a != b {
+                            let marks: Vec<usize> = (p..=q).filter(|&v| v == p || v == q || (v + 2 * len - axis.filter(|_| flat).unwrap_or(0) / 2) % 4 == 0).collect();
+                            for (mi, &s) in marks.iter().enumerate() { for &e in &marks[mi + 1..] {
+                                if e - s < 8 && (s, e) != (p, q) { continue }
+                                for up in [true, false] { for d in [1usize, 2, 4, 8, 16] {
+                                    let (taker, lines) = if up { if line < d { continue } (b, line - d..line) } else { if line + d > (if flat { ny } else { nx }) { continue } (a, line..line + d) };
+                                    let mut t = self.tile.clone();
+                                    let (mut save, mut fine) = (0.0, true);
+                                    // the taker's losses along the border, spread over the new cells
+                                    let edge = if up { line } else { line - 1 };
+                                    let rate = (s..e).map(|v| self.heat[at(v, edge)] + self.heat[at(v, edge) + n]).sum::<f64>() / (e - s) as f64;
+                                    for l in lines { for v in s..e {
+                                        let i = at(v, l);
+                                        // not under another net's nuts and lugs
+                                        if self.still[i] || (0..2).any(|l| { let k = i + l * n; self.hard[k] && self.allow[k] != taker && self.tile[i] == self.allow[k] }) { fine = false; break }
+                                        save += rate - self.heat[i] - self.heat[i + n];
+                                        t[i] = taker;
+                                        if let Some(ax) = axis {
+                                            let (x, y) = (i % nx, i / nx);
+                                            if x <= ax && ax - x < nx { let j = y * nx + ax - x; if self.still[j] || (j == i && twin(taker) != taker && self.tile[i] != taker && twin(self.tile[i]) == self.tile[i]) { fine = false; break } if j != i { t[j] = twin(taker) } }
+                                        }
+                                    } if !fine { break } }
+                                    if !fine || t == self.tile { continue }
+                                    // both halves must have come out as asked
+                                    let save = save * if axis.is_some() { 2.0 } else { 1.0 } - price * (self.corners(&t) as f64 - self.corners(&self.tile) as f64) - quiet(&self.tile) + quiet(&t);
+                                    c.push((save, t));
+                                } }
+                            } }
+                        }
+                        p = q;
+                    }
+                }
+            }
+            c.sort_by(|a, b| b.0.partial_cmp(&a.0).unwrap());
+            c.dedup_by(|a, b| a.1 == b.1);
+            let was = self.tile.clone();
+            let mut better = false;
+            let mut tries = 0;
+            for (_, t) in c {
+                if tries == 16 { break }
+                self.tile = t; self.lay(inp);
+                // a border may clip a pad, but not take it out of its own net's zone
+                if pads.iter().any(|(x, c)| 10 * c.iter().filter(|&&i| self.tile[i] == *x).count() < 3 * c.len()) { continue }
+                if inp.nets.iter().any(|&x| self.whole(x).is_none()) { continue }
+                tries += 1;
+                let now = self.solve(inp, None).map(|w| (w, w + price * self.corners(&self.tile) as f64 - quiet(&self.tile)));
+                if let Some((w, k)) = now { if k < cost * 0.9995 { cost = k; watts = w; better = true; break } }
+            }
+            if !better { self.tile = was; self.lay(inp); break }
+        }
+        let _ = self.solve(inp, None);
+        println!("pours: {first:.3} W lost at the start (weighted), {watts:.3} W now, {} corners", self.corners(&self.tile));
+    }
     /// The routes are in: keep off them, and where a net without current could shield a track from behind, say so.
     pub fn tracks(&mut self, inp: &Input, tr: &[Shape], ends: &[(u16, usize, P)]) {
         let n = self.g.n();
         for sh in tr { self.block(sh) }
+        if !self.tile.is_empty() { self.lay(inp); if self.solve(inp, None).is_none() { println!("pours: a track cuts a net in two") } return }
         for sh in tr.iter().filter(|s| s.q.len() == 2 && s.layers != 3) {
             let l = 2 - sh.layers as usize; // the other side
             for i in self.cells(&sh.q, 1.5) { self.want[i + n * l] = true }
@@ -339,6 +488,18 @@ impl Pours {
             for sh in inp.shapes.iter().filter(|s| s.net == net && s.kind == Kind::Smd) {
                 let amps = inp.flows.iter().filter(|f| f.net == net && (shape_d(f.a, &sh.q) < 0.01 || shape_d(f.b, &sh.q) < 0.01)).map(|f| f.amps).fold(0.0, f64::max);
                 let mut left = (amps / AMPS).ceil() as usize;
+                if !self.tile.is_empty() { // in columns along the pad
+                    let b = bbox(&sh.q);
+                    let (w, h) = (b.2 - b.0, b.3 - b.1);
+                    let m = (w.max(h) / ROW) as i64 + 2; // one past each end
+                    for d in [1.2, 1.2 + ROW, 1.2 + 2.0 * ROW] { for side in [-1.0, 1.0] { for i in 0..=m {
+                        let (along, off) = ((i as f64 - m as f64 / 2.0) * ROW, side * (w.min(h) / 2.0 + d));
+                        let p = if h > w { ((b.0 + b.2) / 2.0 + off, (b.1 + b.3) / 2.0 + along) } else { ((b.0 + b.2) / 2.0 + along, (b.1 + b.3) / 2.0 + off) };
+                        let i = self.g.at(p);
+                        if left > 0 && self.lab[i] == net && self.both(i) && far(&out, p, ROW) && free(p, net) { out.push((net, p)); left -= 1 }
+                    } } }
+                    continue
+                }
                 for &(_, i) in &c {
                     let p = self.g.pos(i);
                     if left > 0 && shape_d(p, &sh.q) < 5.0 && far(&out, p, NEAR) && free(p, net) { out.push((net, p)); left -= 1 }
@@ -366,23 +527,30 @@ impl Pours {
         let rank = |x: u16| order.iter().position(|o| o.1 == x).unwrap();
         let mut out = vec![];
         for l in 0..2 { for &(_, net) in &order {
-            let mut on: Vec<bool> = (0..n).map(|i| self.lab[i + l * n] == net).collect();
+            let sides = inp.sides[inp.nets.iter().position(|&x| x == net).unwrap()];
+            let straight = !self.tile.is_empty();
+            // a straight zone is drawn whole; KiCad cuts out what is in it
+            let bars: Vec<&Shape> = inp.shapes.iter().filter(|s| s.kind == Kind::Bar && s.net != net && s.layers & (1 << l) != 0).collect();
+            let mut on: Vec<bool> = (0..n).map(|i| { let k = i + l * n; if straight { sides & (1 << l) != 0 && self.tile[i] == net && bars.iter().all(|s| poly_d(self.g.pos(i), &s.q) > 0.0) } else { self.lab[k] == net } }).collect();
             if !on.contains(&true) { continue }
             let open: Vec<bool> = (0..n).map(|i| { let k = i + l * n; let o = self.lab[k]; o == net || (!self.hard[k] || self.allow[k] == net) && (o == 0 || rank(o) > rank(net)) }).collect();
-            for _ in 0..LAP { let was = on.clone(); for i in 0..n { if !was[i] && open[i] && self.g.beside(i).any(|j| was[j]) { on[i] = true } } }
+            for _ in 0..if straight { 0 } else { LAP } { let was = on.clone(); for i in 0..n { if !was[i] && open[i] && self.g.beside(i).any(|j| was[j]) { on[i] = true } } }
             // gaps with nothing in them but other nets' pads and tracks are KiCad's to cut out
             let mut seen = on.clone();
-            for s in 0..n {
+            for s in (0..n).filter(|_| !straight) {
                 if seen[s] { continue }
                 let (mut st, mut all) = (vec![s], vec![]);
                 seen[s] = true;
                 while let Some(i) = st.pop() { all.push(i); for j in self.g.beside(i) { if !seen[j] { seen[j] = true; st.push(j) } } }
                 if all.iter().all(|&i| open[i] && self.g.beside(i).count() == 4) { for i in all { on[i] = true } }
             }
-            let bars: Vec<&Shape> = inp.shapes.iter().filter(|s| s.kind == Kind::Bar && s.net != net && s.layers & (1 << l) != 0).collect();
             let mut loops = trace(&self.g, &on);
+            if straight { // borders on the half millimetre, the same distance from the axis on both sides
+                let ax = inp.mirror.as_ref().map_or(f64::MAX, |m| m.0);
+                for p in loops.iter_mut().flatten() { p.0 += if p.0 < ax { 0.25 } else { -0.25 }; p.1 -= 0.25 }
+            }
             // the cells only roughly follow what they must stay out of: put the outline right on its edge
-            for p in loops.iter_mut().flatten() { for s in &bars { if crate::rim_d(*p, &s.q).abs() < 0.8 * H { *p = nearest(*p, &s.q) } } }
+            for p in loops.iter_mut().flatten() { for s in &bars { if crate::rim_d(*p, &s.q).abs() < if !straight { 0.8 * H } else if s.net != 0 { 1.6 * H } else { 0.0 } { *p = nearest(*p, &s.q) } } }
             let clear = |a: P, b: P| { let m = ((a.0 - b.0).hypot(a.1 - b.1) / 0.2).ceil().max(1.0); (0..=m as usize).all(|i| { let t = i as f64 / m; let p = (a.0 + t * (b.0 - a.0), a.1 + t * (b.1 - a.1)); bars.iter().all(|s| crate::rim_d(p, &s.q) < 0.06) }) };
             let (outer, holes): (Vec<_>, Vec<_>) = loops.drain(..).partition(|q| area(q) > 0.0);
             let mut group: Vec<Outline> = outer.into_iter().filter(|q| area(q) > 2.0).map(|q| Outline { net, l, rank: rank(net), outer: q, holes: vec![] }).collect();

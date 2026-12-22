@@ -306,6 +306,8 @@ fn connect(b: &mut Board, s: &mut Search, nets: &[Net], done: &mut [Vec<Conn>], 
             let c = b.g.pos(b.g.cell(t.p));
             for sg in r.segs.iter() { for e in [sg.a, sg.b] { if e == c && t.layers & (1 << sg.l) != 0 { if comp[ti] != c0 { hit = Some(comp[ti]) } } } }
         }
+        // or did it get there by a via, with no track on that side?
+        if hit.is_none() { for v in &r.vias { for (ti, t) in net.terms.iter().enumerate() { if b.g.pos(b.g.cell(t.p)) == *v && comp[ti] != c0 { hit = Some(comp[ti]) } } } }
         r.w = net.w;
         r.segs.retain(|s| s.a != s.b);
         b.stamp(&r, net.w / 2.0, net.fan, true);
@@ -372,7 +374,9 @@ fn main() {
             }
             "NOVIA" => { let q = nums(&w[1..]); let nv = &mut bd.novia; bd.g.each(bbox(&q), ru().vr + 0.1, |p| poly_d(p, &q), |i| nv[i] = true); }
             "NOPOUR" => inp.shapes.push(pour::Shape { net: 0, layers: mask(w[1]), q: nums(&w[2..]), clr: 0.0, kind: pour::Kind::Bar }),
-            "AREA" => inp.nets.push(net(w[1])),
+            "AREA" => { inp.nets.push(net(w[1])); inp.sides.push(w.get(2).map_or(3, |s| mask(s))) }
+            "STRAIGHT" => inp.straight = Some(w[1].parse().unwrap()),
+            "MIRROR" => inp.mirror = Some((w[1].parse().unwrap(), w[2..].chunks(2).map(|c| (net(c[0]), net(c[1]))).collect())),
             "FLOW" => { let q = nums(&w[4..]); inp.flows.push(pour::Flow { net: net(w[1]), amps: w[2].parse().unwrap(), weight: w[3].parse().unwrap(), a: q[0], b: q[1] }) }
             "LAND" => nets.last_mut().unwrap().land = Some(w[1].parse().unwrap()),
             "CONTACT" => {
@@ -411,7 +415,7 @@ fn main() {
     let n = b.g.nx * b.g.ny;
     if outline.is_empty() { let g = &b.g; let e = g.pos((g.nx as i32 - 1, g.ny as i32 - 1)); outline = vec![(g.x0, g.y0), (e.0, g.y0), e, (g.x0, e.1)] }
     // pours first: a track then ends anywhere in its own net's pour, and pays for crossing others where the current is
-    let mut pours = (!inp.nets.is_empty()).then(|| { let mut p = pour::Pours::new(&inp, &outline, ru().edge[0]); p.start(&inp); p.improve(&inp, 60); p });
+    let mut pours = (!inp.nets.is_empty()).then(|| { let mut p = pour::Pours::new(&inp, &outline, ru().edge[0]); if inp.straight.is_some() { p.start_straight(&inp); p.improve_straight(&inp, 60) } else { p.start(&inp); p.improve(&inp, 60) } p });
     if let Some(p) = &pours {
         for net in nets.iter_mut() {
             let (Some(c), from) = (net.land, net.terms[0].p) else { continue };
@@ -423,7 +427,8 @@ fn main() {
         let mean = hot.iter().sum::<f64>() / hot.len().max(1) as f64;
         b.toll = (0..2).map(|l| (0..n).map(|i| {
             let k = p.g.at(b.g.pos(((i % b.g.nx) as i32, (i / b.g.nx) as i32))) + l * p.g.n();
-            if p.lab[k] == 0 { 0.0 } else { (0.1 + 2.0 * p.heat[k] / mean).min(10.0) as f32 }
+            if p.lab[k] == 0 { 0.0 } else if inp.nets.iter().position(|&x| x == p.lab[k]).map_or(false, |i| inp.sides[i] != 3) { 1.0 } else { // a slot in the only plane there is
+                (0.1 + 2.0 * p.heat[k] / mean).min(10.0) as f32 }
         }).collect()).collect();
     }
     let mut s = Search { g: vec![0; n * 18], from: vec![0; n * 18], epoch: vec![0; n * 18], now: 0 };
@@ -502,8 +507,7 @@ fn main() {
         }
         ends.retain(|e| nets.iter().any(|n| n.land.is_some() && n.id == e.0 && n.terms[1..].iter().any(|t| b.g.cell(t.p) == b.g.cell(e.2))));
         p.tracks(&inp, &tr, &ends);
-        p.improve(&inp, 120);
-        p.finish(&inp);
+        if inp.straight.is_none() { p.improve(&inp, 120); p.finish(&inp) }
         // vias keep off everything that a track's via would, off each other, and off the clips' contacts
         let g = Grid { nx: b.g.nx, ny: b.g.ny, x0: b.g.x0, y0: b.g.y0 };
         let clips: Vec<&pour::Shape> = inp.shapes.iter().filter(|s| s.kind == pour::Kind::Contact).collect();
@@ -518,9 +522,11 @@ fn main() {
             if fine { fresh.push(q) }
             fine
         };
-        // a clip's contact on a net without a pour has two vias of its own, as far from the board's edge as they go
+        let poured = |net: u16, l: usize| inp.nets.iter().position(|&x| x == net).map_or(false, |i| inp.sides[i] & (1 << l) != 0);
+        let whole = |net: u16| poured(net, 0) && poured(net, 1);
+        // a clip's contact on a net without a pour (on both sides) has two vias of its own, as far from the board's edge as they go
         for s in &clips {
-            if inp.nets.contains(&s.net) || s.layers != 3 { continue }
+            if whole(s.net) || s.layers != 3 { continue }
             let bb = bbox(&s.q);
             let mut c: Vec<P> = vec![];
             let (nx, ny) = (((bb.2 - bb.0) / 0.5) as i32, ((bb.3 - bb.1) / 0.5) as i32);
@@ -538,8 +544,8 @@ fn main() {
             for h in &o.holes { let _ = writeln!(out, "VOID {}", pts(h)); }
         }
         for s in &clips {
-            if inp.nets.contains(&s.net) { continue }
-            for l in 0..2 { if s.layers & (1 << l) != 0 { let _ = writeln!(out, "AREA {} {} {} {}", s.net, ["F", "B"][l], inp.nets.len(), pts(&s.q)); } }
+            if whole(s.net) { continue }
+            for l in 0..2 { if poured(s.net, l) { continue } if s.layers & (1 << l) != 0 { let _ = writeln!(out, "AREA {} {} {} {}", s.net, ["F", "B"][l], inp.nets.len(), pts(&s.q)); } }
         }
     }
     std::fs::write(&a[2], out).unwrap();

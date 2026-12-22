@@ -56,3 +56,17 @@ fn copper_goes_where_the_current_is() {
 }
 #[test]
 fn same_input_same_output() { assert_eq!(run("once", &halves()).1, run("twice", &halves()).1) }
+#[test]
+fn straight_zones_have_square_corners_and_mirror() {
+    let p = halves().replace("AREA 1\n", "STRAIGHT 0.01\nMIRROR 20\nAREA 1\n");
+    let (ok, out) = run("straight", &p);
+    assert!(ok);
+    let mut seen = 0;
+    for a in numbers(&out, "AREA") {
+        let q: Vec<(f64, f64)> = a[2..].chunks(2).map(|c| (c[0], c[1])).collect();
+        for i in 0..q.len() { let (a, b) = (q[i], q[(i + 1) % q.len()]); assert!(a.0 == b.0 || a.1 == b.1, "slanted: {a:?} {b:?}") }
+        assert!(q.iter().all(|a| q.iter().any(|b| (a.0 + b.0 - 40.0).abs() < 1e-6 && a.1 == b.1)), "not mirrored: {q:?}");
+        seen += 1;
+    }
+    assert_eq!(seen, 4);
+}

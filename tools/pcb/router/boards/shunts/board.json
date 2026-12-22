@@ -1,5 +1,6 @@
 {
-  "pours": {"/V+": {}, "/GND": {}, "/LOAD-": {}, "/SENSE-": {}},
+  "pours": {"/V+": {}, "/GND": {}, "/LOAD-": {}, "/SENSE-": {"sides": "B"}},
+  "style": {"straight": 0.015, "mirror": {"x": 98, "swap": [["/GND", "/LOAD-"]]}},
   "flows": [
     {"from": "J1.1", "to": "J2.2", "amps": 20, "limit": 2.145},
     {"from": "H1.1", "to": "H2.1", "amps": 20, "limit": 0.752},

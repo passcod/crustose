@@ -20,7 +20,9 @@ ps = pcbnew.SHAPE_POLY_SET(); assert b.GetBoardPolygonOutlines(ps, False) and ps
 rim = chain(ps.Outline(0)); xs, ys = zip(*rim)
 out.append(f'BOARD {min(xs):.3f} {min(ys):.3f} {max(xs):.3f} {max(ys):.3f} {NUM.get("GND", 0)}'); out.append(f'OUTLINE {fmt(rim)}')
 out += [f'CUT {fmt(chain(ps.Hole(0, i)))}' for i in range(ps.HoleCount(0))]
-out += [f'AREA {NUM[n]}' for n in c.pours]
+out += [f"AREA {NUM[n]} {k.get('sides', 'FB')}" for n, k in c.pours.items()]
+if c.style.get('straight') is not None: out.append(f"STRAIGHT {c.style['straight']}")
+if m := c.style.get('mirror'): out.append(f"MIRROR {m['x']} {' '.join(str(NUM[n]) for p in m['swap'] for n in p)}")
 def far_end(p, force, r):
     """Where a track leaves a tap: at the end that is away from its force pad, which it overlaps."""
     (x, y), (fx, fy), k = xy(p.GetPosition()), xy(force.GetPosition()), p.GetBoundingBox()
@@ -54,7 +56,7 @@ for name, r in c.clear.items():   # nuts, washers and lugs: nothing of another n
     p = c.pad(name); out.append(f'HEAD {num(p)} FB {fmt(disc(*xy(p.GetPosition()), r))}')
 SILK = (pcbnew.F_SilkS, pcbnew.B_SilkS)   # no vias through writing
 def box(i): k = i.GetBoundingBox(); return f'NOVIA {fmt(rect(T(k.GetLeft()), T(k.GetTop()), T(k.GetRight()), T(k.GetBottom())))}'
-art = [d for d in b.GetDrawings() if d.GetLayer() in SILK] + [t for f in footprints(b) for t in f.GetFields() if t.IsVisible() and t.GetLayer() in SILK]
+art = [d for d in b.GetDrawings() if d.GetLayer() in SILK] + [t for f in footprints(b) for t in f.GetFields() if t.IsVisible() and t.GetLayer() in SILK] + [t for f in footprints(b) for t in f.GraphicalItems() if t.GetClass() == 'PCB_TEXT' and t.GetLayer() in SILK]
 out += sorted(box(d) for d in art)
 for f in c.flows:
     (n, p), (m, q) = c.place(f['from']), c.place(f['to']); assert n == m, f

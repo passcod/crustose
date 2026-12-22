@@ -27,7 +27,8 @@ Places are pads (`J1.2`) or names from `contacts`; units are mm, A and mOhm.
 
 | Key | |
 |---|---|
-| `pours` | nets that get pours. The others are joined by tracks |
+| `pours` | nets that get pours, with optional `sides` (`F`, `B`; both if left out). The others are joined by tracks |
+| `style` | leave out for free-form borders. `straight`: rectangular zones, the same on both sides; the number is what a corner has to save, as a share of all power lost. `mirror`: the axis `x`, and pairs of nets to `swap` across it |
 | `flows` | `from`, `to`, `amps`; optional `weight` (how much this path's loss counts) and `limit` (most mOhm, for `measure`) |
 | `contacts` | bare copper on both sides, for clips: `net`, `rect`, and `clear`, a distance that other nets keep |
 | `clear` | radius round a pad that other nets stay out of, for nuts, washers and lugs |
@@ -43,6 +44,11 @@ a flow are reference planes: they get what the others have little use for,
 and copper opposite the tracks counts as useful to them. Tracks pay more to
 cross copper that carries current. Stitching vias follow a 3 mm pattern
 (sparser on planes), closer beside SMD pads that current changes layer at.
+
+In the straight style the board is first cut into rectangles that keep the nets'
+pads apart. Borders, or stretches of them, then slide while that saves more than
+the corners it adds. A sense channel runs straight from a net tie to the nearest
+zone without current.
 
 A net tie's small pads are taps: only a track may reach them, and no pour goes
 between the force pads.

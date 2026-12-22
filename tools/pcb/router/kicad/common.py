@@ -29,7 +29,7 @@ class Conf:
     def __init__(self, path, b):
         self.b = b; c = json.load(open(path))
         self.pours, self.contacts, self.clear = c.get('pours', {}), c.get('contacts', {}), c.get('clear', {})
-        self.flows, self.zone, self.rules = c.get('flows', []), c.get('zone', {}), c.get('rules', {})
+        self.flows, self.zone, self.rules = c.get('flows', []), c.get('zone', {}), c.get('rules', {}); self.style = c.get('style', {})
     def pad(self, name):
         ref, num = name.split('.')
         return max((p for p in self.b.FindFootprintByReference(ref).Pads() if p.GetNumber() == num), key=area)
