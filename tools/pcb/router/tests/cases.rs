@@ -39,6 +39,14 @@ fn a_net_without_a_way_is_a_failure() {
     let p = format!("{RULES}BOARD 0 0 20 20 0\nCUT 9 -1 11 -1 11 21 9 21\n{}{}NET 1 0.4 A\nT 0 F 4 10\nT 1 F 16 10\n", pad(1, "F", "smd", 4.0, 10.0, 0.5), pad(1, "F", "smd", 16.0, 10.0, 0.5));
     assert!(!run("wall", &p).0);
 }
+#[test]
+fn a_pour_that_cannot_join_its_pads_is_a_failure() {
+    for style in ["", "STRAIGHT 0.01\n"] {
+        let board = |cut: &str| format!("{RULES}BOARD 0 0 20 20 0\n{cut}{style}AREA 1\nAREA 2\n{}{}{}", pad(1, "F", "smd", 4.0, 14.0, 1.0), pad(1, "F", "smd", 16.0, 14.0, 1.0), pad(2, "F", "smd", 4.0, 4.0, 1.0));
+        assert!(run("joined", &board("")).0, "{style}");
+        assert!(!run("split", &board("CUT 9 -1 11 -1 11 21 9 21\n")).0, "{style}");
+    }
+}
 /// Two nets side by side, one with ten times the current.
 fn halves() -> String {
     let mut p = format!("{RULES}RULE pour 0.4\nBOARD 0 0 40 20 0\nAREA 1\nAREA 2\n");

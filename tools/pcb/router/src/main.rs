@@ -549,8 +549,12 @@ fn main() {
         }
     }
     std::fs::write(&a[2], out).unwrap();
-    // a net is done when its connections join all its components
+    // a net is done when its connections join all its components, and a poured one when its copper joins all its pads
     let mut open = 0;
+    for x in pours.iter().flat_map(|p| p.split(&inp.nets)) {
+        let id = format!("# {x} ");
+        println!("OPEN pour {}", txt.lines().find_map(|l| l.strip_prefix(&id)).unwrap_or(&x.to_string())); open += 1
+    }
     for (ni, n) in nets.iter().enumerate() {
         let mut c: Vec<usize> = n.terms.iter().map(|t| t.comp).collect();
         c.sort(); c.dedup();

@@ -137,6 +137,8 @@ impl Pours {
         let a = it.next()?;
         it.all(|b| b == a).then_some((c, a))
     }
+    /// Nets whose pads the pours leave in several pieces.
+    pub fn split(&self, nets: &[u16]) -> Vec<u16> { nets.iter().copied().filter(|&x| self.core.contains(&x) && self.whole(x).is_none()).collect() }
     /// Join up a net whose pads are in several pieces, through other nets' copper if need be. True if something changed.
     fn bridge(&mut self, inp: &Input) -> bool {
         let n = self.g.n();
@@ -374,6 +376,7 @@ impl Pours {
     }
     /// Slide whole borders, or a stretch of one, while the watts saved are worth the corners.
     pub fn improve_straight(&mut self, inp: &Input, rounds: usize) {
+        if inp.flows.is_empty() { return }
         let (nx, ny, n) = (self.g.nx, self.g.ny, self.g.n());
         let Some(first) = self.solve(inp, None) else { println!("pours: a net is in pieces"); return };
         let price = inp.straight.unwrap_or(0.0) * first;
