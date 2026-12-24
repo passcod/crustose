@@ -5,7 +5,7 @@ from place import reg
 b = pcbnew.LoadBoard(sys.argv[1]); MM, T = pcbnew.FromMM, pcbnew.ToMM
 V = lambda x, y: pcbnew.VECTOR2I(MM(x), MM(y))
 LAY = {'F': pcbnew.F_Cu, 'B': pcbnew.B_Cu}
-SOLID = [('Q2', '3'), ('J2', 'SH'), ('U1', '3'), ('C19', '2'), ('C14', '2')]
+SOLID = [('Q2', '3'), ('J2', 'SH'), ('U1', '3'), ('C19', '2'), ('C14', '2'), ('U9', '16'), ('C31', '2')]
 gnd = b.FindNet('GND'); DRILL, DIA = 0.3, 0.4
 def mkvia(x, y, net):
     v = pcbnew.PCB_VIA(b); v.SetPosition(V(x, y)); v.SetWidth(MM(DIA)); v.SetDrill(MM(DRILL)); v.SetNet(net); b.Add(v)

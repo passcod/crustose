@@ -20,7 +20,7 @@ XC6206 (Torex), DW01A (Puolop Rev B), AO3401A, AO3400A, HJ8205, RP2350 datasheet
 | # | Finding | Severity | Fix | Status |
 |---|---|---|---|---|
 | H1 | Unplugging USB while running drops +3V3 for up to ~80 ms. The board runs through Q3's body diode until VIN's 10 µF bleeds down. With a low cell and a worst-case LDO, the dip goes under the RP2350's 2.7 V VREG_VIN minimum, which can reset it | Medium | Drive Q3's gate from both VBUS lines through two B5819W, with a 10 kΩ pull-down, instead of from VIN | Done: D6, D7, R8 → 10 k; board rerouted |
-| H2 | VBUS_DET (GPIO10) is held low only by 100 kΩ. RP2350-E9 can leave the pad stuck at ~2.2 V after unplug, which reads as "VBUS present" | Medium | R15/R16 100 k → 5.1 k, later 3 k (E9 needs ≤ 8.2 kΩ). E9 affects stepping A2 only and is fixed in A3; JLC's RP2354A is A4, so this is margin | Done |
+| H2 | VBUS_DET is held low only by 100 kΩ. RP2350-E9 can leave the pad stuck at ~2.2 V after unplug, which reads as "VBUS present" | Medium | R15/R16 100 k → 5.1 k, later 3 k (E9 needs ≤ 8.2 kΩ). E9 affects stepping A2 only and is fixed in A3; JLC's RP2354A is A4, so this is margin | Done |
 | H3 | TX_EN_N / RX_EN_N use 100 kΩ pull-ups. Against the RP2350's default pad pull-down (36–113 kΩ), the gate sits at 0.9–1.8 V, so Q4/Q5 are on from reset until firmware drives the pin | Low | R20/R23 100 k → 4.7 k (Basic C25900); F4 stays good practice | Done |
 | H4 | The ADC's reference is +3V3. When the LDO drops out at low battery, VBAT_SENSE readings flatten, so firmware can't tell 3.4 V from 3.2 V under load | Low | Firmware rule F2. Hardware: R26, 10 kΩ from +1V1 to GPIO27/ADC1 as a known voltage (F7) | Done |
 | S1 | Spec says firmware cuts off at ≈ 3.2 V. VREG_AVDD must stay ≥ 3.135 V and comes from the LDO, so the cutoff must be ≈ 3.45 V or higher | Medium | Spec updated | Done |
@@ -34,7 +34,7 @@ Second review:
 | A1 | A reversed cell was only blocked with USB unplugged. With USB in, the charger's output held Q1 (gate on GND) on, and the reversed cell sat in series with it: 45 A peak, then 37 mA steady in simulation | High | Q6 (AO3400A), R27 and R28 switch Q1's gate from the cell's own polarity: a reversed cell leaves Q1 off. 79 µA in simulation, USB on or off |
 | A2 | H1's fix assumed VBUS vanishes at once. When a charger loses mains with the cable still in, VBUS decays over 20–200 ms, Q3 turns on late and the rail dips through its body diode as before | Medium | D8 (B5819W) across Q3: 0.3 V instead of 0.7–0.8 V |
 | A3 | D2's clamp pin was on VBUS. With the board on its cell and the cable in an unpowered PC, D+ could feed VBUS through D2 and VBUS_DET would never see the unplug | Medium | D2's VP on +3V3, and firmware rule F8 |
-| A4 | J2's VBUS had no bleed: D3's and D7's leakage could float it, and firmware could not tell J2 from the cell | Low | R29/R30 (3 k/3 k) from J2's VBUS to GPIO11 |
+| A4 | J2's VBUS had no bleed: D3's and D7's leakage could float it, and firmware could not tell J2 from the cell | Low | R29/R30 (3 k/3 k) from J2's VBUS to GPIO18 |
 | A5 | About 70 vias sat in or against solder pads (solder wicks away during reflow) | High | New layout: no via in or against a pad |
 | A6 | Q2's GND pin, which carries all cell current, had one 0.2 mm track and one via | Medium | Solid into the pour, five vias |
 | A7 | GND ran under VREG_LX and L1 on In1; the RP2350 datasheet (6.3.8.1) asks for it cut away | Medium | Cut-out in In1, F.Cu pour kept off the regulator, whose GND joins the plane at its own vias |
@@ -62,7 +62,7 @@ Everything else checks out (sections below).
   - GPIO5 (SPDIF_RX) when U7 is not fitted: keep its input disabled, or drive
     it low as an output. Otherwise the pad can sit at ~2.2 V and put U6's I1
     input mid-rail.
-  - GPIO10 and GPIO11 (VBUS_DET, VBUS2_DET) are held by 1.5 kΩ (3 k ∥ 3 k),
+  - GPIO13 and GPIO18 (VBUS_DET, VBUS2_DET) are held by 1.5 kΩ (3 k ∥ 3 k),
     well under E9's 8.2 kΩ, so they read correctly with inputs enabled.
   - E9 is an A2-stepping problem, fixed from A3. The rules cost nothing, so
     keep them, but do not chase E9 on an A4 part.
@@ -99,6 +99,18 @@ Everything else checks out (sections below).
   cell in about 16 days, so load firmware before fitting a cell. Charging
   cannot be stopped by firmware (TP4056 CE is tied to VIN).
 
+- **F13, analogue output:**
+  - Only power the DAC on USB. To start: drive DAC_RESET_N low, then DAC_EN_N
+    low, wait 10 ms, start BCLK and WCLK, release reset, set up over I2C.
+  - To stop: mute, power the drivers down, reset low, stop the clocks low,
+    then DAC_EN_N high. While it is off, hold every line to it low or as an
+    input without a pull-up, or its pins feed the dead supply. The I2C pull-ups
+    are on the switched supply for the same reason.
+  - Like F4, DAC_EN_N must be driven high early in boot and before sleep.
+  - JACK_DET: disable the pad's pulls (the pull-up outside is 1 MΩ). Debounce it,
+    and ignore it while audio plays into an empty jack's 47 kΩ.
+  - Keep headphone gain at 0 dB or lower: +3V3 comes from a 200 mA regulator.
+
 ## Pin review
 
 Pin numbers are from the netlist (`tools/build/sch/net.net`), compared with
@@ -106,7 +118,7 @@ each datasheet's pin table.
 
 | Part | Pins (number: net) | Datasheet | OK |
 |---|---|---|---|
-| U1 TP4056 ESOP-8 | 1 TEMP: GND, 2 PROG: R5 3 k, 3 GND, 4 VCC: VIN, 5 BAT: VBAT, 6 STDBY: GPIO9, 7 CHRG: GPIO8, 8 CE: VIN, EP: GND | TEMP grounded disables the NTC check; CE high = enabled; CHRG/STDBY open-drain; 10 µF on VCC and BAT | ✓ |
+| U1 TP4056 ESOP-8 | 1 TEMP: GND, 2 PROG: R5 3 k, 3 GND, 4 VCC: VIN, 5 BAT: VBAT, 6 STDBY: GPIO20, 7 CHRG: GPIO19, 8 CE: VIN, EP: GND | TEMP grounded disables the NTC check; CE high = enabled; CHRG/STDBY open-drain; 10 µF on VCC and BAT | ✓ |
 | U2 DW01A SOT-23-6 | 1 OD: Q2 G1, 2 VM: R7 1 k to P−, 3 OC: Q2 G2, 4 TD: open, 5 VCC: R6 330 Ω from CELL+, C3 100 n, 6 GND: CELL− | Application circuit: R1 100 Ω, C1 0.1 µF, R2 1 kΩ, TD open (internal pull-down) | ✓ |
 | Q2 HJ8205 | 1 S1: CELL−, 2/5 D, 3 S2: GND (P−), 4 G2: OC, 6 G1: OD | Discharge FET (OD) has its source on the cell side, charge FET (OC) on P− | ✓ |
 | Q1 AO3401A | 1 G: Q1_GATE, 2 S: VBAT, 3 D: CELL+ | Reverse-polarity P-FET. R27 (1 MΩ) holds it off; Q6 turns it on | ✓ |
@@ -122,6 +134,11 @@ each datasheet's pin table.
 | D5 / LED2 | CELL− → LED2 (A→K) → D5 (A→K) → R25 470 Ω → CELL+ | Forward-biased only when the cell is in backwards | ✓ |
 | Y1 3225 4-pin | 1 XIN, 3 → C21 and R14 1 k → XOUT, 2/4 GND | As the RP2350 minimal design | ✓ |
 | U4 RP2354A | Supplies, VREG and USB as the minimal design. QSPI pins open except QSPI_SS → R13 1 k → BOOTSEL. RUN to SW3 and J3 (internal ~50 kΩ pull-up to IOVDD) | | ✓ |
+| U8 XC6206P182MR (UMW) | GND, VOUT: 1.8 V, VIN: DAC_3V3 | SOT-23 pads in the same places as Torex's, though UMW numbers them differently; 1 µF in and out | ✓ |
+| U9 TLV320DAC3101 | 2 IOVDD, 21/24 SPLVDD/SPRVDD, 28 HPVDD: DAC_3V3; 3 DVDD: 1.8 V; 17 AVDD: DAC_3V3 through 33 Ω; 5 DIN, 6 WCLK, 7 BCLK; 8 MCLK: GND; 9 SDA, 10 SCL; 27 HPL, 30 HPR; 31 RESET; grounds and EP: GND; speaker outputs, AIN, MICBIAS, GPIO1 open | Speaker supplies must not be below AVDD: AVDD hangs off the same rail behind a resistor. Supplies may come up in any order; hold RESET low meanwhile | ✓ |
+| Q7 AO3401A | S: +3V3, D: DAC_3V3, G: 10 kΩ from DAC_EN_N | 100 nF gate to drain for a soft start | ✓ |
+| D9 SRV05-4 | IO1/IO2: HP_L/HP_R, VP: DAC_3V3, VN: GND | The signal swings 0.65–2.65 V, inside the clamps | ✓ |
+| J5 PJ-31060 | S and R2: GND, T: LINE_L, R1: LINE_R, TN: detect | TN rests on T with no plug in | ✓ |
 
 ## Calculations
 
@@ -141,6 +158,11 @@ each datasheet's pin table.
 | VBAT_SENSE | 4.2 V × ½, 110 kΩ source, 100 nF | 2.1 V max, τ = 11 ms, 9.5 µA drain at 4.2 V |
 | Coax out | V<sub>th</sub> = 3.3 × 100/340 = 0.97 V, R<sub>th</sub> = 240 ∥ 100 = 70.6 Ω, into 75 Ω | 0.50 Vpp at 70.6 Ω source; 0.40 Vpp at V<sub>OH</sub> min. 100 nF with 75 Ω: corner 21 kHz, far below S/PDIF's 3 MHz+ content |
 | LED1 | (3.3 − 1.9 V) / 1 kΩ | 1.4 mA |
+| DAC, full-scale sine into 2 × 16 Ω | 0.707 V<sub>rms</sub> → 1 V peak; 2 × 1 V / (π × 16 Ω) + ≈ 10 mA | ≈ 50 mA from +3V3; with the rest of the board ≈ 100 mA, U3 dissipates ≈ 100 mW of 250 mW |
+| USB current, charging and playing | 390 + 50 mA | ≈ 440 mA, under USB 2.0's 500 mA |
+| DAC supply ramp | (gate plateau ≈ 2.2 V / 10 kΩ) / 100 nF = 2.2 V/ms, into 17 µF | ≈ 1.5 ms, ≈ 37 mA |
+| Output corner | 1 / (2π × 220 µF × R) | 45 Hz at 16 Ω, 23 Hz at 32 Ω, < 0.1 Hz at 10 kΩ |
+| JACK_DET, empty jack | 3.3 V × 48 / 1048 | 0.15 V, 3 µA |
 | LED2, cell reversed | (V<sub>cell</sub> − 1.9 − 0.7 V) / 470 Ω | 2.3 mA at 3.7 V, 3.4 mA at 4.2 V; plus ≈ 10 mA through DW01A's R6 |
 
 ### Power budget
@@ -232,10 +254,10 @@ Results:
   global library tables. `tools/sch.sh` now installs the stock tables and
   runs ERC on the repo copy.
 - **DRC with schematic parity:** 0 errors, 0 unconnected, 0 footprint
-  errors. Footprints match their libraries. Left as accepted: about 10
-  silkscreen warnings (clipped at the board edge, at J2's shell pads, and
-  0.12 mm between R1's and D2's outlines) and one 0.13 mm neck where a
-  +3V3 track joins U4 pin 53 (USB_OTP_VDD).
+  errors. Footprints match their libraries. Left as accepted: about 35
+  silkscreen notes (clipped at the board edge and at J2's shell pads,
+  neighbouring part outlines 0.14 mm apart, two 0.8 mm labels) and one
+  0.12 mm neck in the GND pour.
 - **`tools/pcb/audit.py`** checks what DRC does not: no via in or against a
   pad, no corner sharper than 45°, no junction in the middle of a track
   (except in Raspberry Pi's regulator copper and D+'s jumper at J1), no
@@ -290,5 +312,8 @@ TP8 GND.
 7. **Unplug test (H1, A2):** scope TP6 and TP4 on a part-charged cell. Pull
    the cable from J1, then J2; then leave the cable in and switch the charger
    off at the wall. TP6 should stay at 3.3 V.
-8. **Optical:** fit U5. Check the S/PDIF waveform on TP1 and play into the
+8. **Analogue output:** with USB in and nothing plugged, JACK_DET is low; it goes
+   high with a plug. Turn the DAC on: +3V3 (TP6) must not dip below 3.2 V.
+   Listen on cheap headphones first, at low volume, then try a line input.
+9. **Optical:** fit U5. Check the S/PDIF waveform on TP1 and play into the
    soundbar.

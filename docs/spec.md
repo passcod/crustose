@@ -17,6 +17,8 @@ built yet.
 - Show up on the PC as a standard USB audio output (stereo, no drivers) on
   Windows, macOS and Linux.
 - Output S/PDIF over optical (TOSLINK).
+- Analogue output on a 3.5 mm jack, for headphones or a line input, switched in
+  software. On USB power only.
 - Inject a keepalive tone after a period of silence on every input.
 - Keep working with the PC asleep, powered off at the wall, or unplugged:
   run from an internal 18650 cell, recharged from any USB 5 V source.
@@ -57,6 +59,9 @@ flowchart LR
   PP -- battery sense --> MCU
   CHG -- status --> MCU
   MCU -- power switch --> TX
+  MCU -- I2S + I2C --> DAC[DAC + headphone/line driver<br/>TLV320DAC3101]
+  DAC --> JACK[3.5 mm jack]
+  JACK -- plug detect --> MCU
 ```
 
 Everything for the optional features is assembled by JLC except the
@@ -117,6 +122,19 @@ happens only around silence, so it is not audible. The PIO decodes the input
 Passthrough needs external power: with the receiver, mux and transmitter on
 all the time, a full cell lasts about 6 days. On the cell alone the receiver
 stays off and only the keepalive runs.
+
+### Analogue output
+
+- 3.5 mm jack on the top edge. Plugging in is detected, so the DAC only powers
+  up when something is connected and the board is on USB power.
+- Two modes, chosen in software: **headphones** (16 Ω or more, driver in
+  headphone mode, volume control) and **line out** (driver in line mode,
+  fixed level). The DAC has a mode bit for each channel. The jack cannot
+  tell which is plugged in, so the mode is a setting; default to headphones
+  at a low volume, which is safe for both.
+- Plays the same USB stream as the S/PDIF output, at the same time or instead
+  of it. The keepalive tone is not sent here.
+- Off whenever the board runs from the cell.
 
 ### LED and button
 
@@ -232,7 +250,7 @@ charging devices; revisit if a host complains.
   away under VREG_LX and L1's end of it, and the regulator's own GND copper
   joins the plane only at its vias (RP2350 datasheet, 6.3.8.1).
 - Unpopulated 1×6 0.1″ (2.54 mm) header J3, in the order the pins leave the
-  chip: RUN, SWDIO, SWCLK, GND, UART_RX, UART_TX.
+  chip: UART_RX, UART_TX, RUN, SWDIO, SWCLK, GND.
 - RESET button SW3 (RUN to GND) beside BOOT: hold BOOT, tap RESET, and the
   chip comes up as a USB drive without pulling the cell.
 
@@ -255,6 +273,32 @@ charging devices; revisit if a host complains.
   optical line, so the 340 Ω load costs nothing unless firmware enables it:
   the pin is held low otherwise. Coax carries the MCU's own stream only, not
   optical-in passthrough.
+
+### Analogue output
+
+- U9, TI TLV320DAC3101: stereo DAC, volume control and headphone/line
+  drivers in one chip. 0.7 Vrms full scale, about 95 dB SNR: 30 mW into
+  16 Ω, 15 mW into 32 Ω. I2S for audio, I2C (address 0x18) for control. Its
+  class-D speaker outputs are not used.
+- No master clock line: its PLL runs from the I2S bit clock (3.072 MHz × 28 =
+  86.016 MHz, then ÷7 ÷2 ÷128 = 48 kHz). The bit clock is 61.44 MHz ÷ 20, so
+  there is no fractional divider here either.
+- C37/C38, 220 µF tantalum: block the driver's 1.65 V bias. The bass corner is
+  23 Hz into 32 Ω, 45 Hz into 16 Ω, below 1 Hz into a line input. R36/R37 (47 kΩ)
+  keep the jack side at 0 V.
+- D9 (SRV05-4, the same part as D2): ESD protection, on the DAC side of the
+  capacitors, where the signal never goes below ground.
+- Supply: Q7 (AO3401A) switches +3V3 to DAC_3V3, off from reset (R31, 4.7 kΩ).
+  R32 and C27 slow it to about 1.5 ms, so charging the 17 µF behind it takes
+  under 40 mA. U8 (XC6206, 1.8 V) feeds the DAC's digital core; R33 and C36
+  filter its analogue supply.
+- J5, PJ-31060 (4-pole). Sleeve and ring 2 are both grounded, so 3-pole plugs
+  and headsets of either wiring work (the microphone is not used). A contact
+  that opens when a plug goes in drives JACK_DET: low empty, high plugged. It
+  works with the DAC off and costs 3 µA.
+- J5 has a small tongue under its front edge, 0.6 mm below the board surface.
+  The board has a 3.4 × 1.3 mm notch in its edge for it. The jack's datasheet
+  asks for one, the stock KiCad footprint does not mention it.
 
 ### Optional optical input
 
@@ -317,8 +361,10 @@ Placement:
   drawing asks; J4's barrel tip is flush. J4 sits 6.4 mm in from where
   its barrel would overhang, so a plug goes in through a hole in the case
   wall instead of the jack sticking out.
-- Top long edge: USB-C power J2, low-battery LED1, the buttons BOOT (SW1),
-  RESET (SW3) and USER (SW2). The debug header J3 is between RESET and J2.
+- Top long edge: USB-C power J2, the 3.5 mm jack J5, low-battery LED1, the
+  buttons BOOT (SW1), RESET (SW3) and USER (SW2). J5's body is flush with the
+  edge and its round collar stands 2 mm proud. It is 12 mm from J2, so a
+  chunky plug and a USB cable fit side by side. The debug header J3 is between RESET and J2.
 - Bottom long edge: the 18650 holder BT1, with + on the left.
 - Both LEDs are side-view (Lite-On LTST-S270KRKT), at the board edge with
   the lens facing out, so they shine through the case wall: LED1 on the top
@@ -328,6 +374,8 @@ Placement:
   its GPIOs face the power side. Each decoupling cap faces its own pin. The
   core regulator (L1, C19, C14, C15, R10), the USB series resistors R11/R12
   and C13 are placed as in Raspberry Pi's minimal design.
+- The DAC sits right below its jack, with the ESD chip and C37/C38 between
+  them; the load-sharing parts are to the right of it.
 - The reversed-cell LED's parts (D5, R25) sit beside the holder's + pad.
 
 Vias:
@@ -339,7 +387,7 @@ Vias:
 - GND stitching: a ring 1 mm in from the board edge at about 3 mm pitch, a
   4 mm grid wherever both outer pours have room, and one via in each pour
   island that would otherwise be removed.
-- The RP2350 exposed pad has 3 × 3 vias to GND, the TP4056's has 6, and
+- The RP2350 and DAC exposed pads have 3 × 3 vias to GND, the TP4056's has 6, and
   Q2's GND pin 5.
 
 Mechanical:
@@ -359,7 +407,7 @@ Silkscreen and fab:
   to another referenced part than to its own.
 - Front, labels: ports, buttons and the LED get a plain-language knockout
   label instead of a reference: USB AUDIO, OPTICAL IN, USB POWER (beside
-  the port, at the top edge), AUDIO OUT (one label for the optical and coax
+  the port), LINE PHONES (beside the jack), AUDIO OUT (one label for the optical and coax
   outputs, between them), USER, BOOT, RESET, LOW BATT, and "! POLARITY !" (two
   lines, beside the cell-reversed LED2, between H1 and the holder body).
   Labels stay clear of the bodies of tall parts, so a fitted part does not
@@ -378,7 +426,7 @@ Silkscreen and fab:
   (boxes and cylinders, to the datasheet outlines) for the custom
   footprints (the holder with a cell, both optical modules, the RCA jack)
   and for the stock footprints KiCad ships no model for (both USB-C
-  receptacles and the tactile buttons). They are good enough for renders
+  receptacles, the 3.5 mm jack and the tactile buttons). They are good enough for renders
   and for planning a case; they are not vendor models.
 - The renders in `fab/` include the parts that are not fitted (U7, J4,
   J3), so the case can be planned for every option.
@@ -411,6 +459,10 @@ upload.
   its legs land on the pads and its shell pegs in the slots in JLC's preview.
 - J1 (USB-C data): the same correction, 1.13 mm, estimated from JLC's
   preview. Check that its two pegs sit centred in their holes.
+- J5 (3.5 mm jack), U9 (DAC) and the tantalums C37/C38 are new: in JLC's
+  preview check that J5's peg sits in its hole and its mouth faces the edge,
+  U9's dot is at the top left, and the tantalums' stripes (+) are at the closed
+  end of the silk outline (pad 1, the DAC side).
 - L1 is polarised: in JLC's placement preview, check its dot lands on the
   silk dot, by the pad toward R11 (+1V1), not the one toward C15/R10
   (VREG_LX).
@@ -434,6 +486,8 @@ upload.
 - USB audio device + vendor interface for settings (or HID).
 - PIO S/PDIF transmitter; optional PIO S/PDIF receiver.
 - Silence detector, keepalive scheduler, fade in/out.
+- Analogue output: I2S by PIO, DAC set-up and volume over I2C, power-up and
+  mute sequence (see [review.md](review.md), F13).
 - Power manager: VBUS detection, battery measurement, low-battery cutoff,
   dormant sleep between bursts.
 - Settings in flash.
@@ -455,15 +509,21 @@ upload.
 | 0 | SPDIF_GEN | Generated S/PDIF to the mux (PIO) |
 | 1 | COAX_GEN | Same stream for coax, held low unless enabled (PIO) |
 | 2 | MUX_SEL | Mux select: low = generated, high = optical in |
-| 3 | TX_EN_N | Optical TX supply, active low (4.7 k pull-up: off from reset) |
 | 4 | RX_EN_N | Optical RX supply, active low (4.7 k pull-up) |
 | 5 | SPDIF_RX | Received S/PDIF; output low while U7 is absent (RP2350-E9) |
-| 6 | LED | Red LED |
-| 7 | BTN | User button |
-| 8 | CHRG_N | Charger: charging |
-| 9 | STDBY_N | Charger: done |
-| 10 | VBUS_DET | VBUS present on J1 (3 k/3 k divider) |
-| 11 | VBUS2_DET | VBUS present on J2 (3 k/3 k divider) |
-| 12, 13 | UART_TX, UART_RX | Debug UART (header J3) |
+| 6 | DAC_RESET_N | DAC reset, active low (low from the pad's reset pull-down) |
+| 7 | DAC_EN_N | DAC supply, active low (4.7 k pull-up: off from reset) |
+| 8, 9 | DAC_SDA, DAC_SCL | I2C0 to the DAC (pull-ups on the switched supply) |
+| 10 | DAC_DIN | I2S data (PIO) |
+| 11, 12 | DAC_BCLK, DAC_WCLK | I2S clocks (PIO side-set pair) |
+| 13 | VBUS_DET | VBUS present on J1 (3 k/3 k divider) |
+| 16, 17 | UART_TX, UART_RX | Debug UART0 (header J3) |
+| 18 | VBUS2_DET | VBUS present on J2 (3 k/3 k divider) |
+| 19 | CHRG_N | Charger: charging |
+| 20 | STDBY_N | Charger: done |
+| 22 | JACK_DET | High when a plug is in the 3.5 mm jack |
+| 23 | LED | Red LED |
+| 24 | BTN | User button |
+| 25 | TX_EN_N | Optical TX supply, active low (4.7 k pull-up: off from reset) |
 | 26 (ADC0) | VBAT_SENSE | Battery voltage, 220 k/220 k divider |
 | 27 (ADC1) | VREF_1V1 | +1V1 core rail through 10 k: known voltage to check the ADC's +3V3 reference |

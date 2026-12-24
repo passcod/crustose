@@ -59,7 +59,7 @@ def power_clone(src_lib, src, name):
 
 def build(kicad_symbols, out):
     parts = []
-    for n in ('VIN', 'VSYS', 'VBAT'):
+    for n in ('VIN', 'VSYS', 'VBAT', 'DAC_3V3'):
         parts.append(power_clone(os.path.join(kicad_symbols, 'power.kicad_sym'), 'VBUS', n))
     # FS8205A (TECH PUBLIC, LCSC C2830320), SOT-23-6. From the TECH PUBLIC
     # FS8205A datasheet page 1 package drawing: pin-1 dot at S1, front row
@@ -99,6 +99,44 @@ def build(kicad_symbols, out):
         ('T', 0, '3', 'VCC', 'power_in', False),
         ('B', 0, '2', 'GND', 'power_in', False),
     ], 'customs:Toslink_RX_Multicomp_MP-FCR6842032R', '', 'Optical (TOSLINK) receiver jack, 2.7-5.5 V, 16 Mb/s (Multicomp Pro MP-FCR6842032R)', 'TOSLINK optical SPDIF receiver', ref='U'))
+    # Stereo DAC with headphone/line drivers, TI TLV320DAC3101 datasheet (SLAS666, October 2018), table 3-1.
+    # Pins 4 and 15 are not connected inside; the exposed pad is the output drivers' ground.
+    parts.append(box_symbol('TLV320DAC3101', 40.64, 45.72, [
+        ('L', 17.78, '9', 'SDA', 'bidirectional', False),
+        ('L', 15.24, '10', 'SCL', 'input', False),
+        ('L', 10.16, '5', 'DIN', 'input', False),
+        ('L', 7.62, '6', 'WCLK', 'bidirectional', False),
+        ('L', 5.08, '7', 'BCLK', 'bidirectional', False),
+        ('L', 2.54, '8', 'MCLK', 'input', False),
+        ('L', -5.08, '31', '~{RESET}', 'input', False),
+        ('L', -7.62, '32', 'GPIO1', 'bidirectional', False),
+        ('L', -10.16, '11', 'VOL/MICDET', 'input', False),
+        ('L', -12.7, '12', 'MICBIAS', 'output', False),
+        ('L', -15.24, '13', 'AIN1', 'input', False),
+        ('L', -17.78, '14', 'AIN2', 'input', False),
+        ('R', 12.7, '27', 'HPL', 'output', False),
+        ('R', 7.62, '30', 'HPR', 'output', False),
+        ('R', -2.54, '22', 'SPLP', 'output', False),
+        ('R', -5.08, '19', 'SPLM', 'output', False),
+        ('R', -10.16, '26', 'SPRP', 'output', False),
+        ('R', -12.7, '23', 'SPRM', 'output', False),
+        ('R', 20.32, '4', 'NC', 'no_connect', True),
+        ('R', -20.32, '15', 'NC', 'no_connect', True),
+        ('T', -12.7, '2', 'IOVDD', 'power_in', False),
+        ('T', -7.62, '3', 'DVDD', 'power_in', False),
+        ('T', -2.54, '17', 'AVDD', 'power_in', False),
+        ('T', 2.54, '28', 'HPVDD', 'power_in', False),
+        ('T', 7.62, '21', 'SPLVDD', 'power_in', False),
+        ('T', 12.7, '24', 'SPRVDD', 'power_in', False),
+        ('B', -12.7, '1', 'IOVSS', 'power_in', False),
+        ('B', -7.62, '18', 'DVSS', 'power_in', False),
+        ('B', -2.54, '16', 'AVSS', 'power_in', False),
+        ('B', 2.54, '29', 'HPVSS', 'power_in', False),
+        ('B', 7.62, '20', 'SPLVSS', 'power_in', False),
+        ('B', 12.7, '25', 'SPRVSS', 'power_in', False),
+        ('B', 17.78, '33', 'EP', 'power_in', False),
+    ], 'Package_DFN_QFN:Texas_RHB0032E_VQFN-32-1EP_5x5mm_P0.5mm_EP3.45x3.45mm', 'https://www.ti.com/lit/ds/symlink/tlv320dac3101.pdf',
+        'Stereo audio DAC with headphone/line and class-D speaker drivers, I2S + I2C (TI TLV320DAC3101)', 'audio DAC headphone line out I2S', ref='U'))
     with open(out, 'w') as f:
         f.write('(kicad_symbol_lib\n\t(version 20251024)\n\t(generator "kicad_symbol_editor")\n\t(generator_version "10.0")\n')
         f.write('\n'.join(parts))

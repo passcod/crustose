@@ -2,7 +2,7 @@
 import pcbnew, sys, math, json
 import os
 import netlist
-from place import PLACE, BOARD, MECH, POURS, VIAS, TRACKS, BRIDGES, reg
+from place import PLACE, BOARD, NOTCH, MECH, POURS, VIAS, TRACKS, BRIDGES, reg
 OUT = sys.argv[1]
 comps, nets = netlist.load(os.environ.get('NETLIST', 'sch/net.net'))
 b = pcbnew.BOARD()
@@ -45,7 +45,11 @@ def seg(a, c):
 def arc(cx, cy, sx, sy, ang):
     s = pcbnew.PCB_SHAPE(b); s.SetShape(pcbnew.SHAPE_T_ARC); s.SetCenter(V(cx, cy)); s.SetStart(V(sx, sy))
     s.SetArcAngleAndEnd(pcbnew.EDA_ANGLE(ang, pcbnew.DEGREES_T), True); s.SetLayer(pcbnew.Edge_Cuts); s.SetWidth(mm(0.05)); b.Add(s)
-seg((x0 + rc, y0), (x1 - rc, y0)); seg((x1, y0 + rc), (x1, y1 - rc)); seg((x1 - rc, y1), (x0 + rc, y1)); seg((x0, y1 - rc), (x0, y0 + rc))
+nx0, nx1, nd, nr = NOTCH
+seg((x0 + rc, y0), (nx0, y0)); seg((nx0, y0), (nx0, y0 + nd - nr)); arc(nx0 + nr, y0 + nd - nr, nx0, y0 + nd - nr, -90)
+seg((nx0 + nr, y0 + nd), (nx1 - nr, y0 + nd)); arc(nx1 - nr, y0 + nd - nr, nx1 - nr, y0 + nd, -90)
+seg((nx1, y0 + nd - nr), (nx1, y0)); seg((nx1, y0), (x1 - rc, y0))
+seg((x1, y0 + rc), (x1, y1 - rc)); seg((x1 - rc, y1), (x0 + rc, y1)); seg((x0, y1 - rc), (x0, y0 + rc))
 arc(x1 - rc, y0 + rc, x1 - rc, y0, 90); arc(x1 - rc, y1 - rc, x1, y1 - rc, 90); arc(x0 + rc, y1 - rc, x0 + rc, y1, 90); arc(x0 + rc, y0 + rc, x0, y0 + rc, 90)
 # placement
 def crt(m, grow=0.0):
@@ -84,6 +88,9 @@ for dx in (-0.6, 0.6):
 ux, uy = pcbnew.ToMM(fps['U4'].GetPosition().x), pcbnew.ToMM(fps['U4'].GetPosition().y)
 for dx in (-1.0, 0, 1.0):
     for dy in (-1.0, 0, 1.0): via(ux + dx, uy + dy, 'GND')
+ux, uy = pcbnew.ToMM(fps['U9'].GetPosition().x), pcbnew.ToMM(fps['U9'].GetPosition().y)
+for dx in (-1.1, 0, 1.1):
+    for dy in (-1.1, 0, 1.1): via(ux + dx, uy + dy, 'GND')
 zone('GND', pcbnew.In1_Cu); zone('+3V3', pcbnew.In2_Cu)
 # RP2350 core regulator copper, copied from the Raspberry Pi RP2350A minimal design R4 (F.Cu zones, tracks
 # and vias around L1/C7/C6/C9/R3 there), turned with U4 (place.py's reg()).

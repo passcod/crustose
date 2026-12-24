@@ -182,7 +182,7 @@ class Sch:
         if not hasattr(self, 'junctions'): self._resolve()
         o = []
         o.append('(kicad_sch\n\t(version 20260306)\n\t(generator "eeschema")\n\t(generator_version "10.0")')
-        o.append('\t(uuid %s)\n\t(paper %s)' % (q(self.root), q(self.paper)))
+        o.append('\t(uuid %s)\n\t(paper %s)' % (q(self.root), q(self.paper) if isinstance(self.paper, str) else '"User" %g %g' % self.paper))
         tb = '\t(title_block\n\t\t(title %s)' % q(self.title)
         for k in ('date', 'rev', 'company'):
             if k in self.tb: tb += '\n\t\t(%s %s)' % (k, q(self.tb[k]))
@@ -267,7 +267,7 @@ class Sym:
             rj = fl.get(rj, rj); vj = fl.get(vj, vj)
         if isp:
             L.append(prop('Reference', self.ref, self.x, self.y + 5, hide=True))
-            up = self.dprops.get('Value', '').startswith(('+', 'V')) or 'PWR_FLAG' in self.lib_id
+            up = self.dprops.get('Value', '').startswith(('+', 'V', 'DAC_')) or 'PWR_FLAG' in self.lib_id
             d = 3.81 if self.rot in (0, 180) else 2.8
             vx_, vy_ = {0: (0, -d), 180: (0, d), 90: (-d, 0), 270: (d, 0)}[self.rot]
             if not up: vx_, vy_ = -vx_, -vy_

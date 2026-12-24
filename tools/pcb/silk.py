@@ -94,10 +94,11 @@ def fab(b):
 FRONT = [  # (anchor footprints, label, preferred (x, y, angle) or None to search around the anchors)
     (('J1',), 'USB AUDIO', (104.75, 124.6, 0)),
     (('U7',), 'OPTICAL IN', (114.75, 105.3, 90)),
-    (('J2',), 'USB POWER', 'right-top'),       # beside the port, along the top edge
+    (('J2',), 'USB POWER', (151.95, 104.1, 90, 0.8)),   # between the port and the jack
     (('U5', 'J4'), 'AUDIO OUT', (190.4, 113.38, 0)),    # one label for both outputs, between them
-    (('SW2',), 'USER', None),
-    (('LED1',), 'LOW BATT', None),
+    (('SW2',), 'USER', (172.7, 106.7, 0)),
+    (('J5',), 'LINE\nPHONES', (162.55, 106.1, 90, 0.8)),
+    (('LED1',), 'LOW\nBATT', (165.75, 103.75, 0)),
     (('SW1',), 'BOOT', (122.75, 107.15, 0)),
     (('SW3',), 'RESET', (128.8, 107.15, 0)),
     (('J3',), 'DEBUG', (138.85, 117.37, 0)),
@@ -164,13 +165,15 @@ def labels(b):
             t.SetPosition(P(x + dx, y + dy))
             if free(ink(t), ok_via): break
             if DEBUG == t.GetText(): print(dx, dy, ink(t), [o for o in obst if ov(ink(t), o, 0.15)])
-        else: miss.append(t.GetText())
+        else:   # no room for it level: on its side, close to the pin
+            t.SetTextAngleDegrees(90); t.SetPosition(P(x - 2.0, y - 0.35))
+            if not free(ink(t), True): miss.append(t.GetText())
         obst.append(ink(t)); b.Add(t)
     for refs, text, how in FRONT:
         bs = [crt(r) for r in refs]
         cb = (min(x[0] for x in bs), min(x[1] for x in bs), max(x[2] for x in bs), max(x[3] for x in bs))
         cx, cy = (cb[0] + cb[2]) / 2, (cb[1] + cb[3]) / 2
-        t = mktext(b, text, pcbnew.F_SilkS)
+        t = mktext(b, text, pcbnew.F_SilkS, size=how[3] if isinstance(how, tuple) and len(how) > 3 else 1.0)
         t.SetPosition(P(0, 0)); w0 = tbox(t); hw, hh = (w0[2] - w0[0]) / 2, (w0[3] - w0[1]) / 2
         cand = []
         if isinstance(how, tuple):   # fixed by hand

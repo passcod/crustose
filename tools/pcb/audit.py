@@ -9,7 +9,7 @@ near = 0
 for q, n in vias:
     for r, p in pads:
         if p.GetDrillSize().x or not p.IsOnLayer(pcbnew.F_Cu): continue
-        if min(p.GetSize().x, p.GetSize().y) > pcbnew.FromMM(2) and r in ('U1', 'U4'): continue   # exposed pads
+        if min(p.GetSize().x, p.GetSize().y) > pcbnew.FromMM(2) and r in ('U1', 'U4', 'U9'): continue   # exposed pads
         c = xy(p.GetPosition()); a = math.radians(p.GetOrientationDegrees()); dx, dy = q[0] - c[0], q[1] - c[1]
         u, v = dx * math.cos(a) - dy * math.sin(a), dx * math.sin(a) + dy * math.cos(a)
         d = math.hypot(max(abs(u) - T(p.GetSize().x) / 2, 0), max(abs(v) - T(p.GetSize().y) / 2, 0)) - 0.2

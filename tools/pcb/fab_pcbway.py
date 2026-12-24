@@ -11,6 +11,8 @@ NOTE = {
     'U7': 'Through-hole; optical input port. Optional in the design, fitted for this quote',
     'J3': 'Debug header. Optional in the design, fitted for this quote',
     'J4': 'RCA coax output. Optional in the design, fitted for this quote',
+    'J5': 'SMD; mouth at the board edge, front collar overhangs the edge by 2 mm',
+    'C37': 'Polarised: + on pad 1', 'C38': 'Polarised: + on pad 1',
     'L1': 'Polarity-marked: dot on pad 1',
 }
 # Package names as the part's datasheet gives them: some KiCad footprints are named for a similar part or carry
@@ -30,6 +32,8 @@ PKG = {
     'LED_LiteOn_LTST-S270KRKT_SideView': 'LTST-S270KRKT, side view', 'SW_Push_1P1T_XKB_TS-1187A': 'SMD 5.1x5.1 mm, TS-1187A',
     'BatteryHolder_MYOUNG_BH-18650-B1BA002': 'BH-18650-B1BA002, SMD',
     'Toslink_TX_Multicomp_MP-FCR6842031T': 'MP-FCR6842031T, through-hole', 'Toslink_RX_Multicomp_MP-FCR6842032R': 'MP-FCR6842032R, through-hole',
+    'Texas_RHB0032E_VQFN-32-1EP_5x5mm_P0.5mm_EP3.45x3.45mm': 'VQFN-32 5x5 mm, 0.5 mm pitch, exposed pad (RHB)',
+    'CP_EIA-3528-21_Kemet-B': 'Tantalum case B, 3528-21', 'Jack_3.5mm_PJ31060-I_Horizontal': 'PJ-31060, SMD',
     'PinHeader_1x06_P2.54mm_Vertical': '1x6 pin header, 2.54 mm, vertical',
 }
 b = pcbnew.LoadBoard(sys.argv[1]); out = sys.argv[2]; os.makedirs(out, exist_ok=True)
@@ -53,7 +57,7 @@ with open(os.path.join(out, 'crustose-bom-pcbway.csv'), 'w', newline='', encodin
     w = csv.writer(fh)
     w.writerow(['Item #', 'Designator', 'Qty', 'Manufacturer', 'Mfg Part #', 'Description / Value', 'Package/Footprint', 'Type', 'LCSC # (reference)', 'Notes'])
     for i, g in enumerate(groups.values(), 1):
-        notes = '; '.join(NOTE[r] for r in g['refs'] if r in NOTE)
+        notes = '; '.join(dict.fromkeys(NOTE[r] for r in g['refs'] if r in NOTE))
         w.writerow([i, ','.join(g['refs']), len(g['refs']), g['m']['mfr'], g['m']['mpn'], '/'.join(g['vals']) + ' - ' + g['m']['desc'].replace('、', ', '),
                     PKG[g['fp']], 'THT' if g['tht'] else 'SMD', g['lcsc'], notes])
 with open(os.path.join(out, 'crustose-cpl-pcbway.csv'), 'w', newline='') as fh:

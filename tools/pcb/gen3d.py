@@ -78,6 +78,18 @@ def led_side(path):
     for sx in (-1, 1): w.box(sx * 0.6, -0.34, sx * 0.825, 0.34, 0, 0.6, METAL, 0.6)
     w.box(-0.35, -0.81, 0.35, -0.34, 0.08, 0.52, RED, 0.8)
     w.save(path)
+def jack(path):
+    """PJ-31060 (HOOYA drawing A2): 6.2 x 12 body 4.0 tall, round collar 2 mm proud of it and 0.6 below the board
+    surface, front tongue 3.0 x 0.95 in the board notch."""
+    w = W(); ax = 1.9
+    w.box(-3.1, -7.15, 3.1, 4.85, 0.02, 4.0, BLACK)
+    w.box(-1.5, -7.15, 1.5, -6.2, -0.4, 0.02, BLACK)
+    w.cyl('y', (0, ax), 2.5, -9.15, -7.15, BLACK, 48)
+    w.cyl('y', (0, ax), 1.8, -9.18, -9.15, DARK, 32)
+    w.cyl('z', (0, 3.4), 0.55, -0.6, 0.02, BLACK, 20)
+    for x, y in ((-3.65, -4.35), (-3.65, -1.65), (-3.65, 3.45), (3.65, -4.35), (3.65, 2.15), (3.65, 4.35)):
+        w.box(x - 0.55, y - 0.5, x + 0.55, y + 0.5, 0, 0.2, GOLD)
+    w.save(path)
 if __name__ == '__main__':
     repo = sys.argv[1]
     holder(os.path.join(repo, 'BatteryHolder_MYOUNG_BH-18650-B1BA002.wrl'))
@@ -90,6 +102,7 @@ if __name__ == '__main__':
         py = sum(pcbnew.ToMM(p.GetPosition().y) for p in m.Pads() if p.GetAttribute() == pcbnew.PAD_ATTRIB_SMD) / max(1, sum(1 for p in m.Pads() if p.GetAttribute() == pcbnew.PAD_ATTRIB_SMD))
         usbc(os.path.join(repo, n + '.wrl'), hy, hy if py < 0 else -hy)   # mouth opposite the SMD pad row
         print(n, 'smd pad row y', round(py, 2))
+    jack(os.path.join(repo, 'Jack_3.5mm_PJ31060-I_Horizontal.wrl'))
     button(os.path.join(repo, 'SW_Push_1P1T_XKB_TS-1187A.wrl'))
     led_side(os.path.join(repo, 'LED_LiteOn_LTST-S270KRKT_SideView.wrl'))
     print('models written')

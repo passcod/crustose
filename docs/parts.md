@@ -15,12 +15,12 @@ economic PCBA; verify at checkout).
 | Y1 | 12 MHz crystal (Pico 2 part) | Abracon ABM8-272-T3 | C20625731 | Ext | 12 051 | 0.40 | 3225-4 |
 | L1 | RP2354 core regulator inductor, 3.3 µH (Pico 2 part, polarity-marked; dot on +1V1) | Abracon AOTA-B201610S3R3-101-T | C42411119 | Ext | 8 357 | 0.35 | 0806 |
 | J1 | USB-C receptacle, 16-pin USB 2.0 | HRO TYPE-C-31-M-12 | C165948 | Ext | 199 352 | 0.19 | SMD |
-| D2 | USB ESD (D+, D−, clamped to +3V3) | SRV05-4-P-T7 | C85364 | Preferred | 71 926 | 0.21 | SOT-23-6 |
+| D2, D9 | ESD: USB (D+, D−, clamped to +3V3) and the 3.5 mm output | SRV05-4-P-T7 | C85364 | Preferred | 71 926 | 0.21 | SOT-23-6 |
 | U1 | Li-ion charger, 4.2 V, set to 367 mA | TP4056-42-ESOP8 | C16581 | Preferred | 147 805 | 0.18 | ESOP-8 |
 | U2 | Cell protector (PUOLOP; pinout checked: 1 OD, 2 VM, 3 OC, 4 TD n/c, 5 VCC, 6 GND) | DW01A | C351410 | Ext | 62 093 | 0.04 | SOT-23-6 |
 | Q2 | Protector dual N-MOSFET (Hongjiacheng; pinout checked: 1 S1, 2/5 D, 3 S2, 4 G2, 6 G1, same as the FS8205A it replaced; 20 V, < 30 mΩ at 4 V) | HJ8205 | C20069150 | Preferred | 25 324 | 0.04 | SOT-23-6 |
 | U3 | 3.3 V LDO, 1 µA Iq, 200 mA | Torex XC6206P332MR-G | C5446 | Basic | 734 728 | 0.13 | SOT-23 |
-| Q1, Q3–Q5 | Reverse-polarity, load sharing, optical TX and RX power switches | AO3401A (P-ch) | C15127 | Basic | 802 514 | 0.08 | SOT-23 |
+| Q1, Q3–Q5, Q7 | Reverse-polarity, load sharing, optical TX and RX and DAC power switches | AO3401A (P-ch) | C15127 | Basic | 802 514 | 0.08 | SOT-23 |
 | Q6 | Turns Q1 on only for a cell the right way round | AO3400A (N-ch) | C20917 | Basic | 1 347 839 | 0.08 | SOT-23 |
 | D1, D3, D4, D6–D8 | VBUS OR (both USB-C), load-sharing, Q3 gate drive from either VBUS, and D8 across Q3 | B5819W SL | C8598 | Basic | 1 715 884 | 0.02 | SOD-123 |
 | D5 | Blocks reverse voltage on LED2 in normal use | 1N4148W | C81598 | Basic | 3 220 576 | 0.01 | SOD-123 |
@@ -28,10 +28,14 @@ economic PCBA; verify at checkout).
 | LED1, LED2 | Red low-battery LED; backwards-cell warning LED. Side view, at the board edge so they shine through a case wall | Lite-On LTST-S270KRKT | C125114 | Ext | 25 915 | 0.04 | 1.65×0.68 mm side view |
 | SW1–SW3 | BOOTSEL, user, reset buttons | TS-1187A-B-A-B | C318884 | Basic | 384 073 | 0.02 | 5.1×5.1 SMD |
 | J2 | Second USB-C, power only (charger left plugged in) | HRO TYPE-C-31-M-17 | C283540 | Ext | 7 774 | 0.20 | SMD 6P |
+| U9 | Stereo DAC with headphone/line drivers (checked 2026-12-24) | TI TLV320DAC3101IRHBR | C2651664 | Ext | 11 779 | 1.76 | VQFN-32 5×5 |
+| U8 | 1.8 V LDO for the DAC core (UMW; its drawing numbers the pins differently from Torex's, but each one is in the same place) | XC6206P182MR | C347373 | Ext | 45 568 | 0.02 | SOT-23 |
+| J5 | 3.5 mm jack, 4-pole, with a switched tip | HOOYA PJ-31060 | C2939583 | Ext | 10 900 | 0.25 | SMD |
+| C37, C38 | 220 µF 6.3 V output capacitors | KYOCERA AVX TLJB227M006R0500 | C30242 | Ext | 104 187 | 0.39 | Tantalum B (3528) |
 | — | Resistors, capacitors | JLC Basic 0402/0603 | — | Basic | — | — | — |
 
-Loading-fee (Ext) parts: U4, Y1, J1, J2, U2, U6, L1, LED1/LED2 → 8 × ≈$3
-an order. Everything else is Basic or Preferred (no loading fee).
+Loading-fee (Ext) parts: U4, Y1, J1, J2, U2, U6, L1, LED1/LED2, and for the
+analogue output U8, U9, J5, C37/C38 → 12 × ≈$3 an order. Everything else is Basic or Preferred (no loading fee).
 
 Basic/Preferred swaps checked on 2026-12-12, using JLC's library-type filter:
 
@@ -68,7 +72,7 @@ alternative, but check its footprint against the -17's before swapping.
 |---|---|---|---|---|
 | U5 | Optical transmitter | Multicomp Pro MP-FCR6842031T | element14 NZ 3712055 / 395890801, NZ$3.36 | **Locked in, ordered.** See below |
 | BT1 | 18650 holder, 180° clip type (takes longer cells than spring holders) | MYOUNG BH-18650-B1BA002 | LCSC C2988620, US$1.47, 2 091 in stock | SMD, 77×21 mm. JLC PCBA can't assemble it (2026-12-12), so it is hand-soldered; the footprint's pads are 1.3 mm longer outward for the iron. Left out of the JLC BOM and CPL |
-| J3 | Debug / UART header (optional) | 1×6 pin header, 2.54 mm | Any | Footprint only: RUN, SWDIO, SWCLK, GND, UART_RX, UART_TX |
+| J3 | Debug / UART header (optional) | 1×6 pin header, 2.54 mm | Any | Footprint only: UART_RX, UART_TX, RUN, SWDIO, SWCLK, GND |
 | J4 | Coax RCA jack (optional) | Same Sky (CUI) RCJ-017, orange, right angle | LCSC C22359757, US$2.21, 35 in stock (any RCJ-01x colour fits) | Footprint `customs:RCA_SameSky_RCJ-01x_Horizontal` from the datasheet's recommended layout. Pads numbered to the KiCad symbol (1 centre, 2 shield); the datasheet numbers them the other way round. Any RCA jack with the same hole layout works |
 | U7 | Optical receiver (optional) | Multicomp Pro MP-FCR6842032R | element14 3958909, about NZ$7.35 | Same family as U5. Pins 1 Vout, 2 GND, 3 Vcc (Cliff FCR6842032R datasheet v1.1), which matches the symbol. 2.7–5.5 V, 16 Mb/s. Footprint `customs:Toslink_RX_Multicomp_MP-FCR6842032R`: same pin and peg holes and moulding as U5. The Cliff FCR684206R (optical receiver + RCA in one, NZ$16.54) was considered and rejected: it costs more than this part plus an RCA jack, stands 29 mm tall, and has a different footprint. JLC has no usable receiver (TORX1350 $27 with 1 in stock, PLR135 and FCR684205R out of stock); the Cliff FCR684205R is NZ$11.68 at element14 |
 
@@ -113,7 +117,8 @@ orientation is read from the drawings.
 
 ## Lifecycle and availability check (2026-12-11)
 
-Everything except U5 (already ordered). JLC stock is from the JLC parts API on
+Everything except U5 (already ordered) and the analogue output's parts, whose
+stock is in the table above. JLC stock is from the JLC parts API on
 this date; lifecycle status is from manufacturer pages where found, otherwise
 distributor listings. Generic Chinese parts (TP4056, DW01A, HJ8205, B5819W,
 1N4148W, TS-1187A, TYPE-C-31-M-12, Uniroyal/Samsung/Fenghua/Yageo
@@ -128,7 +133,7 @@ at risk.
 | Y1 | ABM8-272-T3 | 11 877 | Active (DigiKey) | Regional stock varies elsewhere; fine at JLC |
 | U6 | 74LVC1G157GW,125 | 8 332 | Active (Nexperia) | |
 | U3 | XC6206P332MR-G | 734 914 (Basic) | Active (Arrow) | Torex's NRND notice is for the different XC6207 series |
-| Q1, Q3–Q5 | AO3401A | 804 599 (Basic) | Mixed: AOS lists AO3401 in full production; a few distributors say NRND | Low risk: Basic, huge stock, many pin-compatible second sources at JLC |
+| Q1, Q3–Q5, Q7 | AO3401A | 804 599 (Basic) | Mixed: AOS lists AO3401 in full production; a few distributors say NRND | Low risk: Basic, huge stock, many pin-compatible second sources at JLC |
 | D2 | SRV05-4-P-T7 (ProTek) | 71 858 (Preferred) | No lifecycle data found | Healthy stock |
 | J2 | HRO TYPE-C-31-M-17 | 7 774 | No lifecycle data (generic) | Healthy stock |
 | BT1 | MYOUNG BH-18650-B1BA002 | 2 091 | No lifecycle data | Healthy stock; $1.28 at 10+ |

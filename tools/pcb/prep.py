@@ -1,12 +1,12 @@
 """Describe the placed board for the router (router/main.rs): obstacles, holes, and what to connect.
 prep.py board.kicad_pcb problem.txt"""
 import sys, math, pcbnew
-from place import LINKS
+from place import LINKS, NOTCH
 T = pcbnew.ToMM
 b = pcbnew.LoadBoard(sys.argv[1]); out = []
 LAY = {pcbnew.F_Cu: 'F', pcbnew.B_Cu: 'B'}
 PLANES = ('GND', '+3V3')                        # inner planes: a pad only needs a via
-POWER = ('VBUS', 'VIN', 'VSYS', 'VBAT', '/CELL+', '/CELL-', '/VBUS2', 'Net-(Q4-D)', 'Net-(Q5-D)', 'Net-(U7-VCC)')
+POWER = ('VBUS', 'VIN', 'VSYS', 'VBAT', '/CELL+', '/CELL-', '/VBUS2', 'Net-(Q4-D)', 'Net-(Q5-D)', 'Net-(U7-VCC)', 'DAC_3V3', '/HP_L', '/LINE_L')
 WIDE = {n: 0.3 for n in POWER} | {'Net-(U4-USB_DM)': 0.25, 'Net-(U4-USB_DP)': 0.25}
 def width(net): return WIDE.get(net, 0.2)
 def poly(ps):
@@ -45,6 +45,7 @@ for z in sorted(b.Zones(), key=lambda z: (z.GetNetname(), z.GetLayer(), pos(z.Ge
     pts = poly(z.Outline()); items.append((num(z), LAY[z.GetLayer()], [], pts, 'pour', False)); out.append(f'POUR {num(z)} {LAY[z.GetLayer()]} {fmt(pts)}')
 # no tracks under metal connector shells, or close to screw heads and pegs
 for r in ((100, 113.9, 106.0, 123.1), (141.4, 100, 150.6, 105.4)): out.append(f'KEEP F {fmt([(r[0], r[1]), (r[2], r[1]), (r[2], r[3]), (r[0], r[3])])}')
+for L in 'FB': out.append(f'KEEP {L} {NOTCH[0] - 0.8} 100 {NOTCH[1] + 0.8} 100 {NOTCH[1] + 0.8} {100.8 + NOTCH[2]} {NOTCH[0] - 0.8} {100.8 + NOTCH[2]}')
 for f in FPS:
     if f.GetReference().startswith('H'):
         x, y = T(f.GetPosition().x), T(f.GetPosition().y)
@@ -80,7 +81,7 @@ for net, cs in sorted(comps.items(), key=lambda c: name[c[0]]):
                     if len(c) > 1 and it[4].startswith('U4'): continue
                     if it[2][0] in seen: continue
                     seen.add(it[2][0])
-                    out.append(f"FAN {net} {0.2 if it[4].startswith(('U4', 'U6')) else 0.3} {fmt(it[2])} {it[4]}")
+                    out.append(f"FAN {net} {0.2 if it[4].startswith(('U4', 'U6', 'U9')) else 0.3} {fmt(it[2])} {it[4]}")
         continue
     whole = {}; keep = []
     for c in cs.values():
