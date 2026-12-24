@@ -1,7 +1,7 @@
 """Describe the placed board for the router (router/main.rs): obstacles, holes, and what to connect.
 prep.py board.kicad_pcb problem.txt"""
 import sys, math, pcbnew
-from place import LINKS, NOTCH
+from place import LINKS, NOTCH, NOCU
 T = pcbnew.ToMM
 b = pcbnew.LoadBoard(sys.argv[1]); out = []
 LAY = {pcbnew.F_Cu: 'F', pcbnew.B_Cu: 'B'}
@@ -31,7 +31,7 @@ for f in FPS:
         layers = 'FB' if d else 'F'; pts = poly(ps)
         out.append(f"{'NPTH' if npth else 'PAD'} {net} {layers} {'th' if d else 'smd'} {fmt(pts)}")
         if d: out.append(f'HOLE {q[0]:.4f} {q[1]:.4f} {d:.3f}')
-        if net and not npth: items.append((net, layers, [q], pts, f'{f.GetReference()}.{p.GetNumber()}', bool(d) and p.GetNetname() in PLANES))
+        if net and not npth and not (p.GetNumber() == 'MP' and p.GetNetname() == 'GND'): items.append((net, layers, [q], pts, f'{f.GetReference()}.{p.GetNumber()}', bool(d) and p.GetNetname() in PLANES))
 for t in sorted(b.GetTracks(), key=lambda t: (t.GetClass(), t.GetNetname(), pos(t.GetStart()), pos(t.GetEnd()))):
     net = num(t)
     if t.GetClass() == 'PCB_VIA':
@@ -43,8 +43,9 @@ for t in sorted(b.GetTracks(), key=lambda t: (t.GetClass(), t.GetNetname(), pos(
 for z in sorted(b.Zones(), key=lambda z: (z.GetNetname(), z.GetLayer(), pos(z.GetPosition()), z.GetAssignedPriority())):
     if z.GetIsRuleArea() or z.GetLayer() not in LAY: continue
     pts = poly(z.Outline()); items.append((num(z), LAY[z.GetLayer()], [], pts, 'pour', False)); out.append(f'POUR {num(z)} {LAY[z.GetLayer()]} {fmt(pts)}')
-# no tracks under metal connector shells, or close to screw heads and pegs
-for r in ((100, 113.9, 106.0, 123.1), (141.4, 100, 150.6, 105.4)): out.append(f'KEEP F {fmt([(r[0], r[1]), (r[2], r[1]), (r[2], r[3]), (r[0], r[3])])}')
+# no tracks under metal connector shells or the buttons' fronts, close to screw heads and pegs, or where the debug
+# header's GND pin needs room for its thermal spokes
+for r in ((100, 113.9, 106.0, 123.1), (141.4, 100, 150.6, 105.4), (139.5, 114.0, 140.4, 116.2), *NOCU): out.append(f'KEEP F {fmt([(r[0], r[1]), (r[2], r[1]), (r[2], r[3]), (r[0], r[3])])}')
 for L in 'FB': out.append(f'KEEP {L} {NOTCH[0] - 0.8} 100 {NOTCH[1] + 0.8} 100 {NOTCH[1] + 0.8} {100.8 + NOTCH[2]} {NOTCH[0] - 0.8} {100.8 + NOTCH[2]}')
 for f in FPS:
     if f.GetReference().startswith('H'):

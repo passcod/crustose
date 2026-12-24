@@ -12,6 +12,7 @@ NOTE = {
     'J3': 'Debug header. Optional in the design, fitted for this quote',
     'J4': 'RCA coax output. Optional in the design, fitted for this quote',
     'J5': 'SMD; mouth at the board edge, front collar overhangs the edge by 2 mm',
+    'SW1': 'Side push: button faces out over the board edge', 'SW2': 'Side push: button faces out over the board edge', 'SW3': 'Side push: button faces out over the board edge',
     'C37': 'Polarised: + on pad 1', 'C38': 'Polarised: + on pad 1',
     'L1': 'Polarity-marked: dot on pad 1',
 }
@@ -29,7 +30,7 @@ PKG = {
     'QFN-60-1EP_7x7mm_P0.4mm_EP3.4x3.4mm': 'QFN-60 7x7 mm, 0.4 mm pitch, exposed pad',
     'Crystal_SMD_3225-4Pin_3.2x2.5mm': 'SMD 3225, 4-pin (3.2x2.5 mm)',
     'USB_C_Receptacle_HRO_TYPE-C-31-M-12': 'TYPE-C-31-M-12, SMD', 'USB_C_Receptacle_HRO_TYPE-C-31-M-17': 'TYPE-C-31-M-17, SMD',
-    'LED_LiteOn_LTST-S270KRKT_SideView': 'LTST-S270KRKT, side view', 'SW_Push_1P1T_XKB_TS-1187A': 'SMD 5.1x5.1 mm, TS-1187A',
+    'LED_LiteOn_LTST-S270KRKT_SideView': 'LTST-S270KRKT, side view', 'SW_Alps_SKRTLAE010_SidePush': 'SKRTLAE010, SMD, side push',
     'BatteryHolder_MYOUNG_BH-18650-B1BA002': 'BH-18650-B1BA002, SMD',
     'Toslink_TX_Multicomp_MP-FCR6842031T': 'MP-FCR6842031T, through-hole', 'Toslink_RX_Multicomp_MP-FCR6842032R': 'MP-FCR6842032R, through-hole',
     'Texas_RHB0032E_VQFN-32-1EP_5x5mm_P0.5mm_EP3.45x3.45mm': 'VQFN-32 5x5 mm, 0.5 mm pitch, exposed pad (RHB)',

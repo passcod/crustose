@@ -251,9 +251,9 @@ x, y = P(U4, 'RUN'); W((x, y), (x - 2, y)); lab('RUN', x - 2, y, 180)
 # BOOTSEL
 x, y = P(U4, '~{QSPI_SS}'); W((x, y), (x - 2, y))
 R18 = Rh('1k', x - 3.5, y, True, fp=R0402, lcsc=LC['R1k'])
-SW2 = sym('Switch:SW_Push', 'SW', 'BOOTSEL', x - 10, y, fp='Button_Switch_SMD:SW_Push_1P1T_XKB_TS-1187A', lcsc='C318884',
-          ref_at=(g(x - 10, y + 1.6)[0], g(x - 10, y + 1.6)[1], None), val_at=(g(x - 10, y + 2.6)[0], g(x - 10, y + 2.6)[1], None))
-W(P(R18, '1'), P(SW2, '2')); W(P(SW2, '1'), (x - 16, y), (x - 16, y + 1)); gnd(x - 16, y + 1)
+SW2 = sym('Customs:SKRTLAE010', 'SW', 'BOOTSEL', x - 12, y, mirror='y', fp='customs:SW_Alps_SKRTLAE010_SidePush', lcsc='C110293',
+          ref_at=(*g(x - 11.5, y + 1.7), 'right'), val_at=(*g(x - 11.5, y + 2.6), 'right'))
+W(P(R18, '1'), P(SW2, '2')); W(P(SW2, '1'), (x - 16, y), (x - 16, y + 1.5), P(SW2, 'MP')); gnd(x - 16, y + 1.5)
 for pin in ('QSPI_SCLK', 'QSPI_SD0', 'QSPI_SD1', 'QSPI_SD2', 'QSPI_SD3'): nc(*P(U4, pin))
 # crystal
 xin = P(U4, 'XIN'); xout = P(U4, 'XOUT')
@@ -309,10 +309,10 @@ for pin, name in zip('123456', ['UART_RX', 'UART_TX', 'RUN', 'SWDIO', 'SWCLK', '
 bx, by = 32, 92
 txt('User button and status LED', bx + 4, by - 4, size=1.27)
 lab('BTN', bx, by, 180)
-SW1 = sym('Switch:SW_Push', 'SW', 'USER', bx + 5, by, fp='Button_Switch_SMD:SW_Push_1P1T_XKB_TS-1187A', lcsc='C318884',
-          ref_at=(g(bx + 5, by - 2.2)[0], g(bx + 5, by - 2.2)[1], None), val_at=(g(bx + 5, by + 1.6)[0], g(bx + 5, by + 1.6)[1], None))
-W((bx, by), P(SW1, '1'))
-W(P(SW1, '2'), (bx + 13, by), (bx + 13, by + 1)); gnd(bx + 13, by + 1)
+SW1 = sym('Customs:SKRTLAE010', 'SW', 'USER', bx + 5, by, fp='customs:SW_Alps_SKRTLAE010_SidePush', lcsc='C110293',
+          ref_at=(*g(bx + 5, by - 2.2), None), val_at=(*g(bx + 5, by + 2.2), None))
+W((bx, by), P(SW1, '2'))
+W(P(SW1, '1'), (bx + 13, by), (bx + 13, by + 1.5), P(SW1, 'MP')); gnd(bx + 13, by + 1.5)
 lab('LED', bx, by + 5, 180); 
 R19 = R('1k', bx + 2.5, by + 5, 90, lcsc=LC['R1k'])
 W((bx, by + 5), P(R19, '1'))
@@ -460,9 +460,9 @@ R('3k', vx, vy + 4.5, fp=R0603, lcsc=LC['R3k']); gnd(vx, vy + 6)
 # reset button
 zx, zy = 49, 92
 lab('RUN', zx, zy, 180)
-SW3 = sym('Switch:SW_Push', 'SW', 'RESET', zx + 4, zy, fp='Button_Switch_SMD:SW_Push_1P1T_XKB_TS-1187A', lcsc='C318884',
-          ref_at=(g(zx + 4, zy - 2.2)[0], g(zx + 4, zy - 2.2)[1], None), val_at=(g(zx + 4, zy + 1.6)[0], g(zx + 4, zy + 1.6)[1], None))
-W((zx, zy), P(SW3, '1')); W(P(SW3, '2'), (zx + 7, zy), (zx + 7, zy + 1)); gnd(zx + 7, zy + 1)
+SW3 = sym('Customs:SKRTLAE010', 'SW', 'RESET', zx + 4, zy, fp='customs:SW_Alps_SKRTLAE010_SidePush', lcsc='C110293',
+          ref_at=(*g(zx + 4, zy - 2.2), None), val_at=(*g(zx + 4, zy + 2.2), None))
+W((zx, zy), P(SW3, '2')); W(P(SW3, '1'), (zx + 7, zy), (zx + 7, zy + 1.5), P(SW3, 'MP')); gnd(zx + 7, zy + 1.5)
 
 # =====================================================================
 # Analogue output: DAC + headphone / line driver, 3.5 mm jack

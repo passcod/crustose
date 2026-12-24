@@ -96,11 +96,11 @@ FRONT = [  # (anchor footprints, label, preferred (x, y, angle) or None to searc
     (('U7',), 'OPTICAL IN', (114.75, 105.3, 90)),
     (('J2',), 'USB POWER', (151.95, 104.1, 90, 0.8)),   # between the port and the jack
     (('U5', 'J4'), 'AUDIO OUT', (190.4, 113.38, 0)),    # one label for both outputs, between them
-    (('SW2',), 'USER', (172.7, 106.7, 0)),
+    (('SW2',), 'USER', (171.5, 105.0, 0)),
     (('J5',), 'LINE\nPHONES', (162.55, 106.1, 90, 0.8)),
     (('LED1',), 'LOW\nBATT', (165.75, 103.75, 0)),
-    (('SW1',), 'BOOT', (122.75, 107.15, 0)),
-    (('SW3',), 'RESET', (128.8, 107.15, 0)),
+    (('SW1',), 'BOOT', (123.0, 105.0, 0)),
+    (('SW3',), 'RESET', (129.85, 105.0, 0)),
     (('J3',), 'DEBUG', (138.85, 117.37, 0)),
     (('LED2',), '! POLA\nRITY !', (106.7, 132.4, 0)),   # beside the cell-reversed LED: between H1 and the holder body, over the + tab's tracks (checked by hand)
 ]

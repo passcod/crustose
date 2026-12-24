@@ -2,7 +2,7 @@
 body stroke 0 / fill background, pin length 2.54, fonts 1.27, pins in
 <NAME>_0_0, graphics in <NAME>_1_1, Reference below body with Value under it,
 stacked supply pins with only one visible, no-connect pins hidden."""
-import os, sys
+import os, re, sys
 sys.path.insert(0, os.path.dirname(__file__) + '/..')
 from sexp import parse, find, first, unq
 from kisch import dump, q, num
@@ -57,10 +57,20 @@ def power_clone(src_lib, src, name):
                   'Power symbol creates a global label with name \\"%s\\"' % name)
     return '\t' + t
 
+def side_button(src_lib):
+    """Alps SKRTLAE010: the stock shielded button, renumbered to its footprint. The two outer terminals are joined
+    inside (both pad 1, on the right here), the middle one is 2, the metal frame's tabs are MP."""
+    root = parse(open(src_lib).read())[0]
+    t = dump({unq(x[1]): x for x in find(root, 'symbol')}['SW_Push_Shielded'], 1).replace('SW_Push_Shielded', 'SKRTLAE010')
+    for a, b in (('1', 'x'), ('2', '1'), ('x', '2'), ('SH', 'MP')):
+        t, n = re.subn(r'(\(number\s+)"%s"' % a, r'\g<1>"%s"' % b, t); assert n == 1, (a, n)
+    return '\t' + t
+
 def build(kicad_symbols, out):
     parts = []
     for n in ('VIN', 'VSYS', 'VBAT', 'DAC_3V3'):
         parts.append(power_clone(os.path.join(kicad_symbols, 'power.kicad_sym'), 'VBUS', n))
+    parts.append(side_button(os.path.join(kicad_symbols, 'Switch.kicad_sym')))
     # FS8205A (TECH PUBLIC, LCSC C2830320), SOT-23-6. From the TECH PUBLIC
     # FS8205A datasheet page 1 package drawing: pin-1 dot at S1, front row
     # 1 S1, 2 D1/D2, 3 S2; back row 4 G2, 5 D1/D2, 6 G1.

@@ -98,7 +98,7 @@ class Sch:
     def sym(self, lib_id, ref, value, x, y, rot=0, fp=None, lcsc=None, dnp=False, desc=None,
             fields=None, in_bom=True, ref_at=None, val_at=None, mirror=None):
         if lib_id not in self.used: self.used[lib_id] = self.libs.get(lib_id)
-        s = Sym(self, lib_id, ref, value, x, y, rot, fp, lcsc, dnp, desc, fields or {}, in_bom, ref_at, val_at)
+        s = Sym(self, lib_id, ref, value, x, y, rot, fp, lcsc, dnp, desc, fields or {}, in_bom, ref_at, val_at, mirror)
         self.syms.append(s)
         for p in s.pins:
             self._u(('pin', ref, p['num']), ('pt', s.pt(p['num'])))
@@ -222,8 +222,9 @@ def prop(name, value, x, y, rot=0, hide=False, justify=None):
             '\t\t\t(effects\n\t\t\t\t(font\n\t\t\t\t\t(size 1.27 1.27)\n\t\t\t\t)%s\n\t\t\t)\n\t\t)') % (q(name), q(value), num(x), num(y), rot, h, j)
 
 class Sym:
-    def __init__(self, sch, lib_id, ref, value, x, y, rot, fp, lcsc, dnp, desc, fields, in_bom, ref_at, val_at):
-        self.sch = sch; self.lib_id = lib_id; self.ref = ref; self.x = x; self.y = y; self.rot = rot
+    def __init__(self, sch, lib_id, ref, value, x, y, rot, fp, lcsc, dnp, desc, fields, in_bom, ref_at, val_at, mirror=None):
+        assert not mirror or (mirror == 'y' and rot == 0)   # left-right flip only
+        self.mirror = mirror; self.sch = sch; self.lib_id = lib_id; self.ref = ref; self.x = x; self.y = y; self.rot = rot
         d = sch.used[lib_id]
         self.dprops = {unq(p[1]): unq(p[2]) for p in find(d, 'property')}
         self.value = value if value is not None else self.dprops.get('Value', '')
@@ -236,6 +237,7 @@ class Sym:
         for p in self.pins: self.byname.setdefault(p['name'], p)
 
     def _xf(self, px, py):
+        if self.mirror: px = -px
         a = math.radians(self.rot)
         rx = px * math.cos(a) - py * math.sin(a)
         ry = px * math.sin(a) + py * math.cos(a)
@@ -250,8 +252,8 @@ class Sym:
         ux = uid('s', self.ref)
         isp = self.ref.startswith('#')
         L = []
-        L.append('\t(symbol\n\t\t(lib_id %s)\n\t\t(at %s %s %d)\n\t\t(unit 1)\n\t\t(body_style 1)\n\t\t(exclude_from_sim no)'
-                 % (q(self.lib_id), num(self.x), num(self.y), self.rot))
+        L.append('\t(symbol\n\t\t(lib_id %s)\n\t\t(at %s %s %d)%s\n\t\t(unit 1)\n\t\t(body_style 1)\n\t\t(exclude_from_sim no)'
+                 % (q(self.lib_id), num(self.x), num(self.y), self.rot, '\n\t\t(mirror y)' if self.mirror else ''))
         L.append('\t\t(in_bom %s)\n\t\t(on_board %s)\n\t\t(in_pos_files %s)\n\t\t(dnp %s)\n\t\t(uuid %s)'
                  % ('yes' if self.in_bom else 'no', 'no' if isp else 'yes', 'no' if isp else 'yes',
                     'yes' if self.dnp else 'no', q(ux)))

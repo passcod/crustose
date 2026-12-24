@@ -19,6 +19,7 @@ for side in top bottom; do r --side $side --floor -w 2400 -h 1400 --zoom 1.15 -o
 r --rotate "-35,0,-25" --floor -w 2400 -h 1600 -o render-iso.png
 for side in left right; do r --side $side -w 3200 -h 1600 --zoom 2.2 -o render-$side.png; done
 r --rotate "-60,0,60" --floor -w 2400 -h 1600 --zoom 1.25 -o render-left-iso.png
-r --rotate "-60,0,-60" --floor -w 2400 -h 1600 --zoom 1.25 -o render-right-iso.png'
+r --rotate "-60,0,-60" --floor -w 2400 -h 1600 --zoom 1.25 -o render-right-iso.png
+r --rotate "-50,0,180" --floor -w 2000 -h 1200 --zoom 1.3 -o render-topedge.png'
 for side in left right; do convert "$W/render-$side.png" -trim -bordercolor white -border 60 "$W/render-$side.png"; done   # ImageMagick: crop edge views to the board
 cp "$W"/render-*.png "$R/fab/"

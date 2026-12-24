@@ -5,7 +5,7 @@ from place import reg
 b = pcbnew.LoadBoard(sys.argv[1]); MM, T = pcbnew.FromMM, pcbnew.ToMM
 V = lambda x, y: pcbnew.VECTOR2I(MM(x), MM(y))
 LAY = {'F': pcbnew.F_Cu, 'B': pcbnew.B_Cu}
-SOLID = [('Q2', '3'), ('J2', 'SH'), ('U1', '3'), ('C19', '2'), ('C14', '2'), ('U9', '16'), ('C31', '2')]
+SOLID = [('Q2', '3'), ('J2', 'SH'), ('U1', '3'), ('C19', '2'), ('C14', '2'), ('U9', '16'), ('C31', '2'), ('C18', '2'), ('SW1', 'MP'), ('SW2', 'MP'), ('SW3', 'MP')]
 gnd = b.FindNet('GND'); DRILL, DIA = 0.3, 0.4
 def mkvia(x, y, net):
     v = pcbnew.PCB_VIA(b); v.SetPosition(V(x, y)); v.SetWidth(MM(DIA)); v.SetDrill(MM(DRILL)); v.SetNet(net); b.Add(v)
@@ -34,7 +34,6 @@ for layer in (pcbnew.F_Cu, pcbnew.B_Cu):
 for ref, num in SOLID:
     for p in b.FindFootprintByReference(ref).Pads():
         if p.GetNumber() == num and p.GetNetname() == 'GND': p.SetLocalZoneConnection(pcbnew.ZONE_CONNECTION_FULL)
-
 import silk; silk.labels(b); silk.fix(b); silk.fab(b)   # port labels first, then references around them
 
 # --- stitching: GND vias where both outer pours have room, clear of every pad and hole

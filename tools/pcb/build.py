@@ -2,7 +2,7 @@
 import pcbnew, sys, math, json
 import os
 import netlist
-from place import PLACE, BOARD, NOTCH, MECH, POURS, VIAS, TRACKS, BRIDGES, reg
+from place import PLACE, BOARD, NOTCH, NOCU, MECH, POURS, VIAS, TRACKS, BRIDGES, reg
 OUT = sys.argv[1]
 comps, nets = netlist.load(os.environ.get('NETLIST', 'sch/net.net'))
 b = pcbnew.BOARD()
@@ -130,6 +130,13 @@ for off in (z.SetDoNotAllowTracks, z.SetDoNotAllowVias, z.SetDoNotAllowPads, z.S
 o = z.Outline(); o.NewOutline()
 for x, y in ((101.7, 96.95), (101.7, 91.8), (103.2, 91.8), (103.2, 93.9), (102.75, 94.15), (102.75, 96.95)): o.Append(*[mm(v) for v in T(x, y)])
 b.Add(z)
+for xa, ya, xb, yb in NOCU:
+    z = pcbnew.ZONE(b); z.SetIsRuleArea(True); z.SetZoneName('button'); z.SetLayer(pcbnew.F_Cu)
+    for off in (z.SetDoNotAllowPads, z.SetDoNotAllowFootprints): off(False)
+    for on in (z.SetDoNotAllowTracks, z.SetDoNotAllowVias, z.SetDoNotAllowZoneFills): on(True)
+    o = z.Outline(); o.NewOutline()
+    for x, y in ((xa, ya), (xb, ya), (xb, yb), (xa, yb)): o.Append(mm(x), mm(y))
+    b.Add(z)
 # power pours, their vias, and the hand-drawn tracks from place.py
 LAY = {'F.Cu': pcbnew.F_Cu, 'B.Cu': pcbnew.B_Cu}
 for i, (net, layer, pts) in enumerate(POURS):

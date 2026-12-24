@@ -26,7 +26,7 @@ economic PCBA; verify at checkout).
 | D5 | Blocks reverse voltage on LED2 in normal use | 1N4148W | C81598 | Basic | 3 220 576 | 0.01 | SOD-123 |
 | U6 | 2:1 S/PDIF source mux (optical in vs. generated; pinout checked, Nexperia Rev. 12) | 74LVC1G157GW | C135822 | Ext | — | 0.21 | SC-88 / TSSOP-6 |
 | LED1, LED2 | Red low-battery LED; backwards-cell warning LED. Side view, at the board edge so they shine through a case wall | Lite-On LTST-S270KRKT | C125114 | Ext | 25 915 | 0.04 | 1.65×0.68 mm side view |
-| SW1–SW3 | BOOTSEL, user, reset buttons | TS-1187A-B-A-B | C318884 | Basic | 384 073 | 0.02 | 5.1×5.1 SMD |
+| SW1–SW3 | BOOTSEL, user, reset buttons, side push (checked 2026-12-24; JLC has no Basic or Preferred side-push button) | Alps SKRTLAE010 | C110293 | Ext | 46 241 | 0.14 | 4.5×3.4 SMD, guide bosses |
 | J2 | Second USB-C, power only (charger left plugged in) | HRO TYPE-C-31-M-17 | C283540 | Ext | 7 774 | 0.20 | SMD 6P |
 | U9 | Stereo DAC with headphone/line drivers (checked 2026-12-24) | TI TLV320DAC3101IRHBR | C2651664 | Ext | 11 779 | 1.76 | VQFN-32 5×5 |
 | U8 | 1.8 V LDO for the DAC core (UMW; its drawing numbers the pins differently from Torex's, but each one is in the same place) | XC6206P182MR | C347373 | Ext | 45 568 | 0.02 | SOT-23 |
@@ -34,8 +34,8 @@ economic PCBA; verify at checkout).
 | C37, C38 | 220 µF 6.3 V output capacitors | KYOCERA AVX TLJB227M006R0500 | C30242 | Ext | 104 187 | 0.39 | Tantalum B (3528) |
 | — | Resistors, capacitors | JLC Basic 0402/0603 | — | Basic | — | — | — |
 
-Loading-fee (Ext) parts: U4, Y1, J1, J2, U2, U6, L1, LED1/LED2, and for the
-analogue output U8, U9, J5, C37/C38 → 12 × ≈$3 an order. Everything else is Basic or Preferred (no loading fee).
+Loading-fee (Ext) parts: U4, Y1, J1, J2, U2, U6, L1, LED1/LED2, SW1–SW3, and for
+the analogue output U8, U9, J5, C37/C38 → 13 × ≈$3 an order. Everything else is Basic or Preferred (no loading fee).
 
 Basic/Preferred swaps checked on 2026-12-12, using JLC's library-type filter:
 
@@ -121,7 +121,7 @@ Everything except U5 (already ordered) and the analogue output's parts, whose
 stock is in the table above. JLC stock is from the JLC parts API on
 this date; lifecycle status is from manufacturer pages where found, otherwise
 distributor listings. Generic Chinese parts (TP4056, DW01A, HJ8205, B5819W,
-1N4148W, TS-1187A, TYPE-C-31-M-12, Uniroyal/Samsung/Fenghua/Yageo
+1N4148W, TYPE-C-31-M-12, Uniroyal/Samsung/Fenghua/Yageo
 passives) have no published lifecycle data; their JLC stock (tens of
 thousands to millions, mostly Basic) is the meaningful signal, and none is
 at risk.

@@ -38,7 +38,7 @@
 37,"R27,R39",2,UNI-ROYAL,0402WGF1004TCE,1M - -55℃~+155℃ 1MΩ 50V 62.5mW Thick Film Resistor ±1% ±100ppm/℃ 0402 Chip Resistor - Surface Mount,0402 (1005 metric),SMD,C26083,
 38,R28,1,UNI-ROYAL,0402WGF1003TCE,100k - -55℃~+155℃ 100kΩ 50V 62.5mW Thick Film Resistor ±1% ±100ppm/℃ 0402 Chip Resistor - Surface Mount,0402 (1005 metric),SMD,C25741,
 39,"R36,R37",2,UNI-ROYAL,0402WGF4702TCE,47k - -55℃~+155℃ 47kΩ 50V 62.5mW Thick Film Resistor ±1% ±100ppm/℃ 0402 Chip Resistor - Surface Mount,0402 (1005 metric),SMD,C25792,
-40,"SW1,SW2,SW3",3,XKB Connection,TS-1187A-B-A-B,"BOOTSEL/USER/RESET - -30℃~+85℃ 1.5mm 1.6N 100,000 cycles 12V 5.1mm 5.1mm 50mA Gold No Round Button SPST Surface Mount,Vertical Without Bracket SMD-4P,5.1x5.1mm Tactile Switches","SMD 5.1x5.1 mm, TS-1187A",SMD,C318884,
+40,"SW1,SW2,SW3",3,Alps Alpine,SKRTLAE010,"BOOTSEL/USER/RESET - Side-push tactile switch, 1.6 N, 0.2 mm travel, guide bosses, 4.5x3.4x3.3 mm SMD","SKRTLAE010, SMD, side push",SMD,C110293,Side push: button faces out over the board edge
 41,U1,1,TOPPOWER (Nanjing),TP4056-42-ESOP8,TP4056 - -40℃~+85℃ 1 1A 2uA 4.2V 4V~8V Charging IC Lithium Battery Support ESOP-8 Battery Management,"ESOP-8 (SOIC-8, exposed pad)",SMD,C16581,
 42,U2,1,PUOLOP,DW01A,DW01A - -40℃~+85℃ 1 2.5V 300mV~10V 3uA 4.3V Protection IC Support SOT-23-6L Battery Management,SOT-23-6,SMD,C351410,
 43,U3,1,Torex Semicon,XC6206P332MR-G,"XC6206P332MR - -40℃~+85℃@(Ta) 1 1uA 200mA 3.3V 6V Fixed Over Current Protection Positive SOT-23-3L Voltage Regulators - Linear, Low Drop Out (LDO) Regulators",SOT-23,SMD,C5446,

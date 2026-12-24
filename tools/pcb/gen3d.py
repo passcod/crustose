@@ -66,10 +66,15 @@ def usbc(path, hy, mouth):
     w.box(-4.47, -hy, 4.47, hy, 0, 3.26, METAL, 0.6)
     w.box(-3.6, mouth - 0.05 if mouth > 0 else mouth, 3.6, mouth if mouth > 0 else mouth + 0.05, 0.6, 2.66, DARK)
     w.save(path)
-def button(path):
+def button_side(path):
+    """Alps SKRTLAE010: 4.5 x 2.56 x 3.3 body, 2 mm button 0.84 proud at 1.7 up, two guide bosses."""
     w = W()
-    w.box(-2.6, -2.6, 2.6, 2.6, 0, 1.0, METAL, 0.6)
-    w.cyl('z', (0, 0), 1.05, 1.0, 1.5, BLACK, 24)
+    w.box(-2.1, -1.35, 2.1, 1.0, 0.05, 3.2, BLACK)
+    w.box(-2.25, 1.0, 2.25, 1.21, 0, 3.3, METAL, 0.6)
+    for s in (-1, 1):
+        w.box(s * 2.1, -0.35, s * 2.25, 1.0, 0.7, 3.2, METAL, 0.6); w.box(s * 2.1, -0.35, s * 2.25, 0.35, -0.45, 0.7, METAL, 0.6)
+    for x, h in ((-1.225, 0.325), (0, 0.25), (1.225, 0.325)): w.box(x - h, -1.5, x + h, -1.35, 0, 0.3, METAL, 0.6)
+    w.cyl('y', (0, 1.7), 1.0, 1.21, 2.05, BLACK, 32)
     w.save(path)
 def led_side(path):
     """LTST-S270KRKT: 1.65 x 0.68 x 0.6 body, clear lens 0.47 proud towards -Y, tin end caps."""
@@ -103,6 +108,6 @@ if __name__ == '__main__':
         usbc(os.path.join(repo, n + '.wrl'), hy, hy if py < 0 else -hy)   # mouth opposite the SMD pad row
         print(n, 'smd pad row y', round(py, 2))
     jack(os.path.join(repo, 'Jack_3.5mm_PJ31060-I_Horizontal.wrl'))
-    button(os.path.join(repo, 'SW_Push_1P1T_XKB_TS-1187A.wrl'))
+    button_side(os.path.join(repo, 'SW_Alps_SKRTLAE010_SidePush.wrl'))
     led_side(os.path.join(repo, 'LED_LiteOn_LTST-S270KRKT_SideView.wrl'))
     print('models written')

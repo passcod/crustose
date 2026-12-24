@@ -18,7 +18,7 @@ PLACE = {
     'J2': (146.0, 103.40, 180),   # power-only USB-C, mouth up, shell flush with the edge as its drawing has it
     'U5': (187.55, 106.5, 270),   # optical out, opening right: body flush, port collar 2.3 mm over the edge
     'J4': (187.3, 119.65, 270),    # RCA: barrel tip flush with the edge (recessed behind a case wall)
-    'SW1': (122.75, 103.4, 0), 'SW3': (130.3, 103.4, 0), 'SW2': (171.5, 103.4, 0),
+    'SW1': (123.0, 101.8, 180), 'SW3': (130.5, 101.8, 180), 'SW2': (171.5, 101.8, 180),   # side-push, buttons 0.24 mm past the top edge
     'LED1': (165.75, 101.05, 0),   # side-view, lens towards the top edge
     'LED2': (101.05, 133.7, 90),  # side-view, lens out of the left edge beside the holder's + end
     'J3': (138.85, 102.3, 0),      # pin order follows the chip's: nothing crosses
@@ -70,6 +70,8 @@ PLACE = {
     'R15': (132.0, 121.7, 180), 'R16': (135.4, 121.7, 180), 'R19': (168.9, 106.7, 0),
     'TP7': (132.4, 108.5, 0), 'TP8': (175.6, 112.98, 0),
 }
+# No copper under the front of the side-push buttons (their datasheet): boxes on F.Cu
+NOCU = [(PLACE[r][0] - 1.0, PLACE[r][1] - 1.5, PLACE[r][0] + 1.0, PLACE[r][1] - 0.3) for r in ('SW1', 'SW2', 'SW3')]
 # Board-only mechanical parts: ref -> (footprint, x, y). Strips beside the holder ends.
 MECH = {
     'H1': ('customs:MountingHole_2.7mm_M2.5_Compact', 102.6, 128.5),

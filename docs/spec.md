@@ -335,7 +335,7 @@ Stackup and rules:
   with GND pours on both outer layers.
 - Design rules from tamanu-iti-hat (JLC 4-layer capabilities): 0.1 mm
   clearance, 0.16 mm minimum track, 0.4/0.3 mm vias, 0.2 mm hole clearance,
-  0.5 mm copper-to-edge. Routed with 0.19 mm clearance, and checked at 0.15.
+  0.3 mm copper-to-edge (only the buttons' tabs use it; planes and pours keep 0.5). Routed with 0.19 mm clearance, and checked at 0.15.
 - Power (VBUS, VIN, VSYS, VBAT, the cell, the LDO output) is poured copper,
   joined between layers by rows of vias inside the pours. Low-current taps
   off those nets are 0.3 mm tracks, USB 0.25 mm, everything else 0.2 mm.
@@ -364,7 +364,12 @@ Placement:
 - Top long edge: USB-C power J2, the 3.5 mm jack J5, low-battery LED1, the
   buttons BOOT (SW1), RESET (SW3) and USER (SW2). J5's body is flush with the
   edge and its round collar stands 2 mm proud. It is 12 mm from J2, so a
-  chunky plug and a USB cable fit side by side. The debug header J3 is between RESET and J2.
+  chunky plug and a USB cable fit side by side. The buttons are side-push
+  (Alps SKRTLAE010): they face out of the edge like the LED and the ports, so
+  the case needs nothing on its top face. Each button is 2 mm round, centred
+  1.7 mm above the board, and stands 0.24 mm past the edge for 0.2 mm of travel: enough
+  to press on the bare board; a case wants a small plunger or a flexing tab in
+  front of it. The debug header J3 is between RESET and J2.
 - Bottom long edge: the 18650 holder BT1, with + on the left.
 - Both LEDs are side-view (Lite-On LTST-S270KRKT), at the board edge with
   the lens facing out, so they shine through the case wall: LED1 on the top
@@ -424,9 +429,9 @@ Silkscreen and fab:
 
 - Stock KiCad models for most parts. `3d/` holds simple VRML models
   (boxes and cylinders, to the datasheet outlines) for the custom
-  footprints (the holder with a cell, both optical modules, the RCA jack)
+  footprints (the holder with a cell, both optical modules, the RCA jack, the buttons)
   and for the stock footprints KiCad ships no model for (both USB-C
-  receptacles, the 3.5 mm jack and the tactile buttons). They are good enough for renders
+  receptacles and the 3.5 mm jack). They are good enough for renders
   and for planning a case; they are not vendor models.
 - The renders in `fab/` include the parts that are not fitted (U7, J4,
   J3), so the case can be planned for every option.
@@ -463,6 +468,10 @@ upload.
   preview check that J5's peg sits in its hole and its mouth faces the edge,
   U9's dot is at the top left, and the tantalums' stripes (+) are at the closed
   end of the silk outline (pad 1, the DAC side).
+- Buttons SW1–SW3: in JLC's preview check that the bosses sit in their holes
+  and the buttons point out of the edge. The footprint
+  (`customs:SW_Alps_SKRTLAE010_SidePush`) is the datasheet's, with the pads beside the
+  boss holes trimmed to keep JLC's 0.2 mm from copper to hole.
 - L1 is polarised: in JLC's placement preview, check its dot lands on the
   silk dot, by the pad toward R11 (+1V1), not the one toward C15/R10
   (VREG_LX).
