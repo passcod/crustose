@@ -28,8 +28,10 @@ for sy in (-1, 1):
 # polarity on silk, inside the body near each pad
 for sx, t in ((1, '+'), (-1, '-')):
     text(t, sx * (BX - 6), -BY + 3, 'F.SilkS', 2)
-c = 0.5
-rect(-CX - c, -BY - c, CX + c, BY + c, 'F.CrtYd', 0.05)
+# courtyard: the housing plus the contact tabs, not the empty corners beside the tabs (the RCA jack sits in one)
+hx, hy, tx, ty = BX + 0.25, BY + 0.25, CX + EXT + 0.25, PH / 2 + 0.25
+c = [(-hx, -hy), (hx, -hy), (hx, -ty), (tx, -ty), (tx, ty), (hx, ty), (hx, hy), (-hx, hy), (-hx, ty), (-tx, ty), (-tx, -ty), (-hx, -ty)]
+for a, b in zip(c, c[1:] + c[:1]): line(*a, *b, 'F.CrtYd', 0.05)
 text('${REFERENCE}', 0, 0, 'F.Fab', 2)
 pads = []
 for n, x in (('1', PX + EXT / 2), ('2', -PX - EXT / 2)):

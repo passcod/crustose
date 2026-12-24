@@ -92,17 +92,17 @@ def fab(b):
     print('fab refs tidied; added', added)
 
 FRONT = [  # (anchor footprints, label, preferred (x, y, angle) or None to search around the anchors)
-    (('J1',), 'USB AUDIO', (104.75, 124.6, 0)),
-    (('U7',), 'OPTICAL IN', (114.75, 105.3, 90)),
+    (('J1',), 'USB AUDIO', (106.4, 115.7, 90, 0.8)),
+    (('U7',), 'OPTICAL IN', (112.5, 105.3, 90)),
     (('J2',), 'USB POWER', (151.95, 104.1, 90, 0.8)),   # between the port and the jack
-    (('U5', 'J4'), 'AUDIO OUT', (190.4, 113.38, 0)),    # one label for both outputs, between them
+    (('U5', 'J4'), 'AUDIO OUT', (186.0, 113.5, 0)),    # one label for both outputs, between them
     (('SW2',), 'USER', (171.5, 105.0, 0)),
     (('J5',), 'LINE\nPHONES', (162.55, 106.1, 90, 0.8)),
     (('LED1',), 'LOW\nBATT', (165.75, 103.75, 0)),
     (('SW1',), 'BOOT', (123.0, 105.0, 0)),
     (('SW3',), 'RESET', (129.85, 105.0, 0)),
     (('J3',), 'DEBUG', (138.85, 117.37, 0)),
-    (('LED2',), '! POLA\nRITY !', (106.7, 132.4, 0)),   # beside the cell-reversed LED: between H1 and the holder body, over the + tab's tracks (checked by hand)
+    (('LED2',), '! POLA\nRITY !', (104.0, 131.5, 90)),   # beside the cell-reversed LED, between J1 and the + pad
 ]
 PINS = {'/SWCLK': 'CLK', '/SWDIO': 'DIO', '/RUN': 'RUN', '/UART_TX': 'TX', '/UART_RX': 'RX', 'GND': 'GND', '+3V3': '3V3'}
 CELL = [('+', 106.6, 143.6), ('-', 194.0, 144.4)]   # big polarity marks just past the holder's pad ends, below them

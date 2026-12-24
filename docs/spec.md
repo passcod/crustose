@@ -353,17 +353,21 @@ Stackup and rules:
 
 Placement:
 
-- Left short edge (inputs): USB-C data J1, optical receiver U7. U7's port
-  collar is flush with the edge; J1's shell stands 0.45 mm proud of it, as
-  its drawing asks.
+- Left short edge (inputs): USB-C data J1, optical receiver U7. U7 mirrors
+  U5: body flush, port collar 2.3 mm proud. J1's shell stands 1.25 mm proud
+  (its drawing has 0.45), as far as the pads of its shell slots allow: they
+  end 0.55 mm from the edge. The two ports' axes are 17.5 mm apart, so a fat
+  USB-C plug clears the optical one.
 - Right short edge (outputs): optical transmitter U5, RCA jack J4. U5's body
   is flush with the edge and its port collar stands 2.3 mm proud, as its
-  drawing asks; J4's barrel tip is flush. J4 sits 6.4 mm in from where
-  its barrel would overhang, so a plug goes in through a hole in the case
-  wall instead of the jack sticking out.
+  drawing asks; J4's barrel stands 6.1 mm proud, through a hole in
+  the case wall, which puts its body clear of the holder's end. Its axis is
+  18.5 mm from U5's, so a fat RCA plug and an optical plug fit side by side.
+  The mounting holes H1 and H2 sit between the two ports of each side.
 - Top long edge: USB-C power J2, the 3.5 mm jack J5, low-battery LED1, the
   buttons BOOT (SW1), RESET (SW3) and USER (SW2). J5's body is flush with the
-  edge and its round collar stands 2 mm proud. It is 12 mm from J2, so a
+  edge and its round collar stands 2 mm proud. J2's shell stands 1.2 mm proud
+  (its drawing has it flush), again 0.55 mm from slot pad to edge. The two are 12 mm apart, so a
   chunky plug and a USB cable fit side by side. The buttons are side-push
   (Alps SKRTLAE010): they face out of the edge like the LED and the ports, so
   the case needs nothing on its top face. Each button is 2 mm round, centred
@@ -386,6 +390,11 @@ Placement:
 Vias:
 
 - No via sits in or against a solder pad (exposed pads excepted).
+- GND pads join the pour in one of two ways. 0402 parts get thermal spokes:
+  a pad solid in a big pour wets later than the part's other pad, which can
+  stand the part on end. Through-hole pins get them too, for hand soldering
+  (except J2's shell). Every other pad is solid, as is an 0402 pad where
+  fewer than two spokes fit; a pad never has spokes and a track together.
 - Signal vias have a GND via beside them, about 0.7 mm away, so a signal
   changing layer keeps its return path; a few in the tightest spots rely
   on one a little further off (`tools/pcb/audit.py` lists them).
@@ -397,9 +406,10 @@ Vias:
 
 Mechanical:
 
-- Four M2.5 mounting holes (2.7 mm, plain), H1–H4: one at each corner of the
-  holder area. They sit at x 2.6 / 93.4 mm and y 28.5 / 47.5 mm from the
-  board's top-left corner, about 91 × 19 mm apart. The courtyards are drawn
+- Four M2.5 mounting holes (2.7 mm, plain), H1–H4: H1 and H2
+  between the two ports of each short edge, H3 and H4 in the bottom corners.
+  They sit at x 2.6 / 93.4 mm and y 16.0 / 47.5 mm from the board's top-left
+  corner, a 90.8 × 31.5 mm rectangle. The courtyards are drawn
   tight (3.5 mm); a 4.5 mm screw head fits.
 - Three JLC tooling holes, TH1–TH3 (1.152 mm plain, 0.148 mm solder mask
   expansion), placed asymmetrically in the same strips beside the holder.
@@ -414,7 +424,7 @@ Silkscreen and fab:
   label instead of a reference: USB AUDIO, OPTICAL IN, USB POWER (beside
   the port), LINE PHONES (beside the jack), AUDIO OUT (one label for the optical and coax
   outputs, between them), USER, BOOT, RESET, LOW BATT, and "! POLARITY !" (two
-  lines, beside the cell-reversed LED2, between H1 and the holder body).
+  lines, beside the cell-reversed LED2, between J1 and the + pad).
   Labels stay clear of the bodies of tall parts, so a fitted part does not
   hide them.
 - Front, debug header: DEBUG beside it, and each pin's name (RUN, DIO, CLK,

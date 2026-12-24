@@ -256,8 +256,8 @@
 		)
 	)
 	(fp_line
-		(start -43.515 -10.825)
-		(end 43.515 -10.825)
+		(start -38.775 -10.575)
+		(end 38.775 -10.575)
 		(stroke
 			(width 0.05)
 			(type solid)
@@ -266,8 +266,8 @@
 		(uuid "507b9ce0-3c4a-5060-849f-c054f772e87f")
 	)
 	(fp_line
-		(start 43.515 -10.825)
-		(end 43.515 10.825)
+		(start 38.775 -10.575)
+		(end 38.775 -3.925)
 		(stroke
 			(width 0.05)
 			(type solid)
@@ -276,8 +276,8 @@
 		(uuid "f521302e-8f85-53aa-89f9-300a80499f4b")
 	)
 	(fp_line
-		(start 43.515 10.825)
-		(end -43.515 10.825)
+		(start 38.775 -3.925)
+		(end 44.565 -3.925)
 		(stroke
 			(width 0.05)
 			(type solid)
@@ -286,14 +286,94 @@
 		(uuid "10c3861e-d7c6-5dc9-addd-1eb601ba5ef0")
 	)
 	(fp_line
-		(start -43.515 10.825)
-		(end -43.515 -10.825)
+		(start 44.565 -3.925)
+		(end 44.565 3.925)
 		(stroke
 			(width 0.05)
 			(type solid)
 		)
 		(layer "F.CrtYd")
 		(uuid "f3eb359a-8a8a-5fed-b125-840b7a9149d4")
+	)
+	(fp_line
+		(start 44.565 3.925)
+		(end 38.775 3.925)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "e63c9a88-5db6-5c2b-8e9b-9325037465aa")
+	)
+	(fp_line
+		(start 38.775 3.925)
+		(end 38.775 10.575)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "6ae9938d-f4fd-5519-9df0-4c9bc9d50b74")
+	)
+	(fp_line
+		(start 38.775 10.575)
+		(end -38.775 10.575)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "07504ac9-624f-5248-900e-6940d282afcd")
+	)
+	(fp_line
+		(start -38.775 10.575)
+		(end -38.775 3.925)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "1dd585c4-bb48-591c-af44-254efa6d3d94")
+	)
+	(fp_line
+		(start -38.775 3.925)
+		(end -44.565 3.925)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "097c1889-f70c-553a-bf38-c4f7e949ba5a")
+	)
+	(fp_line
+		(start -44.565 3.925)
+		(end -44.565 -3.925)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "4f399a6f-2c1f-5dd7-bb20-f166f2ec54dc")
+	)
+	(fp_line
+		(start -44.565 -3.925)
+		(end -38.775 -3.925)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "9cb57b46-7203-5446-9203-e8c5efc19c68")
+	)
+	(fp_line
+		(start -38.775 -3.925)
+		(end -38.775 -10.575)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "c2aaa6cd-1de3-5bd9-8cf9-059f27d7013a")
 	)
 	(fp_text user "${REFERENCE}"
 		(at 0 0 0)

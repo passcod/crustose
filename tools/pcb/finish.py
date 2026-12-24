@@ -5,7 +5,7 @@ from place import reg
 b = pcbnew.LoadBoard(sys.argv[1]); MM, T = pcbnew.FromMM, pcbnew.ToMM
 V = lambda x, y: pcbnew.VECTOR2I(MM(x), MM(y))
 LAY = {'F': pcbnew.F_Cu, 'B': pcbnew.B_Cu}
-SOLID = [('Q2', '3'), ('J2', 'SH'), ('U1', '3'), ('C19', '2'), ('C14', '2'), ('U9', '16'), ('C31', '2'), ('C18', '2'), ('SW1', 'MP'), ('SW2', 'MP'), ('SW3', 'MP')]
+HAND = [t for t in b.GetTracks() if t.GetClass() == 'PCB_TRACK' and t.GetNetname() == 'GND']   # drawn in place.py and build.py
 gnd = b.FindNet('GND'); DRILL, DIA = 0.3, 0.4
 def mkvia(x, y, net):
     v = pcbnew.PCB_VIA(b); v.SetPosition(V(x, y)); v.SetWidth(MM(DIA)); v.SetDrill(MM(DRILL)); v.SetNet(net); b.Add(v)
@@ -14,6 +14,12 @@ for line in open(sys.argv[2]):
     if w[0] == 'VIA': mkvia(*f, net)
     else:
         t = pcbnew.PCB_TRACK(b); t.SetStart(V(f[1], f[2])); t.SetEnd(V(f[3], f[4])); t.SetWidth(MM(f[0])); t.SetLayer(LAY[w[2]]); t.SetNet(net); b.Add(t)
+
+# hand-placed signal vias that the routes met on the front only: not needed
+for v in [t for t in b.GetTracks() if t.GetClass() == 'PCB_VIA' and t.GetNetname() not in ('GND', '+3V3')]:
+    q = v.GetPosition(); n = v.GetNetname()
+    if any(z.GetNetname() == n and z.GetLayer() == pcbnew.B_Cu for z in b.Zones()): continue
+    if not any(t.GetClass() == 'PCB_TRACK' and t.GetNetname() == n and t.GetLayer() == pcbnew.B_Cu and t.HitTest(q) for t in b.GetTracks()): b.Remove(v)
 
 # GND pours on the outer layers. The F.Cu one stays off the core regulator, whose own GND copper joins the
 # plane only at its vias (RP2350 datasheet 6.3.8.1), and off VREG_LX and L1.
@@ -30,10 +36,34 @@ for layer in (pcbnew.F_Cu, pcbnew.B_Cu):
     z.SetCornerSmoothingType(pcbnew.ZONE_SETTINGS.CORNER_SMOOTHING_FILLET); z.SetCornerRadius(MM(0.5))
     z.SetIslandRemovalMode(pcbnew.ISLAND_REMOVAL_MODE_ALWAYS); b.Add(z); pours.append(z)
 
-# pads that carry real current, or that the pour reaches on one side only: connected solid
-for ref, num in SOLID:
-    for p in b.FindFootprintByReference(ref).Pads():
-        if p.GetNumber() == num and p.GetNetname() == 'GND': p.SetLocalZoneConnection(pcbnew.ZONE_CONNECTION_FULL)
+# How GND pads join the pour. Through-hole pins: thermal spokes, for hand soldering (J2's shell, in the pour's narrow
+# strip along the edge: solid). 0402 parts: spokes too, as a pad solid in a big pour wets later than the other one and can
+# tombstone the part; the pour then does the joining, so the router's own track from the pad to its via goes away. Where
+# fewer than two spokes fit, or a hand-drawn track is there, the pad is solid instead: never spokes and a track together.
+# Everything bigger: solid.
+FULL = pcbnew.ZONE_CONNECTION_FULL; small = []
+for f in b.GetFootprints():
+    for p in f.Pads():
+        if p.GetNetname() != 'GND': continue
+        if p.GetDrillSize().x:
+            if f.GetReference() == 'J2': p.SetLocalZoneConnection(FULL)
+        elif '0402' in f.GetFPID().GetUniStringLibItemName() and not any(p.HitTest(e) for t in HAND for e in (t.GetStart(), t.GetEnd())): small.append(p)
+        else: p.SetLocalZoneConnection(FULL)
+own = {}
+for t in list(b.GetTracks()):
+    if t.GetClass() == 'PCB_TRACK' and t.GetNetname() == 'GND' and t.GetLayer() == pcbnew.F_Cu:
+        for i, p in enumerate(small):
+            if p.HitTest(t.GetStart()) or p.HitTest(t.GetEnd()): own.setdefault(i, []).append((T(t.GetStart().x), T(t.GetStart().y), T(t.GetEnd().x), T(t.GetEnd().y), t.GetWidth())); b.Remove(t); break
+def spokes(p, fill):
+    bb = p.GetBoundingBox(); c = bb.Centre(); g = MM(0.2)
+    return sum(fill.Contains(pcbnew.VECTOR2I(x, y)) for x, y in ((bb.GetLeft() - g, c.y), (bb.GetRight() + g, c.y), (c.x, bb.GetTop() - g), (c.x, bb.GetBottom() + g)))
+pcbnew.ZONE_FILLER(b).Fill(b.Zones()); front = pours[0].GetFilledPolysList(pcbnew.F_Cu); k = 0
+for i, p in enumerate(small):
+    if spokes(p, front) >= 2: k += 1; continue
+    p.SetLocalZoneConnection(FULL)
+    for xa, ya, xb, yb, w in own.get(i, []):
+        t = pcbnew.PCB_TRACK(b); t.SetStart(V(xa, ya)); t.SetEnd(V(xb, yb)); t.SetWidth(w); t.SetLayer(pcbnew.F_Cu); t.SetNet(gnd); b.Add(t)
+print(f'0402 GND pads: {k} on spokes, {len(small) - k} solid')
 import silk; silk.labels(b); silk.fix(b); silk.fab(b)   # port labels first, then references around them
 
 # --- stitching: GND vias where both outer pours have room, clear of every pad and hole

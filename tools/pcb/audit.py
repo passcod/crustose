@@ -37,6 +37,6 @@ gnd = [q for q, n in vias if n == 'GND'] + [xy(p.GetPosition()) for _, p in pads
 PLANE = ('GND', '+3V3', '+1V1', 'VBUS', 'VIN', '/VBUS2')
 sig = [(q, n) for q, n in vias if n not in PLANE]; lone = [(n, q) for q, n in sig if min(math.dist(q, g) for g in gnd) > 1.0]
 print('signal vias', len(sig), 'without a GND via within 1 mm:', len(lone), *lone)
-for name, (x0, y0, x1, y1) in (('J1', (100, 113.9, 106.0, 123.1)), ('J2', (141.4, 100, 150.6, 105.4))):
+for name, (x0, y0, x1, y1) in (('J1', (100, 119.4, 105.2, 128.6)), ('J2', (141.4, 100, 150.6, 104.2))):
     hit = {n for s, e, l, n, w in segs if l == pcbnew.F_Cu and any(x0 < s[0] + (e[0] - s[0]) * k / 20 < x1 and y0 < s[1] + (e[1] - s[1]) * k / 20 < y1 for k in range(21))}
     print('tracks on F.Cu under', name, 'shell:', sorted(hit) or 'none')

@@ -17,7 +17,7 @@ fi
 if [ "$1" = route ]; then
   (cd "$R/tools/pcb/router" && cargo build --release -q)
   kd sh -c 'python3 ../pcb/prep.py placed.kicad_pcb problem.txt | grep -v Debug'
-  (cd "$B" && ../pcb/router/target/release/router problem.txt routed.txt "${PASSES:-90}" ${ROUTER:-30 0.7})   # passes, clash price cap, history step: try others if it gets stuck
+  (cd "$B" && ../pcb/router/target/release/router problem.txt routed.txt "${PASSES:-90}" ${ROUTER:-200 0.5})   # passes, clash price cap, history step: try others if it gets stuck
   python3 "$R/tools/pcb/names.py" "$B/problem.txt" "$B/routed.txt" "$R/tools/pcb/routes.txt"
 fi
 kd sh -c 'python3 ../pcb/finish.py placed.kicad_pcb ../pcb/routes.txt routed.kicad_pcb | grep -v Debug && cp ../pcb/routing.kicad_pro routed.kicad_pro && kicad-cli pcb drc --severity-all -o drc.rpt routed.kicad_pcb >/dev/null'

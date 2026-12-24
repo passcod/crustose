@@ -14,7 +14,7 @@ requirement, except for `pcb.sh route`, which needs `cargo` (Rust).
 | `sch.sh` | Symbol library and schematic from `gen/customs.py` and `gen/design.py`, then ERC and the netlist | `crustose.kicad_sch`, `library.kicad_sym`, `tools/build/sch/` |
 | `footprints.sh` | Drawn footprints (`gen/fp_*.py`) and simple VRML models (`pcb/gen3d.py`) | `customs.pretty/`, `3d/` |
 | `pcb.sh place` | Placed, unrouted board; lists courtyard, edge and hole problems | `tools/build/placed.*` |
-| `pcb.sh route` | Routes from scratch, then everything `post` does. A few minutes | also `pcb/routes.txt` |
+| `pcb.sh route` | Routes from scratch, then everything `post` does. A few minutes; the search is chaotic, so after a layout change try a few `ROUTER` settings. The stored routing has two small edits by hand | also `pcb/routes.txt` |
 | `pcb.sh post` | Board with the stored routing (`pcb/routes.txt`), pours, silk, stitching, DRC, finalize | `crustose.kicad_pcb`, `crustose.kicad_pro` |
 | `fab.sh` | Gerbers, drill files, assembly PDF, JLC BOM and CPL; full-assembly BOM/CPL with manufacturer part numbers (`pcb/mpn.json`) for other assemblers | `fab/`, `fab/pcbway/` |
 | `render.sh` | 3D renders | `fab/render-*.png` |

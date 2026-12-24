@@ -45,7 +45,8 @@ for z in sorted(b.Zones(), key=lambda z: (z.GetNetname(), z.GetLayer(), pos(z.Ge
     pts = poly(z.Outline()); items.append((num(z), LAY[z.GetLayer()], [], pts, 'pour', False)); out.append(f'POUR {num(z)} {LAY[z.GetLayer()]} {fmt(pts)}')
 # no tracks under metal connector shells or the buttons' fronts, close to screw heads and pegs, or where the debug
 # header's GND pin needs room for its thermal spokes
-for r in ((100, 113.9, 106.0, 123.1), (141.4, 100, 150.6, 105.4), (139.5, 114.0, 140.4, 116.2), *NOCU): out.append(f'KEEP F {fmt([(r[0], r[1]), (r[2], r[1]), (r[2], r[3]), (r[0], r[3])])}')
+for r in ((100, 119.4, 105.2, 128.6), (141.4, 100, 150.6, 104.2), (139.5, 114.0, 140.4, 116.2), *NOCU): out.append(f'KEEP F {fmt([(r[0], r[1]), (r[2], r[1]), (r[2], r[3]), (r[0], r[3])])}')
+out.append('KEEP B 139.5 114.0 140.4 114.0 140.4 116.2 139.5 116.2')
 for L in 'FB': out.append(f'KEEP {L} {NOTCH[0] - 0.8} 100 {NOTCH[1] + 0.8} 100 {NOTCH[1] + 0.8} {100.8 + NOTCH[2]} {NOTCH[0] - 0.8} {100.8 + NOTCH[2]}')
 for f in FPS:
     if f.GetReference().startswith('H'):
