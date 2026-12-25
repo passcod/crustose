@@ -40,7 +40,7 @@ Order: `sch.sh` → `pcb.sh post` (or `route`) → `fab.sh` → `render.sh`.
    `router/README.md`, and what it can't do yet in `router/TODO.md`.
    Same input, same output.
 4. `finish.py`: adds the routes, the outer GND pours, the silk labels and
-   references (`silk.py`), and GND stitching.
+   references (`silk.py`), assembly drawing texts (`fabtext.py`), and GND stitching.
 5. DRC and `audit.py` (vias at pads, corners, junctions, unpaired signal
    vias), then `finalize.py`: inserts the JLC 4-layer stackup
    (`stackup.txt`) and writes the board and project into the repo.

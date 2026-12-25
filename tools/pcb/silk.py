@@ -59,38 +59,6 @@ def fix(b):
         else: r.SetVisible(False); hidden.append(ref)
     print('silk refs hidden (no clear spot):', len(hidden), ' '.join(sorted(hidden)))
 
-def fab(b):
-    """Assembly drawing: no values; one reference per part, centred on its body and sized to fit."""
-    mm = pcbnew.FromMM; added = 0
-    for f in b.GetFootprints():
-        f.Value().SetVisible(False)
-        if f.Value().GetLayer() != pcbnew.F_Fab: f.Value().SetLayer(pcbnew.F_Fab)
-        body = None
-        for g in f.GraphicalItems():
-            if g.GetLayer() == pcbnew.F_Fab and g.GetClass() != 'PCB_TEXT':
-                r = R(g.GetBoundingBox()); body = r if body is None else bb(min(body[0], r[0]), min(body[1], r[1]), max(body[2], r[2]), max(body[3], r[3]))
-        if body is None:
-            c = f.GetCourtyard(pcbnew.F_CrtYd)
-            body = R(c.BBox()) if c.OutlineCount() else R(f.GetBoundingBox(False))
-        w, h = body[2] - body[0], body[3] - body[1]
-        txt = [g for g in f.GraphicalItems() if g.GetClass() == 'PCB_TEXT' and g.GetLayer() == pcbnew.F_Fab]
-        ref = [t for t in txt if '${REFERENCE}' in t.GetText()]
-        for t in txt:
-            if t not in ref[:1]: t.SetVisible(False)
-        if ref: t = ref[0]
-        else:
-            t = pcbnew.PCB_TEXT(f); t.SetText('${REFERENCE}'); t.SetLayer(pcbnew.F_Fab); f.Add(t); added += 1
-        t.SetVisible(True)
-        long_, short = max(w, h), min(w, h)
-        n = max(len(f.GetReference()), 2)
-        size = max(0.25, min(1.0, short * 0.6, long_ * 0.8 / (n * 0.75)))
-        t.SetTextSize(pcbnew.VECTOR2I(mm(size), mm(size))); t.SetTextThickness(mm(max(0.04, size * 0.15)))
-        t.SetHorizJustify(pcbnew.GR_TEXT_H_ALIGN_CENTER); t.SetVertJustify(pcbnew.GR_TEXT_V_ALIGN_CENTER)
-        t.SetKeepUpright(True)
-        t.SetPosition(pcbnew.VECTOR2I(mm((body[0] + body[2]) / 2), mm((body[1] + body[3]) / 2)))
-        t.SetTextAngleDegrees(90 if h > w * 1.2 else 0)
-    print('fab refs tidied; added', added)
-
 FRONT = [  # (anchor footprints, label, preferred (x, y, angle) or None to search around the anchors)
     (('J1',), 'USB AUDIO', (106.4, 115.7, 90, 0.8)),
     (('U7',), 'OPTICAL IN', (112.5, 105.3, 90)),

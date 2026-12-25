@@ -432,8 +432,11 @@ Silkscreen and fab:
 - Front, cell: a large + and − just past the holder's pad ends, below them.
 - Back: the board name, a short description of what the board does, the
   repository link, and a small "rev A" in a corner.
-- F.Fab is the assembly drawing: no values, one reference per part, centred
-  on the part and sized to fit (`fab/assembly-top.pdf`).
+- F.Fab is the assembly drawing (`fab/assembly-top.pdf`): every part's
+  reference and value. References sit inside the part where they fit, values
+  beside it. Parts on a board edge have theirs outside the board, horizontal
+  off the short edges and vertical off the long ones; the optional ones
+  left off the build (U7, J3, J4) are marked. The script checks that no two texts overlap.
 
 3D models:
 

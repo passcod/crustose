@@ -64,7 +64,7 @@ for i, p in enumerate(small):
     for xa, ya, xb, yb, w in own.get(i, []):
         t = pcbnew.PCB_TRACK(b); t.SetStart(V(xa, ya)); t.SetEnd(V(xb, yb)); t.SetWidth(w); t.SetLayer(pcbnew.F_Cu); t.SetNet(gnd); b.Add(t)
 print(f'0402 GND pads: {k} on spokes, {len(small) - k} solid')
-import silk; silk.labels(b); silk.fix(b); silk.fab(b)   # port labels first, then references around them
+import silk, fabtext; silk.labels(b); silk.fix(b); fabtext.fab(b)   # port labels first, then references around them
 
 # --- stitching: GND vias where both outer pours have room, clear of every pad and hole
 filler = pcbnew.ZONE_FILLER(b)
